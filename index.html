@@ -933,12 +933,24 @@ setInterval(function(){if(document.hidden)return;var n=(k+1)%it.length;ld(n);ld(
 #rp h3{margin:0 0 4px;font-weight:500;font-size:1.3rem}
 #rp .s{margin:0 0 18px;color:#4A4F52;font-size:.92rem}
 #rp .x{float:right;border:0;background:none;font-size:1.6rem;line-height:1;color:#4A4F52;cursor:pointer}
-#rp .l{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#4A4F52;margin:14px 0 8px}
-#rp .ch{display:flex;flex-wrap:wrap;gap:6px}
-#rp .ch button{border:1px solid rgba(20,24,27,.18);background:#fff;color:#14181B;border-radius:999px;padding:7px 13px;font:inherit;font-size:.86rem;cursor:pointer}
-#rp .ch button[aria-pressed=true]{background:#14181B;color:#EDE3CF;border-color:#14181B}
-#rp input,#rp textarea{width:100%;box-sizing:border-box;border:1px solid rgba(20,24,27,.18);background:#fff;border-radius:8px;padding:10px 12px;font:inherit;font-size:.92rem;margin-bottom:8px;color:#14181B}
-#rp textarea{min-height:70px}
+#rp .l{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#4A4F52;margin:18px 0 8px}
+#rp .js{display:flex;align-items:center;gap:6px}
+#rp .js .fl{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:none;color:#14181B;font-size:1.1rem;cursor:pointer}
+#rp .js .fl:disabled{opacity:.2;cursor:default}
+#rp .jr{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#rp .j{border:1px solid rgba(20,24,27,.12);background:#fff;border-radius:10px;padding:8px 0 7px;text-align:center;cursor:pointer;font:inherit;color:#14181B;transition:background .2s,border-color .2s}
+#rp .j small{display:block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:#4A4F52}
+#rp .j b{display:block;font-size:1.25rem;font-weight:400;line-height:1.3}
+#rp .j:hover{border-color:rgba(20,24,27,.3)}
+#rp .j[aria-pressed=true]{background:#14181B;border-color:#14181B;color:#EDE3CF}
+#rp .j[aria-pressed=true] small{color:#BDB5A4}
+#rp .hs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#rp .hs button{border:1px solid rgba(20,24,27,.12);background:#fff;border-radius:8px;padding:8px 0;font:inherit;font-size:.9rem;color:#14181B;cursor:pointer;font-variant-numeric:tabular-nums}
+#rp .hs button:hover{border-color:rgba(20,24,27,.3)}
+#rp .hs button[aria-pressed=true]{background:#8F3628;border-color:#8F3628;color:#F4F2EE}
+#rp .p{font-size:.78rem;color:#4A4F52;margin:10px 0 6px}
+#rp input,#rp textarea{width:100%;box-sizing:border-box;border:1px solid rgba(20,24,27,.15);background:#fff;border-radius:8px;padding:10px 12px;font:inherit;font-size:.92rem;margin-bottom:8px;color:#14181B}
+#rp textarea{min-height:64px}
 #rp .ok{display:flex;gap:8px;align-items:flex-start;font-size:.8rem;color:#4A4F52;margin:6px 0 14px}
 #rp .ok input{width:auto;margin-top:2px}
 #rp .go{width:100%;border:0;border-radius:999px;background:#8F3628;color:#F4F2EE;padding:12px;font:inherit;font-size:.95rem;cursor:pointer}
@@ -946,41 +958,53 @@ setInterval(function(){if(document.hidden)return;var n=(k+1)%it.length;ld(n);ld(
 #rp .er{color:#8F3628;font-size:.85rem;margin:0 0 10px}
 #rp .pg{position:absolute;left:-9999px}
 #rp .ao{background:rgba(143,54,40,.08);color:#8F3628;border-radius:8px;padding:8px 10px;font-size:.82rem;margin-bottom:6px}
+#rp .fin{display:flex;gap:14px;align-items:flex-start;margin-top:6px}
+#rp .fin i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(63,107,78,.12);color:#3F6B4E;font-style:normal;font-size:1.1rem}
+#rp .fin p{margin:0 0 10px;font-size:1rem;line-height:1.5}
 </style>
 <div id="rp" role="dialog" aria-modal="true" aria-labelledby="rpT"><div class="b">
   <button class="x" type="button" aria-label="Fermer" data-rp-x>×</button>
   <h3 id="rpT">Être rappelé</h3>
-  <p class="s">Choisissez un créneau : nous vous appelons pour un échange de <span id="rpD">20</span> minutes, sans engagement.</p>
+  <p class="s" id="rpS">Choisissez un créneau : nous vous appelons pour un échange de <span id="rpD">20</span> minutes, sans engagement.</p>
   <div id="rpC"></div>
 </div></div>
 <script>
 (function(){
-  var API='https://arko-prospection.vercel.app/api/public',M=document.getElementById('rp'),C=document.getElementById('rpC'),ao=null,jours={},jour=null,h=null;
+  var API='https://arko-prospection.vercel.app/api/public',M=document.getElementById('rp'),C=document.getElementById('rpC'),T=document.getElementById('rpT'),S=document.getElementById('rpS'),
+      ao=null,jours={},ks=[],jour=null,h=null,page=0,saisie={};
   function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function tz(d,o){o.timeZone='Europe/Paris';return new Date(d).toLocaleString('fr-FR',o)}
-  function ouvrir(id){ao=id||null;jour=null;h=null;M.classList.add('on');document.body.style.overflow='hidden';C.innerHTML='<p class="s">Chargement des disponibilités…</p>';
+  function hh(d){return tz(d,{hour:'2-digit',minute:'2-digit'})}
+  function ouvrir(id){ao=id||null;jour=null;h=null;page=0;saisie={};T.textContent='Être rappelé';S.hidden=false;M.classList.add('on');document.body.style.overflow='hidden';
+    C.innerHTML='<p class="s">Chargement des disponibilités…</p>';
     fetch(API+'/creneaux').then(function(r){return r.json()}).then(function(d){document.getElementById('rpD').textContent=d.duree;jours={};
-      d.creneaux.forEach(function(c){var k=tz(c,{year:'numeric',month:'2-digit',day:'2-digit'});(jours[k]=jours[k]||[]).push(c)});rendre()})
+      d.creneaux.forEach(function(c){var k=tz(c,{year:'numeric',month:'2-digit',day:'2-digit'});(jours[k]=jours[k]||[]).push(c)});ks=Object.keys(jours);rendre()})
     .catch(function(){C.innerHTML='<p class="er">Les disponibilités sont momentanément indisponibles. Écrivez-nous : nous vous rappellerons rapidement.</p>'})}
   function fermer(){M.classList.remove('on');document.body.style.overflow=''}
-  function rendre(){var ks=Object.keys(jours);if(!ks.length){C.innerHTML='<p class="er">Aucun créneau disponible pour le moment.</p>';return}
-    if(!jour)jour=ks[0];var t='';
+  function sauver(){var f=document.getElementById('rpF');if(f)Array.prototype.forEach.call(f.elements,function(x){if(x.name)saisie[x.name]=x.type==='checkbox'?x.checked:x.value})}
+  function restaurer(){var f=document.getElementById('rpF');if(f)Array.prototype.forEach.call(f.elements,function(x){if(x.name in saisie){if(x.type==='checkbox')x.checked=saisie[x.name];else x.value=saisie[x.name]}})}
+  function rendre(){if(!ks.length){C.innerHTML='<p class="er">Aucun créneau disponible pour le moment.</p>';return}
+    if(!jour)jour=ks[0];var vis=ks.slice(page*5,page*5+5),t='';
     if(ao&&window.__arkoAoTitre)t+='<div class="ao">Demande liée au marché : '+e(window.__arkoAoTitre)+'</div>';
-    t+='<div class="l">Jour</div><div class="ch">'+ks.map(function(k){return '<button type="button" data-j="'+k+'" aria-pressed="'+(k===jour)+'">'+e(tz(jours[k][0],{weekday:'short',day:'numeric',month:'short'}))+'</button>'}).join('')+'</div>';
-    t+='<div class="l">Heure</div><div class="ch">'+jours[jour].map(function(c){return '<button type="button" data-h="'+c+'" aria-pressed="'+(c===h)+'">'+e(tz(c,{hour:'2-digit',minute:'2-digit'}))+'</button>'}).join('')+'</div>';
-    t+='<form id="rpF" style="margin-top:16px"><input name="nom" placeholder="Nom et prénom" required autocomplete="name"><input name="telephone" placeholder="Téléphone" required autocomplete="tel" inputmode="tel">'
+    t+='<div class="l">Jour</div><div class="js"><button type="button" class="fl" data-p="-1" aria-label="Jours précédents"'+(page?'':' disabled')+'>‹</button><div class="jr">'
+     +vis.map(function(k){var c=jours[k][0];return '<button type="button" class="j" data-j="'+k+'" aria-pressed="'+(k===jour)+'"><small>'+e(tz(c,{weekday:'short'}).replace('.',''))+'</small><b>'+e(tz(c,{day:'numeric'}))+'</b><small>'+e(tz(c,{month:'short'}).replace('.',''))+'</small></button>'}).join('')
+     +'</div><button type="button" class="fl" data-p="1" aria-label="Jours suivants"'+((page+1)*5<ks.length?'':' disabled')+'>›</button></div>';
+    var matin=jours[jour].filter(function(c){return +hh(c).slice(0,2)<12}),am=jours[jour].filter(function(c){return +hh(c).slice(0,2)>=12});
+    t+='<div class="l">Heure</div>';
+    [['Matin',matin],['Après-midi',am]].forEach(function(g){if(g[1].length)t+='<div class="p">'+g[0]+'</div><div class="hs">'+g[1].map(function(c){return '<button type="button" data-h="'+c+'" aria-pressed="'+(c===h)+'">'+e(hh(c))+'</button>'}).join('')+'</div>'});
+    t+='<form id="rpF" style="margin-top:18px"><input name="nom" placeholder="Nom et prénom" required autocomplete="name"><input name="telephone" placeholder="Téléphone" required autocomplete="tel" inputmode="tel">'
      +'<input name="email" type="email" placeholder="Email (facultatif)" autocomplete="email"><input name="entreprise" placeholder="Entreprise (facultatif)" autocomplete="organization">'
      +'<textarea name="message" placeholder="Votre besoin en quelques mots (facultatif)"></textarea><input class="pg" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">'
      +'<label class="ok"><input type="checkbox" name="consentement" required> J’accepte qu’ARKO utilise ces informations pour me rappeler. Elles ne sont utilisées pour rien d’autre.</label>'
-     +'<p class="er" id="rpE" hidden></p><button class="go" type="submit"'+(h?'':' disabled')+'>'+(h?'Confirmer le rappel du '+e(tz(h,{weekday:'long',day:'numeric',month:'long'}))+' à '+e(tz(h,{hour:'2-digit',minute:'2-digit'})):'Choisissez une heure')+'</button></form>';
-    var vals=sauver();C.innerHTML=t;restaurer(vals)}
-  var saisie={};function sauver(){var f=document.getElementById('rpF');if(f)Array.prototype.forEach.call(f.elements,function(x){if(x.name)saisie[x.name]=x.type==='checkbox'?x.checked:x.value});return saisie}
-  function restaurer(v){var f=document.getElementById('rpF');if(!f)return;Array.prototype.forEach.call(f.elements,function(x){if(x.name in v){if(x.type==='checkbox')x.checked=v[x.name];else x.value=v[x.name]}})}
-  C.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;if(b.dataset.j){jour=b.dataset.j;h=null;rendre()}else if(b.dataset.h){h=b.dataset.h;rendre()}});
+     +'<p class="er" id="rpE" hidden></p><button class="go" type="submit"'+(h?'':' disabled')+'>'+(h?'Confirmer le '+e(tz(h,{weekday:'long',day:'numeric',month:'long'}))+' à '+e(hh(h)):'Choisissez une heure')+'</button></form>';
+    sauver();C.innerHTML=t;restaurer()}
+  C.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;
+    if(b.dataset.p){page+= +b.dataset.p;rendre()}else if(b.dataset.j){jour=b.dataset.j;h=null;rendre()}else if(b.dataset.h){h=b.dataset.h;rendre()}});
   C.addEventListener('submit',function(ev){ev.preventDefault();var f=ev.target,d={creneau:h,ao_id:ao,consentement:f.consentement.checked},er=document.getElementById('rpE'),go=f.querySelector('.go');
     ['nom','telephone','email','entreprise','message','site_web'].forEach(function(k){d[k]=f[k].value});go.disabled=true;er.hidden=true;
     fetch(API+'/rappel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
-    .then(function(r){if(!r.ok)throw new Error(r.j.detail||'Erreur');saisie={};C.innerHTML='<p style="font-size:1.05rem">C’est noté. Nous vous appellerons le <b>'+e(tz(r.j.creneau,{weekday:'long',day:'numeric',month:'long'}))+' à '+e(tz(r.j.creneau,{hour:'2-digit',minute:'2-digit'}))+'</b>.</p><p class="s">À très vite,<br>L’équipe ARKO</p>'})
+    .then(function(r){if(!r.ok)throw new Error(r.j.detail||'Erreur');saisie={};T.textContent='C’est noté';S.hidden=true;
+      C.innerHTML='<div class="fin"><i aria-hidden="true">✓</i><div><p>Nous vous appellerons le <b>'+e(tz(r.j.creneau,{weekday:'long',day:'numeric',month:'long'}))+' à '+e(hh(r.j.creneau))+'</b>.</p><p class="s" style="margin:0">À très vite,<br>L’équipe ARKO</p></div></div>'})
     .catch(function(x){er.textContent=x.message;er.hidden=false;go.disabled=false;if(/réservé/.test(x.message))ouvrir(ao)})});
   M.addEventListener('click',function(ev){if(ev.target===M||ev.target.hasAttribute('data-rp-x'))fermer()});
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&M.classList.contains('on'))fermer()});
