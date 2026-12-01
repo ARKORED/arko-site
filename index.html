@@ -958,8 +958,8 @@ setInterval(function(){if(document.hidden)return;var n=(k+1)%it.length;ld(n);ld(
 #rp .er{color:#8F3628;font-size:.85rem;margin:0 0 10px}
 #rp .pg{position:absolute;left:-9999px}
 #rp .ao{background:rgba(143,54,40,.08);color:#8F3628;border-radius:8px;padding:8px 10px;font-size:.82rem;margin-bottom:6px}
-#rp .fin{display:flex;gap:14px;align-items:flex-start;margin-top:6px}
-#rp .fin i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(63,107,78,.12);color:#3F6B4E;font-style:normal;font-size:1.1rem}
+#rp .fin{display:flex;gap:16px;align-items:center;margin-top:6px}
+#rp .fin svg{flex:none}
 #rp .fin p{margin:0 0 10px;font-size:1rem;line-height:1.5}
 </style>
 <div id="rp" role="dialog" aria-modal="true" aria-labelledby="rpT"><div class="b">
@@ -1004,7 +1004,7 @@ setInterval(function(){if(document.hidden)return;var n=(k+1)%it.length;ld(n);ld(
     ['nom','telephone','email','entreprise','message','site_web'].forEach(function(k){d[k]=f[k].value});go.disabled=true;er.hidden=true;
     fetch(API+'/rappel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
     .then(function(r){if(!r.ok)throw new Error(r.j.detail||'Erreur');saisie={};T.textContent='C’est noté';S.hidden=true;
-      C.innerHTML='<div class="fin"><i aria-hidden="true">✓</i><div><p>Nous vous appellerons le <b>'+e(tz(r.j.creneau,{weekday:'long',day:'numeric',month:'long'}))+' à '+e(hh(r.j.creneau))+'</b>.</p><p class="s" style="margin:0">À très vite,<br>L’équipe ARKO</p></div></div>'})
+      C.innerHTML='<div class="fin"><svg aria-hidden="true" width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="#5FA83A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="26" r="23"/><path d="M15 27l7.5 7.5L37 19"/></svg><div><p>Nous vous appellerons le <b>'+e(tz(r.j.creneau,{weekday:'long',day:'numeric',month:'long'}))+' à '+e(hh(r.j.creneau))+'</b>.</p><p class="s" style="margin:0">À très vite,<br>L’équipe ARKO</p></div></div>'})
     .catch(function(x){er.textContent=x.message;er.hidden=false;go.disabled=false;if(/réservé/.test(x.message))ouvrir(ao)})});
   M.addEventListener('click',function(ev){if(ev.target===M||ev.target.hasAttribute('data-rp-x'))fermer()});
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&M.classList.contains('on'))fermer()});
