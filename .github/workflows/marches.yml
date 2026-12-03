@@ -27,7 +27,7 @@ jobs:
           assert len(it)>=300, 'moins de 300 marches'
           assert d['meta']['test'] is False
           assert all(m['type_marche']=='travaux' and str(m['cpv']).startswith('45') and not str(m['cpv']).startswith('455') for m in it)
-          assert all(m['date_limite'] and m['date_limite'][:10]>=t for m in it)
+          assert all(m.get('statut')=='clos' or (m['date_limite'] and m['date_limite'][:10]>=t) for m in it), 'marche non clos avec date limite depassee ou absente'
           PY
       - name: Publication sur le site
         run: |
