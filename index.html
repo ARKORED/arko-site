@@ -1627,6 +1627,17 @@ body:not(#_) .leg{margin:28px 0 0;font-size:var(--f7)!important;color:rgba(236,2
  body:not(#_) .mp a{transform:translateY(-10px)!important;transition:transform .5s cubic-bezier(.22,.61,.36,1),opacity .4s!important}
  body:not(#_) .mp.open a{transform:none!important}
 }
+/* test : notre equipe sur aplat brique (ordinateur) */
+@media(min-width:901px){
+ body:not(#_) .team{max-width:none!important;background:var(--brick);color:var(--cr);--text:#ECE2CF;--mut:rgba(236,226,207,.82);--line:rgba(236,226,207,.35);margin:80px calc(-1 * var(--rx)) 0 calc(-1 * var(--lx))!important;padding:72px var(--rx) 80px var(--lx)}
+ body:not(#_) .team .sub,body:not(#_) .team .row h3{color:var(--cr)!important}
+ body:not(#_) .team .lead,body:not(#_) .team .row p{color:rgba(236,226,207,.85)!important}
+ body:not(#_) .team .row{border-color:rgba(236,226,207,.55)!important}
+ body:not(#_) .team .tic svg{stroke:var(--cr)}
+}
+/* croisillons cremes sur l'aplat brique de l'equipe (ordinateur) */
+body:not(#_) .team.xg::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 19.5v9M19.5 24h9' stroke='%23ECE2CF' stroke-width='1.2'/%3E%3C/svg%3E");opacity:.3}
+@media(max-width:900px){body:not(#_) .team.xg::after{display:none}}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script><script>
 /* ===== ARKO v2 : page continue, logo logé, fil brique, photos animées ===== */
 (function(){
@@ -1637,6 +1648,7 @@ var D=document,root=D.documentElement,body=D.body,brand=D.querySelector('.brand'
 var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,mk=false,G={},raf=0;
 var SEC=[['presentation','01','Présentation','presentation'],['v-chiffres','02','En chiffres','chiffres'],['v-offre','03','Notre offre','offre'],['v-contact','04','Contact','contact']].map(function(a){return{el:D.getElementById(a[0]),no:a[1],nm:a[2],h:a[3]}});
 var words=[].slice.call(D.querySelectorAll('[data-words]')).map(function(el){return{el:el,w:[].slice.call(el.querySelectorAll('.w'))}});
+var tm=D.querySelector('.team');if(tm)tm.classList.add('xg');
 var accs=[].slice.call(D.querySelectorAll('.acc')),xgs=[].slice.call(D.querySelectorAll('.xg'));
 function clamp(x){return Math.min(1,Math.max(0,x))}
 function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
@@ -1661,7 +1673,7 @@ var LP=-1,LK='';function logo(){var p=mk?1:clamp(scrollY/(G.vh*.75)),kk=p.toFixe
  brand.classList.toggle('dk',p>.05);root.style.setProperty('--e',p.toFixed(3));
  var on=p>=.98,hb=clamp((p-.3)/.7);hd.style.background='rgba(22,24,28,'+(.9*hb).toFixed(3)+')';hd.style.webkitBackdropFilter=hd.style.backdropFilter=hb>.01&&innerWidth>900?'blur('+(6*hb).toFixed(1)+'px)':'none';lab.style.opacity=clamp((p-.8)/.2);rail.classList.toggle('on',on)}
 
-var BR=[].slice.call(D.querySelectorAll('.band,#v-contact')),SG=BR.map(function(){var e=D.createElement('i');e.className='seg';rail.appendChild(e);return e});
+var BR=[].slice.call(D.querySelectorAll('.band,.team,#v-contact')),SG=BR.map(function(){var e=D.createElement('i');e.className='seg';rail.appendChild(e);return e});
 function upd(){raf=0;var vh=G.vh,mob=innerWidth<=900;
  /* lectures d'abord (pas de recalcul force entre lectures et ecritures) */
  var max=root.scrollHeight-innerHeight,sp=max>0?clamp(scrollY/max):0,rh=rail.clientHeight,y=rh*sp;
