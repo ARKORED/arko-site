@@ -1620,6 +1620,13 @@ body:not(#_) .leg{margin:28px 0 0;font-size:var(--f7)!important;color:rgba(236,2
  body:not(#_) .mp a,body:not(#_) .mp a b{font-size:15px!important}
  body:not(#_) .mp a.mk .nw{letter-spacing:.08em!important;padding:3px 6px!important;font-size:10px!important}
 }
+/* menu principal (ecrans etroits) : ouverture de haut en bas */
+@media(max-width:1099px){
+ body:not(#_) .mp{clip-path:inset(0 0 100% 0)!important}
+ body:not(#_) .mp.open{clip-path:inset(0)!important}
+ body:not(#_) .mp a{transform:translateY(-10px)!important;transition:transform .5s cubic-bezier(.22,.61,.36,1),opacity .4s!important}
+ body:not(#_) .mp.open a{transform:none!important}
+}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script><script>
 /* ===== ARKO v2 : page continue, logo logé, fil brique, photos animées ===== */
 (function(){
