@@ -1590,6 +1590,12 @@ body:not(#_) .leg{margin:28px 0 0;font-size:var(--f7)!important;color:rgba(236,2
  body:not(#_) .accs.hz .acc:last-child.open{box-shadow:-16px 0 24px -14px rgba(22,24,28,.46)!important}
 }
 .phw .ph{will-change:transform}
+/* ombres entre bandeaux mobiles : chaque bandeau projette une ombre sur le suivant */
+@media(max-width:900px){
+ body:not(#_) .accs.hz .acc{box-shadow:0 7px 12px -7px rgba(22,24,28,.42)}
+ .accs.hz .acc:nth-child(1){z-index:4}.accs.hz .acc:nth-child(2){z-index:3}.accs.hz .acc:nth-child(3){z-index:2}.accs.hz .acc:nth-child(4){z-index:1}
+ body:not(#_) .accs.hz .acc.open{z-index:6;box-shadow:0 -12px 18px -10px rgba(22,24,28,.6),0 12px 18px -10px rgba(22,24,28,.6)}
+}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script><script>
 /* ===== ARKO v2 : page continue, logo logé, fil brique, photos animées ===== */
 (function(){
