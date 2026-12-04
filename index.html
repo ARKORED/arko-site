@@ -1606,6 +1606,20 @@ body:not(#_) .leg{margin:28px 0 0;font-size:var(--f7)!important;color:rgba(236,2
  body:not(#_) .accs.hz .acc{box-shadow:0 9px 16px -5px rgba(22,24,28,.5),0 2px 4px -1px rgba(22,24,28,.25)!important}
  body:not(#_) .accs.hz .acc.open{box-shadow:0 -14px 22px -6px rgba(22,24,28,.55),0 14px 22px -6px rgba(22,24,28,.55)!important}
 }
+/* menu principal (ecrans etroits) : ancre a droite, s'ouvre depuis la droite */
+@media(max-width:1099px){
+ body:not(#_) .mp{left:auto!important;right:0!important;width:auto!important;max-width:calc(100% - 24px)!important;align-items:flex-end!important;text-align:right;padding:18px clamp(18px,3.9vw,56px) 22px 28px!important;clip-path:inset(0 0 0 100%)!important;transition:clip-path .55s cubic-bezier(.22,.61,.36,1)!important}
+ body:not(#_) .mp.open{clip-path:inset(0)!important}
+ body:not(#_) .mp a{justify-content:flex-end;transform:translateX(16px)!important}
+ body:not(#_) .mp.open a{transform:none!important}
+}
+@media(max-width:1099px){body:not(#_) .mp{max-width:100%!important;padding-left:20px!important}}
+@media(max-width:400px){body:not(#_) .mp a.mk .nw{margin-left:8px!important}}
+@media(max-width:1099px){body:not(#_) .mp{max-width:calc(100% - 24px)!important}}
+@media(max-width:400px){
+ body:not(#_) .mp a,body:not(#_) .mp a b{font-size:15px!important}
+ body:not(#_) .mp a.mk .nw{letter-spacing:.08em!important;padding:3px 6px!important;font-size:10px!important}
+}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script><script>
 /* ===== ARKO v2 : page continue, logo logé, fil brique, photos animées ===== */
 (function(){
