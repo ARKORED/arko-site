@@ -1627,8 +1627,8 @@ body:not(#_) .leg{margin:28px 0 0;font-size:var(--f7)!important;color:rgba(236,2
  body:not(#_) .mp a{transform:translateY(-10px)!important;transition:transform .5s cubic-bezier(.22,.61,.36,1),opacity .4s!important}
  body:not(#_) .mp.open a{transform:none!important}
 }
-/* test : notre equipe sur aplat brique (ordinateur) */
-@media(min-width:901px){
+/* notre equipe sur aplat brique (ordinateur et mobile) */
+@media all{
  body:not(#_) .team{max-width:none!important;background:var(--brick);color:var(--cr);--text:#ECE2CF;--mut:rgba(236,226,207,.82);--line:rgba(236,226,207,.35);margin:80px calc(-1 * var(--rx)) 0 calc(-1 * var(--lx))!important;padding:72px var(--rx) 80px var(--lx)}
  body:not(#_) .team .sub,body:not(#_) .team .row h3{color:var(--cr)!important}
  body:not(#_) .team .lead,body:not(#_) .team .row p{color:rgba(236,226,207,.85)!important}
@@ -1637,7 +1637,7 @@ body:not(#_) .leg{margin:28px 0 0;font-size:var(--f7)!important;color:rgba(236,2
 }
 /* croisillons cremes sur l'aplat brique de l'equipe (ordinateur) */
 body:not(#_) .team.xg::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 19.5v9M19.5 24h9' stroke='%23ECE2CF' stroke-width='1.2'/%3E%3C/svg%3E");opacity:.3}
-@media(max-width:900px){body:not(#_) .team.xg::after{display:none}}
+@media(max-width:900px){body:not(#_) .team{margin-top:56px!important;padding-top:48px;padding-bottom:56px}}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script><script>
 /* ===== ARKO v2 : page continue, logo logé, fil brique, photos animées ===== */
 (function(){
