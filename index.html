@@ -1647,6 +1647,12 @@ body:not(#_) .pay .eyebrow{white-space:nowrap}
 
 /* accueil : curseur en croix sans second jeu de croisillons */
 body:not(#_) .fxg .gl{display:none!important}
+
+/* encarts navy : photo a 15 % sous l'aplat (voile navy 85 %) */
+body:not(#_) .nvb{position:relative}
+body:not(#_) .mission.nvb,body:not(#_) .dkb.nvb{isolation:isolate}
+body:not(#_) .nvb>.nvp{position:absolute!important;inset:0;max-width:none!important;width:auto!important;margin:0!important;z-index:0!important;opacity:.1;pointer-events:none}
+body:not(#_) .nvb>.nvp .ph{left:-60px;right:-60px;top:0;bottom:0;transform:none}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script><script>
 /* ===== ARKO v2 : page continue, logo logé, fil brique, photos animées ===== */
 (function(){
@@ -1663,6 +1669,8 @@ function clamp(x){return Math.min(1,Math.max(0,x))}
 function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
 
 /* photos : chargement des fonds */
+/* encarts navy : photo animee sous un voile navy a 85 % */
+[['#v-chiffres','img/fond-2.jpg'],['.mission','img/fond-4.jpg'],['.dkb','img/fond-5.jpg']].forEach(function(n){var b=D.querySelector(n[0]);if(!b)return;b.classList.add('nvb');var w=D.createElement('div');w.className='phw nvp';w.setAttribute('aria-hidden','true');w.innerHTML='<div class="ph" data-bg="'+n[1]+'"></div>';b.insertBefore(w,b.firstChild)});
 [].slice.call(D.querySelectorAll('.ph[data-bg]')).forEach(function(p){p.style.backgroundImage='url('+p.getAttribute('data-bg')+')'});
 
 /* géométrie : logo (zone 714,5 × 214,5 du dessin), baseline de la largeur du logo */
@@ -1734,7 +1742,7 @@ hzs.forEach(function(c){if(!MOB())openAcc(c.children[0],true);[].slice.call(c.ch
 
 /* animations : photos (zoom ou glissement + parallaxe), pignons */
 if(window.gsap&&window.ScrollTrigger&&!reduce){gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
- [].slice.call(D.querySelectorAll('.phw')).forEach(function(w,i){var ph=w.querySelector('.ph');gsap.set(ph,{scale:1.1});
+ [].slice.call(D.querySelectorAll('.phw')).forEach(function(w,i){var ph=w.querySelector('.ph');if(w.classList.contains('nvp')){gsap.fromTo(ph,{x:-40},{x:40,duration:9,ease:'sine.inOut',yoyo:true,repeat:-1});return}gsap.set(ph,{scale:1.1});
   gsap.to(ph,i%2?{x:55,duration:6,ease:'sine.inOut',yoyo:true,repeat:-1}:{scale:1.2,duration:6,ease:'sine.inOut',yoyo:true,repeat:-1});
   if(!MOB())gsap.fromTo(ph,{y:-45},{y:45,ease:'none',scrollTrigger:{trigger:w.parentNode,start:'top bottom',end:'bottom top',scrub:true}})});
  [].slice.call(D.querySelectorAll('.opn .pgn,.pgh')).forEach(function(t){gsap.from(t,{scaleY:0,transformOrigin:'50% 100%',duration:.7,ease:'power3.out',scrollTrigger:{trigger:t,start:'top 92%',once:true}})});
