@@ -71,9 +71,14 @@ def clean(s):
     s = re.sub(r"\s+", " ", str(s)).strip()
     return s or None
 
-def http_json(url, retries=6, timeout=60):
+# Pauses (secondes) entre deux tentatives : l'API du BOAMP a parfois des incidents de plusieurs
+# minutes (erreur 500/502/503). On patiente jusqu'à ~16 min au total avant d'abandonner.
+RETRY_DELAYS = [5, 15, 30, 60, 120, 180, 240, 300]
+
+def http_json(url, timeout=60, delays=None):
+    delays = RETRY_DELAYS if delays is None else delays
     last = None
-    for i in range(retries):
+    for i in range(len(delays) + 1):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
             with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -89,7 +94,9 @@ def http_json(url, retries=6, timeout=60):
                 break
         except Exception as e:  # réseau, timeout, JSON invalide
             last = repr(e)
-        time.sleep(min(2 * (i + 1), 10))
+        if i < len(delays):
+            print("  API indisponible (%s), nouvel essai dans %d s (%d/%d)" % (str(last).splitlines()[0][:80], delays[i], i + 1, len(delays)), file=sys.stderr, flush=True)
+            time.sleep(delays[i])
     raise RuntimeError("Requête échouée : %s\n  URL : %s" % (last, url))
 
 def api(path, **params):

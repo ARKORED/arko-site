@@ -1,10 +1,15 @@
 name: Mise à jour quotidienne des marchés
 on:
   schedule:
-    - cron: "47 5 * * *"   # 05:47 UTC = 06:47 heure de Paris en hiver (07:47 en heure d'été)
+    - cron: "47 5 * * *"    # passage principal : 05:47 UTC = 06:47 heure de Paris en hiver (07:47 en heure d'été)
+    - cron: "30 9 * * *"    # rattrapage 1 : ne fait rien si le passage principal a réussi
+    - cron: "30 13 * * *"   # rattrapage 2 (dernier) : c'est lui qui signale l'échec si la panne persiste
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: marches-maj
+  cancel-in-progress: false
 jobs:
   maj:
     runs-on: ubuntu-latest
@@ -13,13 +18,33 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - name: Données déjà à jour aujourd'hui ?
+        id: etat
+        run: |
+          deja=non
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python3 -c "import json,datetime,sys; d=json.load(open('marches.json')); sys.exit(0 if d['meta']['generated_at'][:10]==datetime.datetime.now(datetime.timezone.utc).date().isoformat() else 1)" && deja=oui
+          fi
+          echo "deja=$deja" >> "$GITHUB_OUTPUT"
+          echo "Déjà à jour aujourd'hui : $deja"
       - name: Sauvegarde de l'ancien fichier
+        if: steps.etat.outputs.deja != 'oui'
         run: cp marches.json old_marches.json
       - name: Collecte BOAMP
+        id: collecte
+        if: steps.etat.outputs.deja != 'oui'
+        # Un passage qui échoue n'alerte pas tant qu'un rattrapage est prévu après lui.
+        continue-on-error: ${{ github.event_name == 'schedule' && github.event.schedule != '30 13 * * *' }}
         run: |
           python3 collect_boamp.py regles
-          python3 collect_boamp.py collect --days 75 --out marches.json
+          for essai in 1 2 3; do
+            python3 collect_boamp.py collect --days 75 --out marches.json && exit 0
+            echo "::warning::Collecte BOAMP en échec (essai $essai/3)"
+            [ "$essai" -lt 3 ] && sleep 600
+          done
+          exit 1
       - name: Contrôles
+        if: steps.collecte.outcome == 'success'
         run: |
           python3 - <<'PY'
           import json,datetime
@@ -30,12 +55,20 @@ jobs:
           assert all(m.get('statut')=='clos' or (m['date_limite'] and m['date_limite'][:10]>=t) for m in it), 'marche non clos avec date limite depassee ou absente'
           PY
       - name: Publication sur le site
+        if: steps.collecte.outcome == 'success'
         run: |
           git config user.name "arko-bot"; git config user.email "bot@users.noreply.github.com"
           git add marches.json
           git diff --cached --quiet || git commit -m "Mise à jour quotidienne marchés"
-          git push
+          # le site peut avoir été modifié pendant la collecte : on se remet à jour avant d'envoyer
+          for essai in 1 2 3 4 5; do
+            git pull --rebase -q origin main && git push && exit 0
+            echo "::warning::Publication refusée (essai $essai/5), nouvel essai"
+            sleep 15
+          done
+          exit 1
       - name: Envoi à ARKONNECT
+        if: steps.collecte.outcome == 'success'
         env:
           ARKONNECT_TOKEN: ${{ secrets.ARKONNECT_TOKEN }}
         run: python3 send_arkonnect.py old_marches.json marches.json
