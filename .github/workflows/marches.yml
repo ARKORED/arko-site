@@ -1,9 +1,10 @@
 name: Mise à jour quotidienne des marchés
 on:
   schedule:
-    - cron: "47 5 * * *"    # passage principal : 05:47 UTC = 06:47 heure de Paris en hiver (07:47 en heure d'été)
-    - cron: "30 9 * * *"    # rattrapage 1 : ne fait rien si le passage principal a réussi
-    - cron: "30 13 * * *"   # rattrapage 2 (dernier) : c'est lui qui signale l'échec si la panne persiste
+    # Du mardi au samedi seulement : rien n'est publié le week-end, donc ni dimanche ni lundi matin.
+    - cron: "47 5 * * 2-6"    # passage principal : 05:47 UTC = 06:47 heure de Paris en hiver (07:47 en heure d'été)
+    - cron: "30 9 * * 2-6"    # rattrapage 1 : ne fait rien si le passage principal a réussi
+    - cron: "30 13 * * 2-6"   # rattrapage 2 (dernier) : c'est lui qui signale l'échec si la panne persiste
   workflow_dispatch:
 permissions:
   contents: write
@@ -34,7 +35,7 @@ jobs:
         id: collecte
         if: steps.etat.outputs.deja != 'oui'
         # Un passage qui échoue n'alerte pas tant qu'un rattrapage est prévu après lui.
-        continue-on-error: ${{ github.event_name == 'schedule' && github.event.schedule != '30 13 * * *' }}
+        continue-on-error: ${{ github.event_name == 'schedule' && github.event.schedule != '30 13 * * 2-6' }}
         run: |
           python3 collect_boamp.py regles
           for essai in 1 2 3; do
