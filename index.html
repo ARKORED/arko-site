@@ -778,10 +778,18 @@ body.mo .hd-pr{opacity:0}
 :root{--sat:env(safe-area-inset-top,0px);--hh:calc(64px + var(--sat))}
 @media(max-width:900px){:root{--hh:calc(56px + var(--sat))}}
 .hd{padding-top:var(--sat)}
+/* fond general bleu nuit (Safari d'iPhone en colore la zone de l'heure) ; le creme et ses croix passent sur le contenu */
+body{background:var(--an)}
+main{background:var(--cr) var(--x) -24px -24px/48px 48px}
 /* l'accueil occupe tout l'ecran, barre d'adresse flottante comprise ; la fleche reste au-dessus de la barre */
 @supports(height:100lvh){
  .hero{height:100lvh}
  .cue{bottom:calc(22px + 100lvh - 100svh)}
+ /* ecrans tactiles : 70 px de plus sous la barre d'adresse flottante de Safari, le contenu reste centre dans la partie visible */
+ @media(hover:none) and (pointer:coarse){
+  .hero{height:calc(100lvh + 70px);padding-bottom:70px;box-sizing:border-box}
+  .cue{bottom:calc(92px + 100lvh - 100svh)}
+ }
 }
 @media(prefers-reduced-motion:reduce){
  .vol::after{display:none}
