@@ -785,6 +785,9 @@ main{background:var(--cr) var(--x) -24px -24px/48px 48px}
  @media(hover:none) and (pointer:coarse){
   .hero{height:calc(100lvh + 70px);padding-bottom:70px;box-sizing:border-box}
   .cue{bottom:calc(92px + 100lvh - 100svh)}
+  /* le menu descend aussi sous la barre d'adresse ; les rubriques restent centrees dans la partie visible */
+  .menu{bottom:auto;height:calc(100lvh + 70px)}
+  .menu-l{padding-bottom:calc(110px + 100lvh - 100svh)}
  }
 }
 @media(prefers-reduced-motion:reduce){
