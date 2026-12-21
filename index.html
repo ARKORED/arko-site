@@ -837,7 +837,7 @@ function folds(el,rows,origin,spread,base,al){
  if(al){r0=Math.floor((al.y-1)/H);dy=al.y-(r0+1)*H;k0=Math.floor((al.x-W/2)/(W/2));if(((k0+r0)%2+2)%2)k0--;dx=al.x-W/2-k0*W/2}
  var cols=Math.ceil(w/(W/2))+4,ox=origin[0]*w,oy=origin[1]*h,maxd=Math.hypot(Math.max(ox,w-ox),Math.max(oy,h-oy)),list=[];
  function P(a){return a.map(function(v){return v[0].toFixed(1)+','+v[1].toFixed(1)}).join(' ')}
- for(var r=-1;r<=rows;r++)for(var k=-3;k<cols;k++){
+ for(var r=-1;r<=Math.ceil(rows);r++)for(var k=-3;k<cols;k++){
   var up=((k+r)%2+2)%2===0,x=k*W/2+dx,y=r*H+dy,cx=x+W/2,s=cx>ox,f=D.createElementNS(NS,'polygon');
   if(y+H<0||y>h||x+W<0||x>w)continue;
   f.setAttribute('points',up?P([[cx,y],[x+W,y+H],[x,y+H]]):P([[x,y],[x+W,y],[cx,y+H]]));
@@ -856,7 +856,8 @@ function intro(){
  /* le pignon est un triangle du motif, cale sur sa place dans le logo ; le pliage part de lui */
  var pg=D.querySelector('.hero .qpg'),hr=hf.getBoundingClientRect(),o=[.5,.5],al=null;
  if(pg){var b=pg.getBoundingClientRect();al={x:b.left+b.width/2-hr.left,y:b.bottom-hr.top,h:b.height};o=[al.x/hr.width,(al.y-b.height/2)/hr.height]}
- folds(hf,mob()?7:5,o,1.05,.35,al);
+ /* telephone : meme taille de triangle que le menu (8 rangees sur la hauteur de l'ecran) */
+ folds(hf,mob()?hf.clientHeight/(D.getElementById('menu').clientHeight/8):5,o,1.05,.35,al);
  requestAnimationFrame(function(){requestAnimationFrame(function(){
   if(/freeze/.test(location.search))return;
   setTimeout(function(){hf.classList.add('open')},350);
