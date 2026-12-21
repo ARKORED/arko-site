@@ -892,6 +892,8 @@ function mext(){
   g([[W/2,0],[W,H],[0,H]])+g([[W,H],[1.5*W,2*H],[W/2,2*H]])+g([[0,H],[W/2,2*H],[-W/2,2*H]])+'</svg>")';
  mx.style.backgroundSize=W.toFixed(2)+'px '+(2*H).toFixed(2)+'px';
  mx.style.top=(scrollY+menu.getBoundingClientRect().top).toFixed(1)+'px';mx.style.height=Math.round(innerHeight*1.5+200)+'px'}
+/* menu ouvert : la page ne defile plus derriere (sinon le fond de triangles du bas bouge) */
+D.addEventListener('touchmove',function(e){if(B.classList.contains('mo'))e.preventDefault()},{passive:false});
 function setMenu(o){
  if(o){var fs=folds(mf,mob()?8:6,[1,0],.5,0);
   menu.offsetWidth;menu.classList.add('open');B.classList.add('mo');mext()}
