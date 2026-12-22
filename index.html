@@ -802,6 +802,9 @@ main{background:var(--cr) var(--x) -24px -24px/48px 48px}
 .menu .fc,.menu .fc.t2{fill:#081318;stroke:#081318}
 .menu.open .fc{fill:var(--an);stroke:var(--an)}
 .menu.open .fc.t2{fill:#16323F;stroke:#16323F}
+/* origami : les ombres du triangle brique s'effacent quand il rejoint le logo */
+.fc.k .fo{opacity:.4;transition:opacity .9s 1.05s}
+.hero-folds.open .fc.k .fo{opacity:0}
 /* --- telephone : fond de triangles sous le menu, jusqu'en bas de l'ecran (voir mext dans le script) --- */
 .mext{display:none}
 @media(max-width:900px){
@@ -863,19 +866,38 @@ var D=document,B=D.body,root=D.documentElement,K=.607,reduce=matchMedia('(prefer
 function clamp(v){return v<0?0:v>1?1:v}
 function mob(){return innerWidth<=900}
 
+/* --- origami (accueil et menu) : lumiere en haut a gauche, faces plates, ombre courte et filet de lumiere au bord des plis (meme esprit que les chiffres creuses). Pointe en haut = pli en relief, eclaire a gauche ; pointe en bas = creux, qui recoit l'ombre des plis voisins.
+   Degrades SVG simples : Safari ignore les filtres sur les formes SVG --- */
+var ORI={hero:{u:'#ECE2CF',d:'#E0D7C5',o:'#10252F',c:'#ECE2CF',f:.035,b:.15,l:.7,t:[0,.01,.02,.005,.028,.014]},menu:{u:'#10252F',d:'#16323F',o:'#081318',c:'#ECE2CF',f:.16,b:.5,l:.13,t:[0,.07,.13,.03,.17,.1]}};
+function oriDefs(p,n,W,H){
+ var q=Math.hypot(H,W/2),nx=H/q,ny=W/2/q,L=W*nx,
+  g=function(id,x1,y1,x2,y2,st){return '<linearGradient id="'+n+id+'" gradientUnits="userSpaceOnUse" x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'">'+st.map(function(a){return '<stop offset="'+a[0]+'" stop-color="'+a[1]+'" stop-opacity="'+a[2]+'"/>'}).join('')+'</linearGradient>'};
+ return '<defs>'+g('u',W/4,H/2,W/4+nx*L,H/2+ny*L,[[0,p.c,p.l],[.01,p.c,p.l*.7],[.024,p.c,0],[.03,p.o,0],[1,p.o,p.f]])+
+  g('g',W/4,H/2,W/4+nx*L,H/2-ny*L,[[0,p.o,p.b],[.03,p.o,p.b*.45],[.11,p.o,0]])+
+  g('h',0,0,0,H,[[0,p.o,p.b],[.025,p.o,p.b*.45],[.09,p.o,0]])+'</defs>'}
+function oriTeinte(p,up,r,k){
+ var m=((r%4+4)%4)*6+(k%6+6)%6,t=p.t[(m*5+(m>>2)*7)%6],h=function(c){return [1,3,5].map(function(i){return parseInt(c.substr(i,2),16)})},a=h(up?p.u:p.d),b=h(p.o);
+ return 'rgb('+a.map(function(v,i){return Math.round(v*(1-t)+b[i]*t)}).join(',')+')'}
+function oriFace(n,W,H,up){
+ var pt=up?[W/2,0,W,H,0,H]:[0,0,W,0,W/2,H],a='<polygon stroke="none" points="'+pt.map(function(v){return v.toFixed(1)}).join(' ')+'" ';
+ return up?a+'fill="url(#'+n+'u)"/>':a+'fill="url(#'+n+'g)"/>'+a+'fill="url(#'+n+'h)"/>'}
+
 /* --- facettes triangulaires : pente du A du logo (demi-base = 0,607 x hauteur) --- */
-function folds(el,rows,origin,spread,base,al){
+function folds(el,rows,origin,spread,base,al,ori){
  el.innerHTML='';var w=el.clientWidth,h=el.clientHeight;if(!w||!h)return[];
  var NS='http://www.w3.org/2000/svg',sv=D.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 '+w+' '+h);sv.setAttribute('preserveAspectRatio','none');sv.setAttribute('class','fsv');
  var H=h/rows,W=2*K*H,dx=0,dy=0,r0=0,k0=0;
  /* alignement : un triangle de la grille tombe pile sur le pignon du logo (meme pente) */
  if(al){r0=Math.floor((al.y-1)/H);dy=al.y-(r0+1)*H;k0=Math.floor((al.x-W/2)/(W/2));if(((k0+r0)%2+2)%2)k0--;dx=al.x-W/2-k0*W/2}
- var cols=Math.ceil(w/(W/2))+4,ox=origin[0]*w,oy=origin[1]*h,maxd=Math.hypot(Math.max(ox,w-ox),Math.max(oy,h-oy)),list=[];
+ var cols=Math.ceil(w/(W/2))+4,ox=origin[0]*w,oy=origin[1]*h,maxd=Math.hypot(Math.max(ox,w-ox),Math.max(oy,h-oy)),list=[],op=ORI[ori];
+ if(op)sv.innerHTML=oriDefs(op,ori,W,H);
  function P(a){return a.map(function(v){return v[0].toFixed(1)+','+v[1].toFixed(1)}).join(' ')}
  for(var r=-1;r<=Math.ceil(rows);r++)for(var k=-3;k<cols;k++){
-  var up=((k+r)%2+2)%2===0,x=k*W/2+dx,y=r*H+dy,cx=x+W/2,s=cx>ox,f=D.createElementNS(NS,'polygon');
+  var up=((k+r)%2+2)%2===0,x=k*W/2+dx,y=r*H+dy,cx=x+W/2,s=cx>ox,f=D.createElementNS(NS,op?'g':'polygon'),pts;
   if(y+H<0||y>h||x+W<0||x>w)continue;
-  f.setAttribute('points',up?P([[cx,y],[x+W,y+H],[x,y+H]]):P([[x,y],[x+W,y],[cx,y+H]]));
+  pts=up?P([[cx,y],[x+W,y+H],[x,y+H]]):P([[x,y],[x+W,y],[cx,y+H]]);
+  if(op)f.innerHTML='<polygon points="'+pts+'"'+(al&&up&&r===r0&&k===k0?'':' style="fill:'+oriTeinte(op,up,r,k)+';stroke:'+oriTeinte(op,up,r,k)+'"')+'/><g class="fo" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+')">'+oriFace(ori,W,H,up)+'</g>';
+  else f.setAttribute('points',pts);
   f.setAttribute('class','fc '+(up?'up':'dn t2')+(s?' s':''));
   f.style.transformOrigin=(s?x+W:x).toFixed(1)+'px '+(up?y+H:y).toFixed(1)+'px';
   var cy=y+(up?H*.66:H*.33),d=Math.hypot(cx-ox,cy-oy)/maxd;
@@ -891,8 +913,8 @@ function intro(){
  /* le pignon est un triangle du motif, cale sur sa place dans le logo ; le pliage part de lui */
  var pg=D.querySelector('.hero .qpg'),hr=hf.getBoundingClientRect(),o=[.5,.5],al=null;
  if(pg){var b=pg.getBoundingClientRect();al={x:b.left+b.width/2-hr.left,y:b.bottom-hr.top,h:b.height};o=[al.x/hr.width,(al.y-b.height/2)/hr.height]}
- /* telephone : meme taille de triangle que le menu (8 rangees sur la hauteur de l'ecran) */
- folds(hf,mob()?hf.clientHeight/(D.getElementById('menu').clientHeight/8):5,o,1.05,.35,al);
+ /* telephone : meme taille de triangle que le menu (10 rangees sur la hauteur de l'ecran) */
+ folds(hf,mob()?hf.clientHeight/(D.getElementById('menu').clientHeight/10):6.25,o,1.05,.35,al,'hero');
  requestAnimationFrame(function(){requestAnimationFrame(function(){
   if(/freeze/.test(location.search))return;
   setTimeout(function(){hf.classList.add('open')},350);
@@ -912,16 +934,16 @@ var mx=null;
 function mext(){
  if(!mob())return;
  if(!mx){mx=D.createElement('i');mx.className='mext';mx.setAttribute('aria-hidden','true');B.appendChild(mx)}
- var H=mf.clientHeight/8,W=2*K*H,P=function(a){return a.map(function(v){return v[0].toFixed(2)+','+v[1].toFixed(2)}).join(' ')},
-  g=function(a){return "<polygon fill='%2310252F' stroke='%2310252F' stroke-width='1.6' stroke-linejoin='round' points='"+P(a)+"'/>"};
- mx.style.backgroundImage='url("data:image/svg+xml,'+"<svg xmlns='http://www.w3.org/2000/svg' width='"+W.toFixed(2)+"' height='"+(2*H).toFixed(2)+"'><rect width='100%25' height='100%25' fill='%2316323F'/>"+
-  g([[W/2,0],[W,H],[0,H]])+g([[W,H],[1.5*W,2*H],[W/2,2*H]])+g([[0,H],[W/2,2*H],[-W/2,2*H]])+'</svg>")';
- mx.style.backgroundSize=W.toFixed(2)+'px '+(2*H).toFixed(2)+'px';
+ var H=mf.clientHeight/10,W=2*K*H,t='',r,k,up,x,y;
+ for(r=0;r<4;r++)for(k=-1;k<6;k++){up=(k+r)%2===0;x=k*W/2;y=r*H;
+  [0,3*W].forEach(function(d){t+='<g transform="translate('+(x+d).toFixed(1)+' '+y.toFixed(1)+')"><polygon fill="'+oriTeinte(ORI.menu,up,r,k)+'" stroke="'+oriTeinte(ORI.menu,up,r,k)+'" stroke-width="1.6" stroke-linejoin="round" points="'+(up?[W/2,0,W,H,0,H]:[0,0,W,0,W/2,H]).map(function(v){return v.toFixed(1)}).join(' ')+'"/>'+oriFace('m',W,H,up)+'</g>'})}
+ mx.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+(3*W).toFixed(2)+'" height="'+(4*H).toFixed(2)+'">'+oriDefs(ORI.menu,'m',W,H)+t+'</svg>')+'")';
+ mx.style.backgroundSize=(3*W).toFixed(2)+'px '+(4*H).toFixed(2)+'px';
  mx.style.top=(scrollY+menu.getBoundingClientRect().top).toFixed(1)+'px';mx.style.height=Math.round(innerHeight*1.5+200)+'px'}
 /* menu ouvert : la page ne defile plus derriere (sinon le fond de triangles du bas bouge) */
 D.addEventListener('touchmove',function(e){if(B.classList.contains('mo'))e.preventDefault()},{passive:false});
 function setMenu(o){
- if(o){var fs=folds(mf,mob()?8:6,[1,0],.5,0);
+ if(o){var fs=folds(mf,mob()?10:7.5,[1,0],.5,0,null,'menu');
   menu.offsetWidth;menu.classList.add('open');B.classList.add('mo');mext()}
  else{[].forEach.call(mf.querySelectorAll('.fc'),function(f){f.style.setProperty('--d',((1-f._d)*.25).toFixed(3)+'s')});menu.classList.remove('open');B.classList.remove('mo');setTimeout(function(){if(mx&&!B.classList.contains('mo'))mx.style.height='0'},400)}
  mb.setAttribute('aria-expanded',o);menu.setAttribute('aria-hidden',!o)}
