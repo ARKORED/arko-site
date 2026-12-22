@@ -678,6 +678,9 @@ body.mo .hd-pr{opacity:0}
 .band.navy .band-ph{opacity:.3}
 .p-ph .ph{background-color:var(--an);background-blend-mode:luminosity;filter:brightness(1.1) contrast(1.12)}
 .p-ph .ph::after{content:"";position:absolute;inset:0;background:var(--cr);mix-blend-mode:multiply}
+/* effet bleu nuit a 60 % : la photo d'origine revient par-dessus a 40 % */
+.p-ph .ph::before{content:"";position:absolute;inset:0;z-index:1;background:var(--hd) center/cover;background-position:inherit;opacity:.4}
+@media(max-width:900px){.p-ph .ph::before{background-image:var(--im)}}
 .p-ph::before{content:"";position:absolute;inset:20px;z-index:4;pointer-events:none;
  background:
   linear-gradient(var(--cr),var(--cr)) 0 0/26px 1.5px no-repeat,linear-gradient(var(--cr),var(--cr)) 0 0/1.5px 26px no-repeat,
@@ -848,7 +851,7 @@ body.mo .mb i{background:var(--an)}
 .p-ph.ct-ph{height:clamp(260px,46vh,440px);margin-bottom:0;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 70px))}
 /* photo en couleur (saturation 75 %), sans le virage bleu nuit des autres */
 .ct-ph .ph{background-position:50% 56%;background-blend-mode:normal;filter:saturate(.75)}
-.ct-ph .ph::after{display:none}
+.ct-ph .ph::before,.ct-ph .ph::after{display:none}
 .exw{padding-bottom:clamp(50px,6vw,90px)!important}
 .ct-top{padding-top:clamp(50px,6vw,90px)}
 @media(max-width:900px){.p-ph.ct-ph{height:230px;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 36px))}.ct-ph .ph{background-position:50% 45%}}
