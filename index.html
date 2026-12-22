@@ -799,9 +799,16 @@ main{background:var(--cr) var(--x) -24px -24px/48px 48px}
 .hero-folds .fc.t2,.p-ph .folds .fc.t2{fill:#E0D7C5;stroke:#E0D7C5}
 .folds.open .fc{fill:#8E887C;stroke:#8E887C}
 .hero-folds.open .fc.k{fill:var(--br);stroke:var(--br)}
-.menu .fc,.menu .fc.t2{fill:#081318;stroke:#081318}
-.menu.open .fc{fill:var(--an);stroke:var(--an)}
-.menu.open .fc.t2{fill:#16323F;stroke:#16323F}
+.menu .fc,.menu .fc.t2{fill:#8E887C;stroke:#8E887C}
+.menu.open .fc{fill:var(--cr);stroke:var(--cr)}
+.menu.open .fc.t2{fill:#E3DAC8;stroke:#E3DAC8}
+/* menu creme : textes, logo et croix en bleu nuit ; la barre du haut s'efface */
+.menu-l a{color:var(--an)}
+.menu-l a b{color:rgba(16,37,47,.62)}
+.hd-svg path,.mb i{transition:fill .3s,background .3s,transform .45s var(--ease),opacity .3s}
+body.mo .hd,body.mo .hd.on{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.mo .hd-svg path:not([fill="#8F3628"]){fill:var(--an)}
+body.mo .mb i{background:var(--an)}
 /* origami : les ombres du triangle brique s'effacent quand il rejoint le logo */
 .fc.k .fo{opacity:.4;transition:opacity .9s 1.05s}
 .hero-folds.open .fc.k .fo{opacity:0}
@@ -868,7 +875,7 @@ function mob(){return innerWidth<=900}
 
 /* --- origami (accueil et menu) : lumiere en haut a gauche, faces plates, ombre courte et filet de lumiere au bord des plis (meme esprit que les chiffres creuses). Pointe en haut = pli en relief, eclaire a gauche ; pointe en bas = creux, qui recoit l'ombre des plis voisins.
    Degrades SVG simples : Safari ignore les filtres sur les formes SVG --- */
-var ORI={hero:{u:'#ECE2CF',d:'#E0D7C5',o:'#10252F',c:'#ECE2CF',f:.035,b:.15,l:.7,t:[0,.01,.02,.005,.028,.014]},menu:{u:'#10252F',d:'#16323F',o:'#081318',c:'#ECE2CF',f:.16,b:.5,l:.13,t:[0,.07,.13,.03,.17,.1]}};
+var ORI={hero:{u:'#ECE2CF',d:'#E3DAC8',o:'#10252F',c:'#ECE2CF',f:.026,b:.112,l:.52,t:[0,.0075,.015,.004,.021,.0105]}};ORI.menu=ORI.hero;
 function oriDefs(p,n,W,H){
  var q=Math.hypot(H,W/2),nx=H/q,ny=W/2/q,L=W*nx,
   g=function(id,x1,y1,x2,y2,st){return '<linearGradient id="'+n+id+'" gradientUnits="userSpaceOnUse" x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'">'+st.map(function(a){return '<stop offset="'+a[0]+'" stop-color="'+a[1]+'" stop-opacity="'+a[2]+'"/>'}).join('')+'</linearGradient>'};
@@ -942,7 +949,9 @@ function mext(){
  mx.style.top=(scrollY+menu.getBoundingClientRect().top).toFixed(1)+'px';mx.style.height=Math.round(innerHeight*1.5+200)+'px'}
 /* menu ouvert : la page ne defile plus derriere (sinon le fond de triangles du bas bouge) */
 D.addEventListener('touchmove',function(e){if(B.classList.contains('mo'))e.preventDefault()},{passive:false});
+var tc=D.querySelector('meta[name="theme-color"]');
 function setMenu(o){
+ if(tc)tc.content=o?'#ECE2CF':'#10252F';
  if(o){var fs=folds(mf,mob()?10:7.5,[1,0],.5,0,null,'menu');
   menu.offsetWidth;menu.classList.add('open');B.classList.add('mo');mext()}
  else{[].forEach.call(mf.querySelectorAll('.fc'),function(f){f.style.setProperty('--d',((1-f._d)*.25).toFixed(3)+'s')});menu.classList.remove('open');B.classList.remove('mo');setTimeout(function(){if(mx&&!B.classList.contains('mo'))mx.style.height='0'},400)}
