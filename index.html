@@ -995,7 +995,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(upd)}},
 /* Chiffres creuses dans le papier, colores au fond du creux. Lumiere en haut a gauche. Valeurs mesurees sur une image de debossage, en proportion de la taille du chiffre.
    Canvas a la resolution de l'ecran (les filtres SVG sont flous et decales sur Safari) ; le vrai texte reste dans la page. */
 (function(){
-var SEL='.card-n,.step-no,.fn,.n50,.ofc-no,.tv,.ouv-v',DX=.6,DY=.8,PAD=12;
+var SEL='.card-n,.step-no,.fn,.n50,.ofc-no,.tv,.ouv-v,.big2',DX=.6,DY=.8,PAD=12;
 function rgb(c){return c.match(/[\d.]+/g).slice(0,3).map(Number)}
 function clair(c){return c[0]*.3+c[1]*.59+c[2]*.11>140}
 /* position reelle de chaque caractere (chiffres tabulaires), mesuree hors des transformations 3D */
@@ -1024,7 +1024,7 @@ function setup(el){
     for(i=0;i<A.length;i++)A[i]=d[4*i+3]/255;
     function at(x,y){if(x<0||y<0||x>=w-1||y>=h-1)return 0;var X=x|0,Y=y|0,p=x-X,q=y-Y,i=Y*w+X;return (A[i]*(1-p)+A[i+1]*p)*(1-q)+(A[i+w]*(1-p)+A[i+w+1]*p)*q}
     /* petites tailles : la paroi garde au moins l'epaisseur d'un point d'ecran */
-    var t1=Math.max(1.9,fs*.0105),t2=Math.max(.8,fs*.0035),t3=lt?Math.max(.6,fs*.0022):Math.max(1.1,fs*.0042);
+    var t1=Math.max(2.1,fs*.0116),t2=Math.max(.8,fs*.0035),t3=lt?Math.max(.7,fs*.0025):Math.max(1.25,fs*.0048);
     function marche(x,y,sg,t,inv){var s=0,W=0,j,e,st=Math.max(.75,t/3);for(j=st*.5;j<t*4;j+=st){e=Math.exp(-j/t);W+=e;s+=e*(inv?1-at(x+sg*j*DX,y+sg*j*DY):at(x+sg*j*DX,y+sg*j*DY))}return s/W}
     var P=Math.ceil(t1*4),SH=lt?[8,19,24]:[16,37,47],HI=[255,250,240];
     /* seuls les blocs proches d'un bord sont calcules : le reste est uni, deja dessine */
@@ -1033,10 +1033,10 @@ function setup(el){
     for(y=0;y<bh;y++)for(x=0;x<bw;x++){a=0;for(Y=Math.max(0,y-1);Y<=Math.min(bh-1,y+1);Y++)for(X=Math.max(0,x-1);X<=Math.min(bw-1,x+1);X++)a|=M[Y*bw+X];Z[y*bw+x]=a===3}
     for(y=1;y<h-1;y++)for(x=1;x<w-1;x++){if(!Z[(y/P|0)*bw+(x/P|0)]){x+=P-1-x%P;continue}i=y*w+x;var a=A[i],R=0,G=0,B=0,al=0;
       if(a<1){ /* papier autour : bord arrondi dans l'ombre, tranche opposee eclairee */
-        var o=.3*marche(x,y,1,t2),l=marche(x,y,-1,t3)*(lt?.55:1);
-        if(l>o){R=HI[0];G=HI[1];B=HI[2];al=Math.min(1,l*1.7)}else if(o>.004){R=SH[0];G=SH[1];B=SH[2];al=o}
+        var o=.36*marche(x,y,1,t2),l=marche(x,y,-1,t3)*(lt?.66:1);
+        if(l>o){R=HI[0];G=HI[1];B=HI[2];al=Math.min(1,l*2)}else if(o>.004){R=SH[0];G=SH[1];B=SH[2];al=o}
         if(al<.004)al=0}
-      if(a>0){var s=(lt?.6:.62)*marche(x,y,-1,t1,true),r=ink[0]*(1-s)+SH[0]*s,v=ink[1]*(1-s)+SH[1]*s,b=ink[2]*(1-s)+SH[2]*s,m=a+al*(1-a);
+      if(a>0){var s=(lt?.72:.74)*marche(x,y,-1,t1,true),r=ink[0]*(1-s)+SH[0]*s,v=ink[1]*(1-s)+SH[1]*s,b=ink[2]*(1-s)+SH[2]*s,m=a+al*(1-a);
         R=(r*a+R*al*(1-a))/m;G=(v*a+G*al*(1-a))/m;B=(b*a+B*al*(1-a))/m;al=m}
       d[4*i]=R;d[4*i+1]=G;d[4*i+2]=B;d[4*i+3]=al*255}
     g.putImageData(im,0,0);}
