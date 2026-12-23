@@ -999,7 +999,10 @@ function tramePhoto(){
  e.style.setProperty('--th','url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'"><path fill="none" stroke="#ECE2CF" stroke-width=".3" stroke-opacity="'+(mob()?.15:.3)+'" d="'+court(casesAccueil(w,h,{x:b.left+b.width/2-r.left,y:b.bottom-r.top,h:b.height}).map(function(a){return a.p.l}).join(''))+'"/></svg>')+'")')}
 /* rideau des photos : meme voile et memes durees que l'accueil, ouvert depuis le coin bas gauche */
 function rideau(el){var G=pasLogo(),v=voile(el,pave(Math.ceil(el.clientWidth/G),Math.ceil(el.clientHeight/G),2026).map(function(b){return{b:b,p:motif(b,G,0,0)}}),[0,1]);
- v.pose(0);v.joue(1,810,630,function(){el.classList.add('gone');el.innerHTML=''})}
+ v.pose(0);
+ /* apres un saut par le menu, la photo se prepare encore : le rideau attend 6 images regulieres (600 ms au plus) */
+ var n=0,av=0,t0=performance.now();requestAnimationFrame(function pret(t){n=av&&t-av<40?n+1:0;av=t;if(n<6&&t-t0<600)requestAnimationFrame(pret);
+  else v.joue(1,810,630,function(){el.classList.add('gone');el.innerHTML=''})})}
 /* accueil : la trame est calee pour que son A tombe sur le A du logo ; seul triangle brique = le pignon */
 function trameAccueil(el,al,o){
  var w=el.clientWidth,h=el.clientHeight;if(!w||!h)return function(){};
