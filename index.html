@@ -812,7 +812,7 @@ body.mo .mb i{background:var(--an)}
 .mext{display:none}
 @media(max-width:900px){
  .mext{display:block;position:absolute;left:0;right:0;z-index:54;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
- body.mo .mext{opacity:1;visibility:visible;transition:opacity .3s .8s}
+ body.mo .mext{opacity:1;visibility:visible;transition:opacity .2s .48s}
 }
 /* --- telephone : grands titres et introductions un cran plus epais, plus lisibles --- */
 @media(max-width:900px){
@@ -874,7 +874,12 @@ main,.sheet-p,.fl-f{background:var(--cr) var(--tc,none)}
 .menu .folds{bottom:-1px}
 .folds canvas{display:block;width:100%;height:100%}
 .folds canvas+svg{position:absolute;inset:0;width:100%;height:100%}
-.menu.open .menu-l li{transition-delay:calc(.7s + var(--i) * 70ms)}
+.menu{transition:none}
+.menu-l li{transition-duration:.27s}
+.menu.open .menu-l li{transition-delay:calc(.42s + var(--i) * 42ms)}
+/* place de la barre de defilement gardee : la page ne saute plus de cote quand le defilement est rendu ou bloque */
+html{scrollbar-gutter:stable}
+html:has(body.ld){background:var(--cr)}
 @media(prefers-reduced-motion:reduce){.menu .folds{display:block}}
 /* listes sur la trame : sans filets, ils se confondaient avec elle */
 .gains li,.prose .l li,.ctc-l li{border-bottom:0}
@@ -981,19 +986,22 @@ function voile(el,cases,o){
   p.f.forEach(function(f){s.globalAlpha=TEINTE[f[1]];s.fill(new Path2D(f[0]),'evenodd')});s.globalAlpha=.15;s.stroke(new Path2D(p.l));
   a.X=Math.round(p.x*z);a.Y=Math.round(p.y*z);a.W=Math.round((p.x+p.w)*z)-a.X;a.H=Math.round((p.y+p.h)*z)-a.Y; /* au pixel pres : aucun filet entre deux cases */
   a.d=Math.hypot(p.x+p.w/2-ox,p.y+p.h/2-oy)/maxd;a.u=1;return true});
- function trou(a,lo,hi,al){var p=a.p;c.globalAlpha=al;c.beginPath();niveau(c,a.b,p,Math.max(0,lo));c.fill();c.beginPath();c.rect(p.x-9*p.w,p.y-9*p.h,p.w*19,p.h*19);niveau(c,a.b,p,hi);c.fill('evenodd')}
+ /* la lettre qui reste est peinte d'un seul trace (contour exterieur moins contour interieur) avec le motif pour encre : ni image recopiee, ni gomme */
+ var encre=c.createPattern(src,'no-repeat');encre.setTransform(new DOMMatrix([1/z,0,0,1/z,0,0]));
+ function bande(a,lo,hi,al){c.globalAlpha=al;c.beginPath();niveau(c,a.b,a.p,hi);if(lo>0)niveau(c,a.b,a.p,lo);c.fill('evenodd')}
  function dessine(a){
-  var u=a.u,g=BANDE[a.b.t],m=(g[0]+g[1])/2,e,lo,hi,f;c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.globalAlpha=1;c.clearRect(a.X,a.Y,a.W,a.H);if(u>=1)return;
-  c.save();c.beginPath();c.rect(a.X,a.Y,a.W,a.H);c.clip();c.globalAlpha=1-doux((u-.2)/.8);c.drawImage(src,a.X,a.Y,a.W,a.H,a.X,a.Y,a.W,a.H);
-  if(u>0){e=doux(u/.75);lo=g[0]*e;hi=g[2]-(g[2]-g[1])*e;e=doux((u-.6)/.4);lo+=(m-lo)*e;hi+=(m-hi)*e;f=.03*Math.min(1,u*5)*(1-e);
-   c.globalCompositeOperation='destination-out';c.setTransform(z,0,0,z,0,0);trou(a,lo+f,hi-f,.5);trou(a,lo,hi,1)}
-  c.restore()}
+  var u=a.u,g=BANDE[a.b.t],m=(g[0]+g[1])/2,e,lo,hi,f,al;c.setTransform(1,0,0,1,0,0);c.clearRect(a.X,a.Y,a.W,a.H);if(u>=1)return;
+  if(u<=0){c.globalAlpha=1;c.drawImage(src,a.X,a.Y,a.W,a.H,a.X,a.Y,a.W,a.H);return}
+  e=doux(u/.75);lo=g[0]*e;hi=g[2]-(g[2]-g[1])*e;e=doux((u-.6)/.4);lo+=(m-lo)*e;hi+=(m-hi)*e;f=.03*Math.min(1,u*5)*(1-e);al=1-doux((u-.2)/.8);
+  c.save();c.beginPath();c.rect(a.X,a.Y,a.W,a.H);c.clip();c.setTransform(z,0,0,z,0,0);c.fillStyle=encre;
+  if(f>.002){bande(a,lo-f,hi+f,al/2);al=al/2/(1-al/2)} /* bord adouci */
+  bande(a,lo,hi,al);c.restore()}
  el.innerHTML='';el.appendChild(cv);
  return{w:w,h:h,pose:function(u){cases.forEach(function(a){a.u=u;dessine(a)})},
-  joue:function(cible,T,etal){var t0=performance.now(),n=++tour;cases.forEach(function(a){a.v=a.u});
-   (function pas(){if(n!==tour)return;var t=performance.now()-t0,reste=false;
+  joue:function(cible,T,etal,fin){var t=0,av=performance.now(),n=++tour;cases.forEach(function(a){a.v=a.u});
+   (function pas(){if(n!==tour)return;var mt=performance.now(),reste=false;t+=Math.min(mt-av,50);av=mt; /* une image en retard ne fait pas sauter l'animation */
     cases.forEach(function(a){var k=clamp((t-a.d*etal)/T),u=a.v+(cible-a.v)*k;if(k<1)reste=true;if(u!==a.u){a.u=u;dessine(a)}});
-    if(reste)requestAnimationFrame(pas)})()}}}
+    if(reste)requestAnimationFrame(pas);else if(fin)fin()})()}}}
 function casesAccueil(w,h,al){
  var G=al.h/.995,ax=al.x-1.5*G,ay=al.y-2*G,ca=Math.ceil(ax/G),ra=Math.ceil(ay/G),ox=ax-ca*G,oy=ay-ra*G;
  return pave(Math.ceil((w-ox)/G)+1,Math.ceil((h-oy)/G)+1,2026,[ca,ra]).map(function(b,i){b.k=!i;return{b:b,p:motif(b,G,ox,oy)}})}
@@ -1009,7 +1017,7 @@ function trameAccueil(el,al,o){
  var v=voile(el,casesAccueil(w,h,al),o),sv=D.createElement('div');
  v.pose(0);
  sv.innerHTML='<svg class="fsv" viewBox="0 0 '+w+' '+h+'"><polygon class="fc k" points="'+[al.x,al.y-al.h,al.x+al.h*.607,al.y,al.x-al.h*.607,al.y].map(function(v){return v.toFixed(2)}).join(' ')+'"/></svg>';el.appendChild(sv.firstChild);
- return function(){v.joue(1,1350,1050)}}
+ return function(fin){v.joue(1,810,630,fin)}}
 
 /* --- accueil : le triangle brique du logo, puis la feuille se deplie --- */
 var hf=D.querySelector('[data-folds="hero"]');
@@ -1021,16 +1029,14 @@ function intro(){
  var ouvre=trameAccueil(hf,al,o);
  requestAnimationFrame(function(){requestAnimationFrame(function(){
   if(/freeze/.test(location.search))return;
-  setTimeout(function(){hf.classList.add('open');ouvre()},350);
-  setTimeout(function(){B.classList.add('go')},700);
-  setTimeout(function(){B.classList.remove('ld')},1500);
-  setTimeout(function(){B.classList.add('pg')},2750);
-  setTimeout(function(){B.classList.add('lt')},2800);
-  setTimeout(function(){hf.classList.add('gone');hf.innerHTML=''},2900)})})}
+  setTimeout(function(){hf.classList.add('open');ouvre(function(){ /* tout ce qui touche a la page attend la fin du voile */
+   B.classList.add('pg','lt');B.classList.remove('ld');
+   setTimeout(function(){hf.classList.add('gone');hf.innerHTML='';(window.requestIdleCallback||setTimeout)(mVoile)},120)})},350);
+  setTimeout(function(){B.classList.add('go')},560)})})}
 (D.fonts&&D.fonts.ready?D.fonts.ready:Promise.resolve()).then(function(){intro();trames();tramePhoto()});
 var trw=root.clientWidth;addEventListener('resize',function(){if(root.clientWidth!==trw){trw=root.clientWidth;trames();tramePhoto()}});
 setTimeout(function(){if(B.classList.contains('ld')&&!hf.classList.contains('open'))intro()},2500);
-setTimeout(function(){B.classList.add('pg','lt')},6000);
+setTimeout(function(){B.classList.add('pg','lt');B.classList.remove('ld')},6000);
 
 /* --- menu qui se deplie depuis le coin superieur droit --- */
 var mb=D.getElementById('mb'),menu=D.getElementById('menu'),mf=menu.querySelector('[data-folds="menu"]');
@@ -1055,8 +1061,8 @@ D.addEventListener('touchmove',function(e){if(B.classList.contains('mo'))e.preve
 var tc=D.querySelector('meta[name="theme-color"]');
 function setMenu(o){
  if(tc)tc.content=o?'#ECE2CF':'#10252F';
- if(o){mVoile();mv.joue(0,reduce?1:600,reduce?0:300);mext();if(mx)mx.offsetWidth;menu.classList.add('open');B.classList.add('mo')}
- else{if(mv)mv.joue(1,reduce?1:550,reduce?0:250);menu.classList.remove('open');B.classList.remove('mo');setTimeout(function(){if(mx&&!B.classList.contains('mo'))mx.style.height='0'},400)}
+ if(o){menu.style.visibility='';mVoile();mv.joue(0,reduce?1:360,reduce?0:180);mext();if(mx)mx.offsetWidth;menu.classList.add('open');B.classList.add('mo')}
+ else{if(mv){menu.style.visibility='visible';mv.joue(1,reduce?1:330,reduce?0:150,function(){menu.style.visibility=''})} /* visible jusqu'a la vraie fin */menu.classList.remove('open');B.classList.remove('mo');setTimeout(function(){if(mx&&!B.classList.contains('mo'))mx.style.height='0'},400)}
  mb.setAttribute('aria-expanded',o);menu.setAttribute('aria-hidden',!o)}
 mb.addEventListener('click',function(){setMenu(mb.getAttribute('aria-expanded')!=='true')});
 function go(id,delay){var t=id&&id.length>1&&D.querySelector(id);if(!t)return false;if(id==='#contact')openEnv();setTimeout(function(){scrollTo({top:t.getBoundingClientRect().top+scrollY-(id==='#top'?0:0),behavior:reduce?'auto':'smooth'})},delay||0);return true}
