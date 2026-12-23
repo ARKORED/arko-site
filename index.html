@@ -946,11 +946,11 @@ function motif(b,G,ox,oy){
  if(b.t==='q'){var q=[['M'+X+' '+y+'A'+w+' '+w+' 0 0 1 '+x+' '+Y,x,y],['M'+X+' '+Y+'A'+w+' '+w+' 0 0 1 '+x+' '+y,X,y],['M'+x+' '+Y+'A'+w+' '+w+' 0 0 1 '+X+' '+y,X,Y],['M'+x+' '+y+'A'+w+' '+w+' 0 0 1 '+X+' '+Y,x,Y]][b.q];l+=q[0];f.push([q[0]+'L'+q[1]+' '+q[2]+'z',1])}
  return{x:x,y:y,w:w,h:h,l:l,f:f}}
 function court(t){return t.replace(/-?\d+\.\d+/g,function(v){return +(+v).toFixed(2)})}
-/* fond du site : un carreau raccordable, au trait, cale partout derriere le contenu (--tn sur bleu nuit, --tc sur creme) */
+/* fond du site : un carreau raccordable (toute forme qui touche le bord est reprise en face, sinon son trait est coupe en deux), au trait, cale partout derriere le contenu (--tn sur bleu nuit, --tc sur creme) */
 function trames(){
  var G=mob()?30:48,nc=mob()?18:32,nr=mob()?26:20,w=nc*G,h=nr*G,t='';
  pave(nc,nr,1234,null,true).forEach(function(b){[0,-w].forEach(function(x){[0,-h].forEach(function(y){
-  if(x&&b.x+b.w<=nc||y&&b.y+b.h<=nr)return;t+=motif(b,G,x,y).l})})});
+  if(x&&b.x+b.w<nc||y&&b.y+b.h<nr)return;t+=motif(b,G,x,y).l})})});
  [['--tn','#ECE2CF',.2],['--tc','#10252F',.15]].forEach(function(c){
   root.style.setProperty(c[0],'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'"><path fill="none" stroke="'+c[1]+'" stroke-opacity="'+c[2]+'" stroke-width=".2" d="'+court(t)+'"/></svg>')+'")')})}
 /* accueil creme : chaque case s'ouvre selon son propre dessin. niveau(c,b,p,v) trace le contour de la forme a la taille v (1 = bord de la lettre) ;
@@ -1049,7 +1049,7 @@ function mext(){
  if(!mob())return;
  if(!mx){mx=D.createElement('i');mx.className='mext';mx.setAttribute('aria-hidden','true');B.appendChild(mx)}
  var G=pasLogo(),w=(MC*G).toFixed(2),h=(MR*G).toFixed(2),t='',l='';
- mCases().forEach(function(a){[0,-MC*G].forEach(function(x){[0,-MR*G].forEach(function(y){if(x&&a.b.x+a.b.w<=MC||y&&a.b.y+a.b.h<=MR)return;var p=motif(a.b,G,x,y);l+=p.l;
+ mCases().forEach(function(a){[0,-MC*G].forEach(function(x){[0,-MR*G].forEach(function(y){if(x&&a.b.x+a.b.w<MC||y&&a.b.y+a.b.h<MR)return;var p=motif(a.b,G,x,y);l+=p.l;
   p.f.forEach(function(f){t+='<path fill-rule="evenodd" fill-opacity="'+TEINTE[f[1]]+'" d="'+court(f[0])+'"/>'})})})});
  mx.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'"><rect width="100%" height="100%" fill="#ECE2CF"/><g fill="#10252F">'+t+'</g><path fill="none" stroke="#10252F" stroke-opacity=".15" stroke-width=".2" d="'+court(l)+'"/></svg>')+'")';
  mx.style.backgroundSize=w+'px '+h+'px';
