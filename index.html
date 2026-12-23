@@ -811,8 +811,8 @@ body.mo .mb i{background:var(--an)}
 /* --- telephone : fond de triangles sous le menu, jusqu'en bas de l'ecran (voir mext dans le script) --- */
 .mext{display:none}
 @media(max-width:900px){
- .mext{display:block;position:absolute;left:0;right:0;z-index:54;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
- body.mo .mext{opacity:1;visibility:visible;transition:opacity .2s .48s}
+ .mext{display:block;position:absolute;left:0;right:0;z-index:54;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .1s,visibility 0s .1s}
+ body.mo .mext{opacity:1;visibility:visible;transition:opacity .12s .29s}
 }
 /* --- telephone : grands titres et introductions un cran plus epais, plus lisibles --- */
 @media(max-width:900px){
@@ -875,8 +875,8 @@ main,.sheet-p,.fl-f{background:var(--cr) var(--tc,none)}
 .folds canvas{display:block;width:100%;height:100%}
 .folds canvas+svg{position:absolute;inset:0;width:100%;height:100%}
 .menu{transition:none}
-.menu-l li{transition-duration:.27s}
-.menu.open .menu-l li{transition-delay:calc(.42s + var(--i) * 42ms)}
+.menu-l li{transition-duration:.2s}
+.menu.open .menu-l li{transition-delay:calc(.25s + var(--i) * 25ms)}
 /* place de la barre de defilement gardee : la page ne saute plus de cote quand le defilement est rendu ou bloque */
 html{scrollbar-gutter:stable}
 html:has(body.ld){background:var(--cr)}
@@ -1031,8 +1031,8 @@ function intro(){
   if(/freeze/.test(location.search))return;
   setTimeout(function(){hf.classList.add('open');ouvre(function(){ /* tout ce qui touche a la page attend la fin du voile */
    B.classList.add('pg','lt');B.classList.remove('ld');
-   setTimeout(function(){hf.classList.add('gone');hf.innerHTML='';(window.requestIdleCallback||setTimeout)(mVoile)},120)})},350);
-  setTimeout(function(){B.classList.add('go')},560)})})}
+   setTimeout(function(){hf.classList.add('gone');hf.innerHTML='';(window.requestIdleCallback||setTimeout)(mVoile)},120)})},500);
+  setTimeout(function(){B.classList.add('go')},710)})})}
 (D.fonts&&D.fonts.ready?D.fonts.ready:Promise.resolve()).then(function(){intro();trames();tramePhoto()});
 var trw=root.clientWidth;addEventListener('resize',function(){if(root.clientWidth!==trw){trw=root.clientWidth;trames();tramePhoto()}});
 setTimeout(function(){if(B.classList.contains('ld')&&!hf.classList.contains('open'))intro()},2500);
@@ -1061,8 +1061,8 @@ D.addEventListener('touchmove',function(e){if(B.classList.contains('mo'))e.preve
 var tc=D.querySelector('meta[name="theme-color"]');
 function setMenu(o){
  if(tc)tc.content=o?'#ECE2CF':'#10252F';
- if(o){menu.style.visibility='';mVoile();mv.joue(0,reduce?1:360,reduce?0:180);mext();if(mx)mx.offsetWidth;menu.classList.add('open');B.classList.add('mo')}
- else{if(mv){menu.style.visibility='visible';mv.joue(1,reduce?1:330,reduce?0:150,function(){menu.style.visibility=''})} /* visible jusqu'a la vraie fin */menu.classList.remove('open');B.classList.remove('mo');setTimeout(function(){if(mx&&!B.classList.contains('mo'))mx.style.height='0'},400)}
+ if(o){menu.style.visibility='';mVoile();mv.joue(0,reduce?1:215,reduce?0:110);mext();if(mx)mx.offsetWidth;menu.classList.add('open');B.classList.add('mo')}
+ else{if(mv){menu.style.visibility='visible';mv.joue(1,reduce?1:200,reduce?0:90,function(){menu.style.visibility=''})} /* visible jusqu'a la vraie fin */menu.classList.remove('open');B.classList.remove('mo');setTimeout(function(){if(mx&&!B.classList.contains('mo'))mx.style.height='0'},400)}
  mb.setAttribute('aria-expanded',o);menu.setAttribute('aria-hidden',!o)}
 mb.addEventListener('click',function(){setMenu(mb.getAttribute('aria-expanded')!=='true')});
 function go(id,delay){var t=id&&id.length>1&&D.querySelector(id);if(!t)return false;if(id==='#contact')openEnv();setTimeout(function(){scrollTo({top:t.getBoundingClientRect().top+scrollY-(id==='#top'?0:0),behavior:reduce?'auto':'smooth'})},delay||0);return true}
