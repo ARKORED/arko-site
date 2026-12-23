@@ -217,7 +217,8 @@ body.go .cue{opacity:1}
 @keyframes swC{0%,62%{transform:none;animation-timing-function:cubic-bezier(.6,0,.8,.4)}100%{transform:translateX(105%)}}
 .sheet-p{position:absolute;inset:0;background:var(--cr) var(--x) -24px -24px/48px 48px;overflow:auto;animation:spC .95s both}
 .sheet.open .sheet-p{animation:spO 1.05s both}
-@keyframes spO{0%,90%{clip-path:polygon(100% 0,100% 100%,0 100%,0 100%)}90.5%,100%{clip-path:polygon(100% 0,100% 100%,0 100%,0 0)}}
+/* la fiche est complete des que le rabat est a plat (88%) ; le rabat reste dessus jusqu'au bout : sur iPhone les deux ne sont pas synchrones a l'image pres */
+@keyframes spO{0%,88%{clip-path:polygon(100% 0,100% 100%,0 100%,0 100%)}88.5%,100%{clip-path:polygon(100% 0,100% 100%,0 100%,0 0)}}
 @keyframes spC{0%{clip-path:polygon(100% 0,100% 100%,0 100%,0 0)}2%,100%{clip-path:polygon(100% 0,100% 100%,0 100%,0 100%)}}
 /* rabat : la moitie haute de la feuille, repliee sur la diagonale, qui pivote en 3D pour se poser a plat */
 .sheet-fl{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d;transform-origin:100% 0;animation:flC .95s both}
@@ -227,12 +228,12 @@ body.go .cue{opacity:1}
 .sheet-fl i::after{content:"";position:absolute;inset:0;background:var(--an);opacity:0;animation:fsC .95s both}
 .sheet.open .sheet-fl{animation:flO 1.05s both}.sheet.open .sheet-fl>i{animation:fhO 1.05s both}.sheet.open .sheet-fl i::after{animation:fsO 1.05s both}
 @keyframes flO{0%,34%{transform:rotate3d(var(--ax,1),var(--ay,1),0,179.9deg);animation-timing-function:cubic-bezier(.55,0,.3,1)}88%,100%{transform:rotate3d(var(--ax,1),var(--ay,1),0,0deg)}}
-@keyframes fhO{0%,92%{opacity:1}93%,100%{opacity:0}}
+@keyframes fhO{0%,99%{opacity:1}100%{opacity:0}}
 @keyframes fsO{0%,34%{opacity:0;animation-timing-function:cubic-bezier(.5,0,1,1)}60%{opacity:.3;animation-timing-function:cubic-bezier(0,0,.4,1)}86%,100%{opacity:0}}
 @keyframes flC{0%{transform:rotate3d(var(--ax,1),var(--ay,1),0,0deg);animation-timing-function:cubic-bezier(.6,0,.4,1)}60%,100%{transform:rotate3d(var(--ax,1),var(--ay,1),0,179.9deg)}}
 @keyframes fsC{0%{opacity:0}30%{opacity:.3}60%,100%{opacity:0}}
 .sheet-c,.sheet-x{opacity:0;transition:opacity .25s}
-.sheet.open .sheet-c,.sheet.open .sheet-x{opacity:1;transition:opacity .4s 1s}
+.sheet.open .sheet-c,.sheet.open .sheet-x{opacity:1;transition:opacity .4s 1.05s}
 .sheet-p::before{content:"";position:sticky;top:0;display:block;height:0}
 .sheet-c{padding:72px clamp(26px,4vw,64px) 80px}
 .sheet-c h3{margin:16px 0 26px;font-size:clamp(34px,3.4vw,52px);font-weight:300;letter-spacing:-.02em;line-height:1.05}
