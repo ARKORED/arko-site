@@ -317,9 +317,9 @@ body.go .cue{opacity:1}
 .ouv-v i{font-style:normal;font-size:.32em;font-weight:600;margin-left:.2em;letter-spacing:0}
 .ouv-t{margin-top:14px;font-size:15px;line-height:1.55}
 .tf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.tf li{position:relative;background:var(--cr);box-shadow:var(--pap);padding:40.4px 26px 42.4px}
-.tl{margin-top:12px;font-size:16px;font-weight:500}
-.tv{font-size:clamp(56px,5vw,84px);font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--an);margin:8px 0}
+.tf li{position:relative;background:var(--cr);box-shadow:var(--pap);padding:26px 26px 28px}
+.tl{font-size:16px;font-weight:500}
+.tv{font-size:clamp(96px,7.6vw,128px);font-weight:200;line-height:1;letter-spacing:-.04em;color:var(--br);margin:9px 0 8px -.05em;word-spacing:-.08em}
 .td{font-size:15px;color:var(--mut)}
 .tf-note{margin-top:30px;font-size:15px;line-height:1.7;color:var(--mut);max-width:62em}
 .moto-q p{font-size:clamp(36px,4.4vw,72px);font-weight:300;line-height:1.08;letter-spacing:-.025em}
@@ -1161,7 +1161,7 @@ function rgb(c){return c.match(/[\d.]+/g).slice(0,3).map(Number)}
 function clair(c){return c[0]*.3+c[1]*.59+c[2]*.11>140}
 /* position reelle de chaque caractere (chiffres tabulaires), mesuree hors des transformations 3D */
 function cells(s,t){var p=document.createElement('span'),q=document.createRange(),o=[],j,b;p.style.cssText='position:absolute;left:0;top:0;visibility:hidden;white-space:pre';
-  ['fontFamily','fontSize','fontWeight','letterSpacing','fontVariantNumeric'].forEach(function(k){p.style[k]=s[k]});
+  ['fontFamily','fontSize','fontWeight','letterSpacing','wordSpacing','fontVariantNumeric'].forEach(function(k){p.style[k]=s[k]});
   p.textContent=t;document.body.appendChild(p);var x0=p.getBoundingClientRect().left;
   for(j=0;j<t.length;j++){q.setStart(p.firstChild,j);q.setEnd(p.firstChild,j+1);b=q.getBoundingClientRect();o.push([b.left-x0,b.width])}
   document.body.removeChild(p);return o}
