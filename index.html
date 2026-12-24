@@ -165,7 +165,7 @@ body.go .cue{opacity:1}
 /* pourquoi nous confier : cartes a coin replie */
 .why{padding-bottom:clamp(90px,10vw,150px)}
 .why .sub{max-width:22em;margin-bottom:40px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.cards{display:grid;grid-auto-rows:1fr;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .card{position:relative;background:var(--cr);box-shadow:var(--pap);padding:30px 30px 32px}
 .pay-a::after,.pay-b::after,.tf li::after,.exm::after,.mk-it::after{content:"";position:absolute;right:0;bottom:0;width:24.3px;height:40px;background:var(--br);clip-path:polygon(100% 0,100% 100%,0 100%)}
 .card .ear{position:absolute;right:0;bottom:0;width:24.3px;height:40px;background:var(--br);clip-path:polygon(100% 0,100% 100%,0 100%);transform-origin:100% 100%;transform:scale(0);transition:transform .7s var(--ease);transition-delay:calc(.25s + var(--i,0) * 90ms)}
