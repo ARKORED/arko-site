@@ -703,8 +703,9 @@ body.mo .hd-pr{opacity:0}
 .t2{margin-top:calc(22*var(--u));color:var(--an);max-width:38em}
 
 /* --- « Le constat / La reponse / Le benefice » : dos brique tant que l'encart n'est pas retourne --- */
-.vol{opacity:1}
-.vol::after{content:"";position:absolute;inset:0;background:var(--br);pointer-events:none;opacity:clamp(0,calc((.42 - var(--p,1)) * 7),1)}
+/* l'encart se devoile en biais, derriere une bande brique, sans jamais sortir de son cadre */
+.vol{opacity:1;transform:none;clip-path:polygon(0 0,calc(var(--p,1) * 160%) 0,calc(var(--p,1) * 160% - 30%) 100%,0 100%)}
+.vol::after{content:"";position:absolute;inset:0;background:var(--br);pointer-events:none;clip-path:polygon(calc(var(--p,1) * 160% - 30%) 0,100% 0,100% 100%,calc(var(--p,1) * 160% - 60%) 100%)}
 
 /* --- encarts : biseau en haut a gauche, coin brique glisse dans une encoche (decale de 2 px, avec ombre) --- */
 .card,.pay>div,.tf li,.exm,.mk-it,.why .rep{--cut:calc(39.1*var(--u));clip-path:polygon(calc(var(--cut) * .607) 0,100% 0,100% calc(100% - calc(56*var(--u))),calc(100% + calc(8*var(--u))) calc(100% - calc(56*var(--u))),calc(100% + calc(8*var(--u))) calc(100% + calc(8*var(--u))),calc(100% - calc(38*var(--u))) calc(100% + calc(8*var(--u))),calc(100% - calc(38*var(--u))) 100%,0 100%,0 var(--cut))}
@@ -826,7 +827,6 @@ body.mo .mb i{background:var(--br)}
 }
 /* --- « Pourquoi nous confier... » et « Une remuneration progressive » sur fond bleu nuit a croisillons clairs, pleine largeur --- */
 .why,.trf{position:relative;isolation:isolate;color:var(--cr)}
-.why{padding-top:clamp(calc(70*var(--u)),8vw,calc(120*var(--u)))}
 .why::before,.trf::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:var(--an) var(--xl) calc(-24*var(--u)) calc(-24*var(--u))/calc(48*var(--u)) calc(48*var(--u));z-index:-1}
 .why>h2,.why>h3,.why>p,.trf>h2,.trf>h3,.trf>p,.why .sub,.trf .sub{color:var(--cr)}
 .why .card,.trf .tf li{color:var(--an)}
@@ -876,7 +876,11 @@ body.mo .mb i{background:var(--br)}
 .vol-kt{display:block;width:0;min-width:100%;}
 @media(max-width:1180px){.vol-k{grid-template-columns:1fr}}
 /* le blocage : ce qui retient le patron, en un seul paragraphe */
-.bloc{padding:clamp(calc(80*var(--u)),9vw,calc(140*var(--u))) 0}
+/* un seul espace entre les blocs du recit et des tarifs */
+:root{--esp:clamp(calc(52*var(--u)),5.2vw,calc(84*var(--u)))}
+.leaf{margin-top:var(--esp)}
+.bloc,.why,.vbox,.trf{padding-top:var(--esp);padding-bottom:var(--esp)}
+.fin{padding-top:var(--esp)}
 .bloc .sub{max-width:19em}
 .bloc-t{max-width:50em;margin:clamp(calc(24*var(--u)),2.4vw,calc(40*var(--u))) 0 0;}
 .bloc mark{color:var(--cr);background:linear-gradient(transparent 21%,var(--br) 21%,var(--br) 95%,transparent 95%);padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -896,7 +900,6 @@ body.mo .mb i{background:var(--br)}
 .mission .flap i{background:var(--an)}
 .rep-e{margin-top:1em;padding-top:1em;border-top:1px solid rgba(16,37,47,.25);}
 /* conclusion : on y va ensemble */
-.fin{padding-top:clamp(calc(80*var(--u)),9vw,calc(140*var(--u)))}
 .fin p{margin:0;font-size:clamp(calc(27*var(--u)),3.25vw,calc(64*var(--u)));font-weight:300;line-height:1.3;letter-spacing:-.025em;text-wrap:balance}
 .fin .fin-e{font-weight:600;color:var(--br)}
 @media(max-width:900px){.dlg{grid-template-columns:1fr}.dlg>div{grid-row:auto;grid-template-rows:auto;gap:calc(10*var(--u));padding:calc(32*var(--u)) 0!important}.dlg>div+div{border-left:0;border-top:1px solid rgba(240,232,217,.3)}.fin p{line-height:1.2}.fin p+p{margin-top:calc(14*var(--u))}}
