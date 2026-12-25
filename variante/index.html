@@ -1174,7 +1174,7 @@ if(cenv)cenv.addEventListener('focusin',openEnv);
 var flaps=[].slice.call(D.querySelectorAll('[data-flap]')),env=D.querySelector('[data-env]'),envf=env&&env.querySelector('.env-f');
 var HSS=[].map.call(D.querySelectorAll('[data-hs]'),function(hs){var tr=hs.querySelector('.hs-track');return{hs:hs,tr:tr,it:[].slice.call(tr.children),mk:[].slice.call(hs.querySelectorAll('.hs-bar b')),W:0}});
 function sizeHs(){HSS.forEach(function(o){if(mob()){o.hs.style.height='';o.W=0;o.tr.style.transform='';return}
- o.W=Math.max(0,o.tr.scrollWidth-innerWidth);o.hs.style.height=(innerHeight+o.W)+'px'})}
+ o.W=Math.max(0,o.tr.scrollWidth-D.documentElement.clientWidth);o.hs.style.height=(innerHeight+o.W)+'px'})}
 var tick=false;
 function upd(){tick=false;var vh=innerHeight,vw=innerWidth;
  hd.classList.toggle('on',scrollY>hero.offsetHeight-80);
@@ -1185,7 +1185,7 @@ function upd(){tick=false;var vh=innerHeight,vw=innerWidth;
  if(envf&&!env.classList.contains('done')){var p=reduce?1:clamp((vh*.8-env.getBoundingClientRect().top)/(vh*.45));envf.style.setProperty('--p',p.toFixed(3));envf.classList.toggle('bk',p>.5);envf.style.opacity=p>.85?((1-p)/.15).toFixed(3):1;if(p>=1)env.classList.add('done')}
  HSS.forEach(function(o){if(!(o.W>0))return;var r=o.hs.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;var hp=clamp(-r.top/o.W),n=o.mk.length-1;o.tr.style.transform='translate3d('+(-hp*o.W).toFixed(1)+'px,0,0)';o.hs.style.setProperty('--hp',hp.toFixed(4));
   o.mk.forEach(function(m,k){m.classList.toggle('on',hp>=k/n-.02)});
-  o.it.forEach(function(s){var x=s.getBoundingClientRect().left;s.style.setProperty('--f',reduce?0:(clamp((x-vw*.5)/(vw*.5))*(s.className.indexOf('kp')<0?1:1-clamp((hp-.55)/.4))).toFixed(3))})})} /* En chiffres : tout est deplie avant la fin du defilement */
+  o.it.forEach(function(s){var x=s.getBoundingClientRect().left,a=Math.max(vw*.5,D.documentElement.clientWidth-s.offsetWidth+80);/* le dernier est a plat 80 px avant la fin, meme si l'ecran est large */s.style.setProperty('--f',reduce?0:(clamp((x-a)/(vw-a))*(s.className.indexOf('kp')<0?1:1-clamp((hp-.55)/.4))).toFixed(3))})})} /* En chiffres : tout est deplie avant la fin du defilement */
 function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
 addEventListener('scroll',req,{passive:true});
 function all(){slope();sizeHs();lh();upd()}
