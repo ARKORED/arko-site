@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10252F"><title>ARKOO</title><meta name="robots" content="noindex"><meta name="description" content="ARKOO accompagne les PME du BTP dans leurs réponses aux marchés publics. Commission uniquement sur les marchés remportés."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet"><style>/* ===== ARKO v3 · origami ===== */
+/* --u : le pixel du site. 1px jusqu'a 1920 de large, puis il grandit avec l'ecran (voir grand() dans build_final.py) */
+:root{--u:max(1px,min(100vw/1920,100vh/900));--cr:#F0E8D9;--an:#10252F;--br:#8F3628;--mut:rgba(16,37,47,.78);--pap:inset 0 0 0 100vmax rgba(16,37,47,.05);
+ --hh:calc(64*var(--u));--lx:clamp(calc(22*var(--u)),7.8vw,calc(150*var(--u)));--rx:clamp(calc(22*var(--u)),5vw,calc(96*var(--u)));--ease:cubic-bezier(.65,0,.25,1);--out:cubic-bezier(.2,.7,.2,1);
+ --x:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 19.5v9M19.5 24h9' stroke='%23A49A8B' stroke-opacity='.22' stroke-width='1.2'/%3E%3C/svg%3E");
+ --xl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 19.5v9M19.5 24h9' stroke='%23F0E8D9' stroke-opacity='.22' stroke-width='1.2'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cr) var(--x) calc(-24*var(--u)) calc(-24*var(--u))/calc(48*var(--u)) calc(48*var(--u));color:var(--an);font:300 calc(18*var(--u))/1.6 Outfit,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.ld{overflow:hidden}
+a{color:inherit}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--br);outline-offset:calc(4*var(--u))}
+.wrap{padding:0 var(--rx) 0 var(--lx)}
+.lbl{display:flex;align-items:baseline;gap:calc(14*var(--u));font-size:calc(13*var(--u));font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--br)}
+.lbl b{color:var(--an);font-size:calc(16*var(--u));letter-spacing:.06em;font-weight:800}
+.eyebrow{font-size:calc(13*var(--u));font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--br);margin-bottom:calc(18*var(--u))}
+.sub{font-size:clamp(calc(24*var(--u)),2.2vw,calc(34*var(--u)));font-weight:800;line-height:1.15;text-transform:uppercase;letter-spacing:-.005em}
+.lead{font-size:clamp(calc(19*var(--u)),1.5vw,calc(22*var(--u)));line-height:1.5}
+.lg-in{height:.78em;width:auto;vertical-align:-.04em;margin-right:.25em}
+.lg-in path[fill="#8F3628"]{fill:var(--br)}
+
+/* apparitions */
+.rv{opacity:0;transform:translateY(calc(24*var(--u)));transition:opacity .8s var(--out),transform .8s var(--out);transition-delay:calc(var(--i,0) * 90ms)}
+.rv.in{opacity:1;transform:none}
+
+/* ===== pliages : facettes triangulaires (pente du A : dx = 0,607 x dy) ===== */
+.folds{position:absolute;inset:0;overflow:hidden;perspective:calc(1400*var(--u));pointer-events:none;z-index:4}
+.fsv{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fc{transform-box:view-box;stroke-width:1.6;stroke-linejoin:round;transition:transform .85s var(--ease),filter .85s var(--ease),opacity .8s cubic-bezier(.55,0,.85,.35);transition-delay:var(--d,0s)}
+.fc.up{--r:rotate3d(-.607,1,0,-104deg)}
+.fc.up.s{--r:rotate3d(.607,1,0,104deg)}
+.fc.dn{--r:rotate3d(.607,1,0,-104deg)}
+.fc.dn.s{--r:rotate3d(-.607,1,0,104deg)}
+.fc.t2{filter:brightness(.95)}
+.folds.open .fc{transform:var(--r);filter:brightness(.6);opacity:0}
+.hero-folds{background:var(--cr)}
+.hero-folds.open{background:none}
+.folds.gone{display:none}
+/* menu : facettes repliees au depart, se deplient a l'ouverture */
+.menu .fc{fill:var(--an);stroke:var(--an);transform:var(--r);filter:brightness(.5)}
+.menu .fc.t2{fill:var(--an)}
+.menu.open .fc{transform:none;filter:none}
+.menu.open .fc.t2{filter:brightness(1.35)}
+
+/* ===== en-tete ===== */
+.hd{position:fixed;left:0;right:0;top:0;height:var(--hh);z-index:60;display:flex;align-items:center;gap:calc(22*var(--u));padding:0 var(--rx) 0 clamp(calc(20*var(--u)),3.6vw,calc(56*var(--u)));
+ background:rgba(16,37,47,0);transition:background .4s,backdrop-filter .4s}
+.hd.on{background:rgba(16,37,47,.94);-webkit-backdrop-filter:blur(calc(8*var(--u)));backdrop-filter:blur(calc(8*var(--u)))}
+.hd-logo{display:block;opacity:0;transform:translateY(calc(-6*var(--u)));transition:opacity .4s,transform .4s}
+.hd.on .hd-logo,body.mo .hd-logo{opacity:1;transform:none}
+.hd-svg{display:block;height:calc(30*var(--u));width:auto}
+.hd-lab{color:var(--cr);font-size:calc(12*var(--u));font-weight:600;letter-spacing:.26em;text-transform:uppercase;border-left:1px solid rgba(240,232,217,.4);padding-left:calc(20*var(--u));opacity:0;transition:opacity .3s}
+.hd-lab em{font-style:normal;color:var(--br);margin-right:calc(8*var(--u))}
+.hd.on .hd-lab.has{opacity:1}
+body.mo .hd-lab{opacity:0!important}
+.mb{margin-left:auto;width:calc(44*var(--u));height:calc(44*var(--u));display:grid;place-content:center;gap:calc(6*var(--u));position:relative;z-index:2}
+.mb i{display:block;width:calc(30*var(--u));height:2px;background:var(--br);transition:transform .45s var(--ease),opacity .3s}
+body.mo .mb i:nth-child(1){transform:translateY(calc(8*var(--u))) rotate(45deg)}
+body.mo .mb i:nth-child(2){opacity:0}
+body.mo .mb i:nth-child(3){transform:translateY(calc(-8*var(--u))) rotate(-45deg)}
+
+/* ===== menu depliant ===== */
+.menu{position:fixed;inset:0;z-index:55;visibility:hidden;transition:visibility 0s .9s}
+.menu.open{visibility:visible;transition:none}
+.menu .folds{z-index:0}
+.menu-l{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;gap:clamp(calc(8*var(--u)),1.6vh,calc(18*var(--u)));padding:var(--hh) var(--rx) calc(40*var(--u)) var(--lx)}
+.menu-l li{opacity:0;transform:translateX(calc(-30*var(--u)));transition:opacity .45s var(--out),transform .45s var(--out)}
+.menu.open .menu-l li{opacity:1;transform:none;transition-delay:calc(.45s + var(--i) * 70ms)}
+.menu-l a{display:inline-flex;align-items:baseline;gap:calc(22*var(--u));text-decoration:none;color:var(--cr);font-size:clamp(calc(30*var(--u)),4vw,calc(58*var(--u)));font-weight:300;line-height:1.15;letter-spacing:-.02em}
+.menu-l a b{font-size:.36em;font-weight:800;color:var(--br);letter-spacing:.08em;min-width:2.2em}
+.menu-l a span{background:linear-gradient(var(--br),var(--br)) 0 92%/0 calc(3*var(--u)) no-repeat;transition:background-size .45s var(--ease)}
+.menu-l a:hover span,.menu-l a:focus-visible span{background-size:100% calc(3*var(--u))}
+
+/* ===== accueil ===== */
+.hero{position:relative;height:100vh;height:100svh;min-height:calc(560*var(--u));overflow:hidden;background:var(--an);color:var(--cr);display:grid;place-items:center}
+.hero-ph{position:absolute;inset:-4%;background:url(../img/fond-1-hd.jpg?v=2) center/cover;transform:scale(1.08);transition:transform 2.6s var(--out)}
+body.go .hero-ph{transform:scale(1)}
+.hero-veil{position:absolute;inset:0;background:var(--xl) calc(-24*var(--u)) calc(-24*var(--u))/calc(48*var(--u)) calc(48*var(--u)),linear-gradient(180deg,rgba(16,37,47,.55),rgba(16,37,47,.35) 45%,rgba(16,37,47,.75))}
+.hero-c{position:relative;z-index:5;text-align:center;padding:0 calc(22*var(--u))}
+.hero-svg{display:block;width:min(calc(600*var(--u)),70vw);height:auto;margin:0 auto}
+.hero-logo{line-height:0}
+.hero-tag{margin-top:clamp(calc(14*var(--u)),2.4vh,calc(26*var(--u)));font-size:clamp(calc(17*var(--u)),1.7vw,calc(26*var(--u)));font-weight:300;opacity:0;transform:translateY(calc(14*var(--u)));transition:opacity .9s var(--out) .5s,transform .9s var(--out) .5s}
+.hero-tag b{font-weight:700}
+body.lt .hero-tag{opacity:1;transform:none;transition-delay:2.35s}
+/* logo : traits de construction puis lettres (animation du site actuel), le pignon est deja en place */
+.hero-svg{overflow:visible}
+.hero .qarch .qfade{display:none}
+.hero .qarch .qm{animation-duration:calc(var(--d) * 1.2);animation-delay:calc((var(--s) - 1.15s) * 1.2);animation-play-state:paused}
+.hero .qarch .qr{animation-duration:.6s;animation-delay:calc((var(--s) - 1.15s) * 1.2);animation-play-state:paused}
+.hero .qarch .qi{stroke-width:24;animation-timing-function:cubic-bezier(.5,0,.25,1)}
+body.lt .hero .qarch .qm,body.lt .hero .qarch .qr{animation-play-state:running}
+.hero .qarch .qpg{animation:none;transform:none;opacity:0}
+body.pg .hero .qarch .qpg{opacity:1}
+/* le triangle brique du motif : reste a plat, puis se reduit jusqu'a la taille du pignon */
+.hero-folds .fc.k{fill:var(--br);stroke:var(--br);transition:transform 1.25s var(--ease) 1.05s}
+.hero-folds.open .fc.k{transform:scale(var(--ks,1));filter:none;opacity:1}
+.hero-folds .fc,.p-ph .folds .fc{fill:var(--cr);stroke:var(--cr)}
+.cue{position:absolute;left:50%;bottom:calc(22*var(--u));z-index:3;width:calc(44*var(--u));height:calc(44*var(--u));margin-left:calc(-22*var(--u));display:grid;place-items:center;color:var(--br);opacity:0;transition:opacity .6s 1.2s}
+body.go .cue{opacity:1}
+.cue svg{width:calc(26*var(--u));fill:none;stroke:currentColor;stroke-width:2;animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%,100%{transform:translateY(calc(-4*var(--u)))}50%{transform:translateY(calc(5*var(--u)))}}
+
+/* ===== 01 presentation ===== */
+.sec{position:relative}
+.p-open{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);min-height:100vh;min-height:100svh}
+.p-txt{padding:calc(var(--hh) + calc(64*var(--u))) clamp(calc(24*var(--u)),4vw,calc(72*var(--u))) calc(72*var(--u)) var(--lx);display:flex;flex-direction:column;justify-content:center}
+.q{margin:calc(28*var(--u)) 0 calc(34*var(--u));font-size:clamp(calc(38*var(--u)),3.9vw,calc(66*var(--u)));font-weight:300;line-height:1.08;letter-spacing:-.025em;max-width:15em}
+.q mark{background:var(--br);color:var(--cr);font-weight:800;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.t1{font-size:clamp(calc(19*var(--u)),1.45vw,calc(22*var(--u)));line-height:1.55;max-width:34em}
+.t2{margin-top:calc(16*var(--u));font-size:calc(16*var(--u));line-height:1.75;color:var(--mut);max-width:38em}
+.p-ph{position:relative;overflow:hidden;clip-path:polygon(calc(var(--sl,30%)) 0,100% 0,100% 100%,0 100%)}
+.p-ph .ph{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.06);transition:transform 2.4s var(--out)}
+.p-ph.in .ph{transform:none}
+.p-ph::after,.cz::after{content:"";position:absolute;inset:0;background:var(--xl) calc(-24*var(--u)) calc(-24*var(--u))/calc(48*var(--u)) calc(48*var(--u));pointer-events:none;z-index:3}
+.cz::after{z-index:0}.cz-pin{z-index:1}
+
+/* depliant 3 volets */
+.leaf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(calc(70*var(--u)),9vw,calc(130*var(--u))) 0 0;perspective:calc(1800*var(--u))}
+.vol{position:relative;padding:calc(38*var(--u)) calc(34*var(--u)) calc(40*var(--u));background:linear-gradient(90deg,rgba(16,37,47,.07),rgba(16,37,47,0) 18%),var(--cr);box-shadow:var(--pap);transform-origin:0 50%;
+ transform:rotateY(calc((1 - var(--p,1)) * -100deg));opacity:calc(.25 + var(--p,1) * .75);will-change:transform}
+.vol+.vol{box-shadow:var(--pap),inset 1px 0 0 rgba(16,37,47,.14)}
+.vol-ic svg{width:calc(44*var(--u));height:calc(44*var(--u));color:var(--an)}
+.vol-ic svg .b{stroke:var(--br)}
+.vol-l{margin:calc(18*var(--u)) 0 calc(10*var(--u));font-size:calc(13*var(--u));font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--br)}
+.vol-t{font-size:clamp(calc(17*var(--u)),1.3vw,calc(20*var(--u)));line-height:1.5}
+.vol-t svg{height:.78em;width:auto;vertical-align:-.04em}
+.gains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 calc(48*var(--u));margin:calc(34*var(--u)) 0 clamp(calc(80*var(--u)),10vw,calc(140*var(--u)))}
+.gains li{display:flex;align-items:center;gap:calc(14*var(--u));padding:calc(16*var(--u)) 0;border-bottom:1px solid rgba(16,37,47,.18);font-size:calc(17*var(--u))}
+.gains .ic svg{width:calc(22*var(--u));height:calc(22*var(--u));color:var(--br);flex:none;display:block}
+
+/* bandes de couleur avec rabat triangulaire qui se deplie (pivot sur la diagonale) */
+.band{position:relative;color:var(--cr);padding:clamp(calc(48*var(--u)),5vw,calc(80*var(--u))) 0;overflow:hidden}
+.band.navy{background:var(--an) var(--xl) calc(-24*var(--u)) calc(-24*var(--u))/calc(48*var(--u)) calc(48*var(--u))}
+.band.brick{background:var(--br) var(--xl) calc(-24*var(--u)) calc(-24*var(--u))/calc(48*var(--u)) calc(48*var(--u))}
+.band-ph{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.12}
+.band>.wrap{position:relative;z-index:2}
+.flap{--w:calc(var(--fh) * .607);--fh:clamp(calc(90*var(--u)),11vw,calc(170*var(--u)));position:absolute;top:0;width:var(--w);height:var(--fh);z-index:3;transform-style:preserve-3d;
+ transform:rotate3d(-.607,1,0,calc((1 - var(--p,1)) * 180deg));transform-origin:100% 0}
+.band[data-flap="l"] .flap{left:0}
+.band[data-flap="r"] .flap{right:0;transform:rotate3d(.607,1,0,calc((1 - var(--p,1)) * -180deg));transform-origin:0 0}
+.flap i{position:absolute;inset:0;background:var(--cr)}
+.band[data-flap="l"] .flap i{clip-path:polygon(0 0,100% 0,0 100%)}
+.band[data-flap="r"] .flap i{clip-path:polygon(0 0,100% 0,100% 100%)}
+.navy .flap.bk i{background:var(--an);box-shadow:inset 0 0 0 100vmax rgba(240,232,217,.08)}
+.brick .flap.bk i{background:var(--br);box-shadow:inset 0 0 0 100vmax rgba(16,37,47,.22)}
+.mission .eyebrow{color:var(--cr);opacity:.7}
+.stmt{font-size:clamp(calc(28*var(--u)),3vw,calc(48*var(--u)));font-weight:300;line-height:1.1;letter-spacing:-.025em;max-width:17em}
+.stmt s{text-decoration:none;color:rgba(240,232,217,.45)}
+.stmt u{text-decoration:none;font-weight:800}
+
+/* video dans une enveloppe */
+.vbox{padding-top:clamp(calc(80*var(--u)),9vw,calc(130*var(--u)));padding-bottom:clamp(calc(80*var(--u)),9vw,calc(130*var(--u)))}
+.vbox .sub{margin-bottom:calc(34*var(--u))}
+.env{position:relative;max-width:calc(1100*var(--u));perspective:calc(2000*var(--u))}
+.vid{position:relative;background:var(--an);line-height:0;clip-path:polygon(0 0,100% 0,100% calc(100% - calc(40*var(--u))),calc(100% - calc(24*var(--u))) 100%,0 100%)}
+.vid video{width:100%;aspect-ratio:16/9;height:auto;display:block;background:var(--an)}
+.env-f{position:absolute;left:0;right:0;top:0;height:46%;transform-origin:50% 0;transform-style:preserve-3d;transform:rotateX(calc(var(--p,1) * 178deg));pointer-events:none;z-index:2}
+.env-f i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);background:var(--br)}
+.env-f.bk i{box-shadow:inset 0 0 0 100vmax rgba(16,37,47,.22)}
+.env.done .env-f{display:none}
+
+/* pourquoi nous confier : cartes a coin replie */
+.why{padding-bottom:clamp(calc(90*var(--u)),10vw,calc(150*var(--u)))}
+.why .sub{max-width:22em;margin-bottom:calc(40*var(--u))}
+.cards{display:grid;grid-auto-rows:1fr;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(22*var(--u))}
+.card{position:relative;background:var(--cr);box-shadow:var(--pap);padding:calc(30*var(--u)) calc(30*var(--u)) calc(32*var(--u))}
+.pay-a::after,.pay-b::after,.tf li::after,.exm::after,.mk-it::after{content:"";position:absolute;right:0;bottom:0;width:calc(24.3*var(--u));height:calc(40*var(--u));background:var(--br);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.card .ear{position:absolute;right:0;bottom:0;width:calc(24.3*var(--u));height:calc(40*var(--u));background:var(--br);clip-path:polygon(100% 0,100% 100%,0 100%);transform-origin:100% 100%;transform:scale(0);transition:transform .7s var(--ease);transition-delay:calc(.25s + var(--i,0) * 90ms)}
+.card.in .ear{transform:none}
+.card h4{font-size:clamp(calc(19*var(--u)),1.45vw,calc(22*var(--u)));font-weight:700;line-height:1.25;margin-bottom:calc(10*var(--u))}
+.card p{font-size:calc(16*var(--u));line-height:1.6;color:var(--mut)}
+
+/* equipe */
+.team-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(calc(40*var(--u)),6vw,calc(120*var(--u)));align-items:start}
+.team .lead{margin-top:calc(20*var(--u));max-width:30em}
+.team-l li{padding:calc(14*var(--u)) 0;border-top:1px solid rgba(240,232,217,.35)}
+.team-l .ic svg{width:calc(28*var(--u));height:calc(28*var(--u));color:var(--cr);display:block;margin-bottom:calc(8*var(--u))}
+.team-l h4{font-size:calc(20*var(--u));font-weight:700;margin-bottom:calc(6*var(--u))}
+.team-l p{font-size:calc(16*var(--u));color:rgba(240,232,217,.85)}
+
+/* ===== processus : defilement horizontal (depliant en accordeon) ===== */
+.hs{position:relative}
+.hs-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;padding-top:calc(var(--hh) + calc(30*var(--u)))}
+.hs-head{padding:0 var(--rx) 0 var(--lx);display:flex;align-items:center;gap:calc(40*var(--u))}
+.hs-bar{position:relative;flex:1;height:1px;background:rgba(16,37,47,.16)}
+.hs-fill{position:absolute;left:0;top:0;bottom:0;width:calc(var(--hp,0) * 100%);background:var(--br)}
+.hs-bar b{position:absolute;top:calc(-6*var(--u));width:0;height:0;border-left:calc(4.5*var(--u)) solid transparent;border-right:calc(4.5*var(--u)) solid transparent;border-bottom:calc(7.4*var(--u)) solid rgba(16,37,47,.3);margin-left:calc(-4.5*var(--u))}
+.hs-bar b.on{border-bottom-color:var(--br)}
+.hs-track{flex:1;display:flex;align-items:center;gap:0;padding:calc(22*var(--u)) 0 calc(34*var(--u)) var(--lx);will-change:transform;perspective:calc(2200*var(--u))}
+.step{flex:none;width:min(58vw,calc(800*var(--u)));height:min(100%,calc(470*var(--u)));transform-style:preserve-3d}
+.step-in{position:relative;height:100%;padding:clamp(calc(28*var(--u)),3vw,calc(48*var(--u)));background-color:var(--cr);display:flex;flex-direction:column;
+ transform-origin:0 50%;transform:rotateY(calc(var(--f,0) * -38deg));box-shadow:var(--pap),inset 1px 0 0 rgba(16,37,47,.14);
+ background-image:linear-gradient(90deg,rgba(16,37,47,calc(.03 + var(--f,0) * .16)),rgba(16,37,47,0) 30%)}
+.step:nth-child(even) .step-in{background-color:var(--an);color:var(--cr);box-shadow:inset 1px 0 0 rgba(240,232,217,.12);background-image:linear-gradient(90deg,rgba(240,232,217,calc(var(--f,0) * .1)),rgba(240,232,217,0) 30%)}
+.step-no{font-size:clamp(calc(90*var(--u)),10vw,calc(170*var(--u)));font-weight:800;line-height:.8;letter-spacing:-.04em;color:var(--br);opacity:.9}
+.step-ic{position:absolute;right:clamp(calc(28*var(--u)),3vw,calc(48*var(--u)));top:clamp(calc(28*var(--u)),3vw,calc(48*var(--u)))}
+.step-ic svg{width:calc(46*var(--u));height:calc(46*var(--u));color:currentColor}
+.step h4{margin-top:clamp(calc(22*var(--u)),4vh,calc(40*var(--u)));font-size:clamp(calc(32*var(--u)),3.2vw,calc(52*var(--u)));font-weight:300;letter-spacing:-.02em;line-height:1.05}
+.step-fd{margin-top:calc(14*var(--u));font-size:clamp(calc(17*var(--u)),1.3vw,calc(20*var(--u)));font-weight:500;max-width:28em}
+.step-pr{margin-top:calc(8*var(--u));font-size:calc(16*var(--u));opacity:.75;max-width:36em}
+.step-more{position:absolute;right:clamp(calc(28*var(--u)),3vw,calc(48*var(--u)));bottom:clamp(calc(28*var(--u)),3vw,calc(48*var(--u)));width:calc(54*var(--u));height:calc(54*var(--u));background:var(--br);color:var(--cr);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);display:grid;place-items:center;transition:transform .35s var(--ease)}
+.step-more i,.step-more i::after{content:"";display:block;width:calc(20*var(--u));height:2px;background:currentColor}
+.step-more i::after{transform:rotate(90deg)}
+.step-more:hover{transform:rotate(90deg)}
+
+/* feuillet de detail : se deplie depuis le bord droit */
+.sheet{position:fixed;inset:0;z-index:70;visibility:hidden;transition:visibility 0s .95s}
+.sheet.open{visibility:visible;transition:none}
+.sheet-bg{position:absolute;inset:0;background:rgba(16,37,47,.55);opacity:0;transition:opacity .5s}
+.sheet.open .sheet-bg{opacity:1}
+.sheet-w{position:absolute;top:0;right:0;bottom:0;width:min(calc(760*var(--u)),92vw);perspective:calc(1800*var(--u));animation:swC .95s both}
+/* moitie de l'ecran, sauf telephone (droit ou couche : moins de 481 px de haut) et tablette droite */
+@media(min-width:901px) and (min-height:481px){.sheet-w{width:50%}}
+.sheet.open .sheet-w{animation:swO 1.05s both}
+@keyframes swO{0%{transform:translateX(105%);animation-timing-function:cubic-bezier(.2,.75,.3,1)}34%,100%{transform:none}}
+@keyframes swC{0%,62%{transform:none;animation-timing-function:cubic-bezier(.6,0,.8,.4)}100%{transform:translateX(105%)}}
+.sheet-p{position:absolute;inset:0;background:var(--cr) var(--x) calc(-24*var(--u)) calc(-24*var(--u))/calc(48*var(--u)) calc(48*var(--u));overflow:auto;animation:spC .95s both}
+.sheet.open .sheet-p{animation:spO 1.05s both}
+/* la fiche est complete des que le rabat est a plat (88%) ; le rabat reste dessus jusqu'au bout : sur iPhone les deux ne sont pas synchrones a l'image pres */
+@keyframes spO{0%,88%{clip-path:polygon(100% 0,100% 100%,0 100%,0 100%)}88.5%,100%{clip-path:polygon(100% 0,100% 100%,0 100%,0 0)}}
+@keyframes spC{0%{clip-path:polygon(100% 0,100% 100%,0 100%,0 0)}2%,100%{clip-path:polygon(100% 0,100% 100%,0 100%,0 100%)}}
+/* rabat : la moitie haute de la feuille, repliee sur la diagonale, qui pivote en 3D pour se poser a plat */
+.sheet-fl{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d;transform-origin:100% 0;animation:flC .95s both}
+.sheet-fl i{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fl-f{clip-path:polygon(0 0,100% 0,0 100%);background:var(--cr) var(--x) calc(-24*var(--u)) calc(-24*var(--u))/calc(48*var(--u)) calc(48*var(--u))}
+.fl-b{clip-path:polygon(0 0,100% 0,100% 100%);background:var(--br);transform:rotateY(180deg)}
+.sheet-fl i::after{content:"";position:absolute;inset:0;background:var(--an);opacity:0;animation:fsC .95s both}
+.sheet.open .sheet-fl{animation:flO 1.05s both}.sheet.open .sheet-fl>i{animation:fhO 1.05s both}.sheet.open .sheet-fl i::after{animation:fsO 1.05s both}
+@keyframes flO{0%,34%{transform:rotate3d(var(--ax,1),var(--ay,1),0,179.9deg);animation-timing-function:cubic-bezier(.55,0,.3,1)}88%,100%{transform:rotate3d(var(--ax,1),var(--ay,1),0,0deg)}}
+@keyframes fhO{0%,99%{opacity:1}100%{opacity:0}}
+@keyframes fsO{0%,34%{opacity:0;animation-timing-function:cubic-bezier(.5,0,1,1)}60%{opacity:.3;animation-timing-function:cubic-bezier(0,0,.4,1)}86%,100%{opacity:0}}
+@keyframes flC{0%{transform:rotate3d(var(--ax,1),var(--ay,1),0,0deg);animation-timing-function:cubic-bezier(.6,0,.4,1)}60%,100%{transform:rotate3d(var(--ax,1),var(--ay,1),0,179.9deg)}}
+@keyframes fsC{0%{opacity:0}30%{opacity:.3}60%,100%{opacity:0}}
+.sheet-c,.sheet-x{opacity:0;transition:opacity .25s}
+.sheet.open .sheet-c,.sheet.open .sheet-x{opacity:1;transition:opacity .4s 1.05s}
+.sheet-p::before{content:"";position:sticky;top:0;display:block;height:0}
+.sheet-c{padding:calc(72*var(--u)) clamp(calc(26*var(--u)),4vw,calc(64*var(--u))) calc(80*var(--u))}
+.sheet-c h3{margin:calc(16*var(--u)) 0 calc(26*var(--u));font-size:clamp(calc(34*var(--u)),3.4vw,calc(52*var(--u)));font-weight:300;letter-spacing:-.02em;line-height:1.05}
+.prose>*+*{margin-top:calc(18*var(--u))}
+.prose .lead{font-size:calc(20*var(--u));line-height:1.5;font-weight:400}
+.prose .sub{font-size:calc(19*var(--u));margin-top:calc(30*var(--u))}
+.prose .t{font-size:calc(16*var(--u));line-height:1.75}
+.prose .t.k{border-left:calc(3*var(--u)) solid var(--br);padding-left:calc(18*var(--u));font-weight:400}
+.prose .l li{position:relative;padding:calc(9*var(--u)) 0 calc(9*var(--u)) calc(26*var(--u));border-bottom:1px solid rgba(16,37,47,.14);font-size:calc(16*var(--u))}
+.prose .l li::before{content:"";position:absolute;left:2px;top:calc(17*var(--u));border-left:calc(6*var(--u)) solid transparent;border-right:calc(6*var(--u)) solid transparent;border-bottom:calc(9*var(--u)) solid var(--br)}
+.prose .blks{display:grid;gap:calc(12*var(--u))}
+.prose .blk{background:var(--cr);box-shadow:var(--pap);padding:calc(20*var(--u)) calc(22*var(--u))}
+.prose .blk h3{font-size:calc(18*var(--u));font-weight:700;margin:calc(8*var(--u)) 0 calc(6*var(--u))}
+.prose .blk .ic svg{width:calc(30*var(--u));height:calc(30*var(--u))}
+.sheet-x{position:sticky;top:calc(18*var(--u));float:right;margin:calc(18*var(--u)) calc(18*var(--u)) 0 0;width:calc(46*var(--u));height:calc(46*var(--u));display:grid;place-items:center;z-index:2}
+.sheet-x i{grid-area:1/1;width:calc(26*var(--u));height:2px;background:var(--an);transform:rotate(45deg)}
+.sheet-x i+i{transform:rotate(-45deg)}
+
+.maq{position:fixed;left:calc(14*var(--u));bottom:calc(12*var(--u));z-index:80;margin:0;background:var(--an);color:var(--cr);font:600 calc(11*var(--u)) Outfit,sans-serif;letter-spacing:.14em;padding:calc(6*var(--u)) calc(12*var(--u));text-transform:uppercase;pointer-events:none}
+
+
+/* ===== 02 en chiffres : plis horizontaux ===== */
+.chf .hs-head .lbl{flex:none}
+.kp{flex:none;width:min(31vw,calc(440*var(--u)));height:min(100%,calc(500*var(--u)));transform-style:preserve-3d}
+.kp0{width:min(54vw,calc(780*var(--u)))}
+.kp-in{position:relative;height:100%;padding:clamp(calc(28*var(--u)),3vw,calc(46*var(--u)));display:flex;flex-direction:column;justify-content:flex-end;background-color:var(--cr);
+ transform-origin:0 50%;transform:rotateY(calc(var(--f,0) * -38deg));box-shadow:var(--pap),inset 1px 0 0 rgba(16,37,47,.14);
+ background-image:linear-gradient(90deg,rgba(16,37,47,calc(.03 + var(--f,0) * .16)),rgba(16,37,47,0) 30%);
+ clip-path:polygon(0 0,calc(100% - calc(52*var(--u))) 0,100% calc(86*var(--u)),100% 100%,0 100%)}
+.kp:nth-child(odd):not(.kp0) .kp-in{background-color:var(--an);color:var(--cr);box-shadow:inset 1px 0 0 rgba(240,232,217,.12);background-image:linear-gradient(90deg,rgba(240,232,217,calc(var(--f,0) * .1)),rgba(240,232,217,0) 30%)}
+.kp0 .kp-in{background-color:var(--br);color:var(--cr);box-shadow:none;background-image:linear-gradient(90deg,rgba(16,37,47,calc(var(--f,0) * .22)),rgba(16,37,47,0) 30%)}
+.ch-a{font-size:clamp(calc(22*var(--u)),2vw,calc(32*var(--u)));font-weight:300;line-height:1.2;max-width:16em}
+.n50{display:flex;align-items:flex-start;font-size:clamp(calc(150*var(--u)),15vw,calc(250*var(--u)));font-weight:800;line-height:.82;letter-spacing:-.05em;margin:calc(18*var(--u)) 0 calc(22*var(--u))}
+.n50 i{font-style:normal;font-size:.42em;margin:.06em 0 0 .06em}
+.ch-l{font-size:clamp(calc(17*var(--u)),1.3vw,calc(20*var(--u)));max-width:28em}
+.fn{display:flex;align-items:baseline;gap:.1em;font-size:clamp(calc(60*var(--u)),5.6vw,calc(96*var(--u)));font-weight:800;line-height:.9;letter-spacing:-.04em;color:var(--br);white-space:nowrap}
+.kp:nth-child(odd) .fn{color:var(--cr)}
+.fn i{font-style:normal;font-size:.36em;font-weight:600;letter-spacing:0}
+.fn i.pc{font-size:.5em}
+.kp h4{margin-top:calc(22*var(--u));font-size:clamp(calc(19*var(--u)),1.5vw,calc(23*var(--u)));font-weight:700;line-height:1.2;text-transform:uppercase;letter-spacing:.01em}
+.kp-in>p{margin-top:calc(8*var(--u));font-size:calc(16*var(--u));opacity:.8}
+
+/* ===== 03 notre offre ===== */
+.ofw{padding-top:clamp(calc(90*var(--u)),10vw,calc(150*var(--u)))}
+.ofw>.sub{margin:calc(22*var(--u)) 0 calc(38*var(--u))}
+.ofl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(18*var(--u));perspective:calc(1800*var(--u))}
+.ofc{position:relative;min-height:calc(360*var(--u));padding:calc(34*var(--u)) calc(32*var(--u)) calc(104*var(--u));background:var(--cr);box-shadow:var(--pap);display:flex;flex-direction:column;
+ transform-origin:50% 0;transform:rotateX(calc((1 - var(--p,1)) * -86deg));opacity:calc(.15 + var(--p,1) * .85);backface-visibility:hidden;will-change:transform;
+ clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.ofc:nth-child(2){background:var(--an);color:var(--cr);box-shadow:none}
+.ofc-no{font-size:clamp(calc(70*var(--u)),6vw,calc(104*var(--u)));font-weight:800;line-height:.8;letter-spacing:-.04em;color:var(--br)}
+.ofc-ic{position:absolute;right:calc(32*var(--u));top:calc(34*var(--u))}
+.ofc-ic svg{width:calc(42*var(--u));height:calc(42*var(--u))}
+.ofc h4{margin-top:auto;padding-top:calc(40*var(--u));font-size:clamp(calc(28*var(--u)),2.5vw,calc(40*var(--u)));font-weight:300;letter-spacing:-.02em;line-height:1.05}
+.ofc p{margin-top:calc(12*var(--u));font-size:calc(17*var(--u));line-height:1.5;opacity:.85;max-width:22em}
+.ofc .step-more{right:calc(32*var(--u));bottom:calc(32*var(--u))}
+.rem{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);margin-top:clamp(calc(90*var(--u)),10vw,calc(150*var(--u)));min-height:100vh;min-height:100svh}
+.p-ph.l{clip-path:polygon(0 0,100% 0,calc(100% - var(--sl,30%)) 100%,0 100%)}
+.rem-t{padding:clamp(calc(60*var(--u)),7vw,calc(110*var(--u))) var(--rx) clamp(calc(60*var(--u)),7vw,calc(110*var(--u))) clamp(calc(24*var(--u)),4vw,calc(72*var(--u)));display:flex;flex-direction:column;justify-content:center}
+.rem-h{margin:calc(22*var(--u)) 0 calc(26*var(--u));font-size:clamp(calc(36*var(--u)),3.6vw,calc(60*var(--u)));font-weight:300;line-height:1.08;letter-spacing:-.025em;max-width:15em}
+.rem-h em{font-style:normal;font-weight:800;color:var(--br)}
+.rem-t .lead{max-width:32em}
+.pay{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:calc(14*var(--u));margin-top:calc(38*var(--u));perspective:calc(1600*var(--u))}
+.pay>div{position:relative;padding:calc(28*var(--u)) calc(28*var(--u)) calc(34*var(--u));display:flex;flex-direction:column}
+.pay-a{background:var(--an);color:var(--cr)}
+.pay-b{background:var(--cr);box-shadow:var(--pap),inset 1px 0 0 rgba(16,37,47,.16);transform-origin:0 50%;transform:rotateY(-176deg);backface-visibility:hidden;transition:transform 1.1s var(--ease) .35s}
+.pay.in .pay-b{transform:none}
+.pay .eyebrow{margin-bottom:calc(14*var(--u));letter-spacing:.2em}
+.pay-a .eyebrow{color:var(--cr);opacity:.7}
+.big2{font-size:clamp(calc(56*var(--u)),5vw,calc(86*var(--u)));font-weight:800;line-height:.95;letter-spacing:-.04em;color:var(--br)}
+.pay-a .big2{color:var(--cr)}
+.apd{display:block;font-size:calc(14*var(--u));font-weight:600;letter-spacing:.2em;text-transform:uppercase;margin-bottom:calc(6*var(--u));opacity:.7}
+.pay>div>p:last-child{margin-top:calc(14*var(--u));font-size:calc(15*var(--u));line-height:1.55;opacity:.85}
+.trf{padding-top:clamp(calc(90*var(--u)),10vw,calc(140*var(--u)));padding-bottom:clamp(calc(80*var(--u)),9vw,calc(130*var(--u)))}
+.trf>.lead{margin-top:calc(12*var(--u))}
+.tarif{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.2fr);gap:calc(18*var(--u));margin-top:calc(40*var(--u));align-items:stretch}
+.ouv{background:var(--br);color:var(--cr);padding:calc(30*var(--u)) calc(28*var(--u));clip-path:polygon(0 0,calc(100% - calc(40*var(--u))) 0,100% calc(66*var(--u)),100% 100%,0 100%)}
+.ouv .eyebrow{color:var(--cr);opacity:.8;letter-spacing:.2em}
+.ouv-v{font-size:clamp(calc(56*var(--u)),5vw,calc(84*var(--u)));font-weight:800;line-height:.95;letter-spacing:-.04em}
+.ouv-v i{font-style:normal;font-size:.32em;font-weight:600;margin-left:.2em;letter-spacing:0}
+.ouv-t{margin-top:calc(14*var(--u));font-size:calc(15*var(--u));line-height:1.55}
+.tf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(18*var(--u))}
+.tf li{position:relative;background:var(--cr);box-shadow:var(--pap);padding:calc(26*var(--u)) calc(26*var(--u)) calc(28*var(--u))}
+.tl{font-size:calc(16*var(--u));font-weight:500}
+.tv{font-size:clamp(calc(96*var(--u)),7.6vw,calc(128*var(--u)));font-weight:200;line-height:1;letter-spacing:-.04em;color:var(--br);margin:calc(9*var(--u)) 0 calc(8*var(--u)) -.05em;word-spacing:-.08em}
+.td{font-size:calc(15*var(--u));color:var(--mut)}
+.tf-note{margin-top:calc(30*var(--u));font-size:calc(15*var(--u));line-height:1.7;color:var(--mut);max-width:62em}
+.tf-note+.tf-note{margin-top:calc(14*var(--u))}
+.tf-note b{font-weight:600}
+.big2 i{font-style:normal;font-size:.5em;font-weight:600;letter-spacing:0;margin:0 .16em}
+.moto-q p{font-size:clamp(calc(36*var(--u)),4.4vw,calc(72*var(--u)));font-weight:300;line-height:1.08;letter-spacing:-.025em}
+.moto-q b{font-weight:800}
+.moto-s{margin-top:calc(26*var(--u));font-size:clamp(calc(18*var(--u)),1.4vw,calc(21*var(--u)));line-height:1.55;max-width:40em}
+.exw{padding-top:clamp(calc(80*var(--u)),9vw,calc(130*var(--u)));padding-bottom:clamp(calc(90*var(--u)),10vw,calc(150*var(--u)))}
+.exs{display:grid;grid-template-columns:1fr 1fr;gap:calc(18*var(--u));margin-bottom:calc(22*var(--u))}
+.exm{position:relative;background:var(--an);color:var(--cr);padding:calc(30*var(--u)) calc(30*var(--u)) calc(34*var(--u));display:flex;flex-direction:column}
+.exm .eyebrow{color:var(--cr);opacity:.7;letter-spacing:.2em}
+.exm-t{font-size:clamp(calc(20*var(--u)),1.6vw,calc(24*var(--u)));line-height:1.3}
+.exm-c{margin:calc(12*var(--u)) 0 calc(18*var(--u));font-size:calc(15*var(--u));line-height:1.6;opacity:.8}
+.exm-r{margin-top:auto;padding-top:calc(16*var(--u));border-top:1px solid rgba(240,232,217,.3);font-size:clamp(calc(30*var(--u)),2.6vw,calc(42*var(--u)));font-weight:800;letter-spacing:-.02em}
+.exm-r span{font-size:calc(14*var(--u));font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:.7;margin-left:calc(8*var(--u))}
+.excl{margin-top:calc(34*var(--u));padding-left:calc(18*var(--u));border-left:calc(3*var(--u)) solid var(--br);font-size:calc(16*var(--u));line-height:1.7;max-width:62em}
+
+/* ===== 04 contact : la lettre sort de l'enveloppe ===== */
+.ct-top{padding-top:clamp(calc(90*var(--u)),10vw,calc(150*var(--u)));padding-bottom:clamp(calc(60*var(--u)),6vw,calc(90*var(--u)))}
+.ct-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(calc(40*var(--u)),6vw,calc(110*var(--u)));margin-top:calc(28*var(--u));align-items:start}
+.ct-p{font-size:clamp(calc(19*var(--u)),1.45vw,calc(22*var(--u)));line-height:1.55;max-width:34em}
+.cta{margin-top:calc(36*var(--u))}
+.cta h3{font-size:clamp(calc(34*var(--u)),3.4vw,calc(56*var(--u)));font-weight:300;letter-spacing:-.025em;line-height:1.05}
+.cta>p{margin-top:calc(14*var(--u));font-size:calc(17*var(--u));line-height:1.6;color:var(--mut);max-width:34em}
+.ct-ref{margin:0 0 calc(12*var(--u));padding:calc(7*var(--u)) calc(12*var(--u));background:var(--an);color:var(--cr);font-size:calc(13*var(--u));line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{display:inline-flex;align-items:center;gap:calc(16*var(--u));margin-top:calc(26*var(--u));padding:calc(16*var(--u)) calc(24*var(--u));background:var(--br);color:var(--cr);text-decoration:none;font-size:calc(16*var(--u));font-weight:500;border:0;cursor:pointer;
+ clip-path:polygon(0 0,100% 0,100% calc(100% - calc(14*var(--u))),calc(100% - calc(9*var(--u))) 100%,0 100%);transition:background-color .3s}
+.btn:hover{background-color:var(--an)}
+.arw{width:calc(40*var(--u));height:calc(12*var(--u));fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .35s var(--ease)}
+.btn:hover .arw{transform:translateX(calc(5*var(--u)))}
+.ctc-l li{display:flex;gap:calc(16*var(--u));align-items:flex-start;padding:calc(16*var(--u)) 0;border-bottom:1px solid rgba(16,37,47,.16);font-size:calc(17*var(--u))}
+.ctc-l svg{width:calc(24*var(--u));height:calc(24*var(--u));flex:none;fill:none;stroke:var(--br);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ctc-l a{text-decoration:none}
+.ctc-l a:hover{color:var(--br)}
+.ctc-map{margin-top:calc(22*var(--u));height:calc(230*var(--u));background:var(--an);clip-path:polygon(0 0,100% 0,100% 100%,calc(40*var(--u)) 100%,0 calc(100% - calc(66*var(--u))))}
+.ctc-map iframe{width:100%;height:100%;border:0;display:block;filter:grayscale(1) contrast(.95)}
+.cz{position:relative;height:calc(100vh + calc(1000*var(--u)));background:var(--an)}
+.cz-ph{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.22}
+.cz-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:calc(var(--hh) + calc(14*var(--u))) var(--rx) calc(14*var(--u)) var(--lx)}
+.cenv{--P:calc(250*var(--u));--lh:calc(560*var(--u));position:relative;width:min(calc(820*var(--u)),100%);perspective:calc(2200*var(--u))}
+.ce-all{position:relative;transform:translateY(calc((1 - var(--lp,0)) * (var(--lh) - var(--P)) / -2));clip-path:inset(calc(-2000*var(--u)) calc(-300*var(--u)) 0 calc(-300*var(--u)))}
+.ce-pk{position:absolute;left:0;right:0;bottom:0;height:var(--P);transform:translateY(calc(var(--dp,0) * (var(--P) + 60vh)));transform-style:preserve-3d}
+.ce-back,.ce-front{position:absolute;inset:0}
+.ce-back{background:var(--br);box-shadow:inset 0 0 0 100vmax rgba(16,37,47,.3);z-index:0}
+.ce-front{background:var(--br);z-index:3;clip-path:polygon(0 0,50% 46%,100% 0,100% 100%,0 100%)}
+.ce-flap{position:absolute;left:0;right:0;bottom:100%;height:calc(var(--P) * .72);z-index:4;transform-origin:50% 100%;
+ transform:rotateX(calc((1 - var(--fp,0)) * -180deg));transform-style:preserve-3d}
+.ce-flap i{position:absolute;inset:0;clip-path:polygon(0 100%,50% 0,100% 100%);background:var(--br);box-shadow:inset 0 0 0 100vmax rgba(16,37,47,.12)}
+.ce-pb{z-index:0}.ce-pf{z-index:3}.ce-pfl{z-index:4}.cenv.fo .ce-pfl{z-index:1}
+.ce-letter{position:relative;z-index:2;background:var(--cr);box-shadow:var(--pap);padding:calc(32*var(--u)) clamp(calc(24*var(--u)),3.4vw,calc(48*var(--u))) calc(34*var(--u));
+ transform:translateY(calc((1 - var(--lp,0)) * (var(--lh) - var(--P) + calc(34*var(--u)))))}
+.ce-letter .ctc-t{margin-bottom:calc(14*var(--u))}
+.ce-letter .ctc-f label{margin-bottom:calc(10*var(--u))}
+.ce-letter textarea{min-height:calc(92*var(--u))}
+.ctc-t{font-size:clamp(calc(28*var(--u)),2.4vw,calc(38*var(--u)));font-weight:300;letter-spacing:-.02em;margin-bottom:calc(20*var(--u))}
+.ctc-2{display:grid;grid-template-columns:1fr 1fr;gap:calc(16*var(--u))}
+.ctc-f label{display:block;margin-bottom:calc(14*var(--u));font-size:calc(12*var(--u));font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--an)}
+.ctc-f input:not([type=checkbox]),.ctc-f textarea{display:block;width:100%;margin-top:calc(7*var(--u));padding:calc(12*var(--u)) calc(14*var(--u));border:0;border-bottom:1.5px solid rgba(16,37,47,.35);background:rgba(16,37,47,.04);font:300 calc(17*var(--u)) Outfit,Arial,sans-serif;color:var(--an);letter-spacing:0;text-transform:none;border-radius:0;outline:0}
+.ctc-f input:focus,.ctc-f textarea:focus{border-bottom-color:var(--br);background:rgba(16,37,47,.07)}
+.ctc-f textarea{resize:vertical;min-height:calc(120*var(--u))}
+.ctc-f .ctc-c{display:flex;gap:calc(12*var(--u));align-items:flex-start;font-size:calc(15*var(--u));font-weight:300;letter-spacing:0;text-transform:none;line-height:1.5}
+.ctc-c input{margin-top:calc(4*var(--u));accent-color:var(--br);width:calc(16*var(--u));height:calc(16*var(--u));flex:none}
+.ctc-h{position:absolute;left:calc(-9999*var(--u))}
+.ctc-f .btn{margin-top:calc(6*var(--u))}
+.ctc-m{margin-top:calc(14*var(--u));font-size:calc(15*var(--u))}
+.ctc-m.er{color:var(--br);font-weight:500}
+.ctc-m.ok{font-weight:500}
+
+/* ===== 05 marches en cours ===== */
+.mks{padding:0 0 clamp(calc(90*var(--u)),10vw,calc(140*var(--u)))}
+/* bandeau photo en tete des marches, coupe en biais */
+.p-ph.mk-ph{height:clamp(calc(220*var(--u)),34vh,calc(340*var(--u)));margin-bottom:clamp(calc(50*var(--u)),6vw,calc(90*var(--u)));clip-path:polygon(0 0,100% 0,100% calc(100% - calc(70*var(--u))),0 100%)}
+.brick .band-ph{opacity:.3}
+.mk-h{margin:calc(22*var(--u)) 0 calc(20*var(--u));font-size:clamp(calc(38*var(--u)),3.9vw,calc(66*var(--u)));font-weight:300;line-height:1.06;letter-spacing:-.025em;max-width:16em}
+.mk-h em{font-style:normal;font-weight:800;color:var(--br)}
+.mk>.lead{max-width:44em}
+.mk-f{position:relative;margin:calc(38*var(--u)) 0 0;padding:calc(34*var(--u)) clamp(calc(22*var(--u)),3vw,calc(44*var(--u))) calc(30*var(--u));background:var(--an);color:var(--cr);clip-path:polygon(0 0,calc(100% - calc(48*var(--u))) 0,100% calc(80*var(--u)),100% 100%,0 100%)}
+.mk-f label{display:block;font-size:calc(12*var(--u));font-weight:600;letter-spacing:.2em;text-transform:uppercase;margin-bottom:calc(8*var(--u));opacity:.85}
+.mk-q{display:flex;gap:calc(14*var(--u));align-items:flex-end}
+.mk-q .fld{flex:1}
+.mk-f input,.mk-f select,.mk-sort select{width:100%;padding:calc(13*var(--u)) calc(14*var(--u));border:0;border-bottom:1.5px solid rgba(240,232,217,.45);background:rgba(240,232,217,.08);font:300 calc(17*var(--u)) Outfit,Arial,sans-serif;color:var(--cr);border-radius:0;outline:0}
+.mk-f input::placeholder{color:rgba(240,232,217,.6)}
+.mk-f input:focus,.mk-f select:focus{border-bottom-color:var(--br);background:rgba(240,232,217,.12)}
+.mk-f select option,.mk-f select optgroup{color:var(--an);background:var(--cr)}
+.mk-go{padding:calc(14*var(--u)) calc(26*var(--u));background:var(--br);color:var(--cr);font-weight:500;clip-path:polygon(0 0,100% 0,100% calc(100% - calc(12*var(--u))),calc(100% - calc(8*var(--u))) 100%,0 100%)}
+.mk-go:hover{background:var(--cr);color:var(--an)}
+.mk-ch{display:flex;flex-wrap:wrap;gap:calc(8*var(--u));margin:calc(22*var(--u)) 0}
+.mk-ch button{padding:calc(8*var(--u)) calc(14*var(--u));font-size:calc(14*var(--u));border:1px solid rgba(240,232,217,.35);color:var(--cr);transition:background-color .25s,border-color .25s}
+.mk-ch button:hover{border-color:var(--cr)}
+.mk-ch button[aria-pressed=true]{background:var(--br);border-color:var(--br)}
+.mk-sel{display:grid;grid-template-columns:1fr 1fr;gap:calc(16*var(--u))}
+.mk-rst{margin-top:calc(18*var(--u));font-size:calc(14*var(--u));text-decoration:underline;text-underline-offset:calc(4*var(--u));opacity:.8}
+.mk-rst:hover{opacity:1}
+.mk-bar{display:flex;justify-content:space-between;align-items:center;gap:calc(20*var(--u));margin-top:calc(34*var(--u));flex-wrap:wrap}
+.mk-ct{font-size:calc(20*var(--u))}
+.mk-ct b{font-weight:800;color:var(--br)}
+.mk-sort{display:flex;align-items:center;gap:calc(12*var(--u));font-size:calc(12*var(--u));font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.mk-sort select{width:auto;color:var(--an);background:rgba(16,37,47,.05);border-bottom-color:rgba(16,37,47,.35);font-size:calc(15*var(--u));letter-spacing:0;text-transform:none}
+.mk-meta{margin-top:calc(6*var(--u));font-size:calc(14*var(--u));color:var(--mut)}
+.mk-test{margin-top:calc(14*var(--u));padding:calc(10*var(--u)) calc(14*var(--u));background:var(--br);color:var(--cr);font-size:calc(14*var(--u))}
+.mk-list{display:grid;gap:calc(14*var(--u));margin-top:calc(22*var(--u))}
+.mk-it{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:calc(24*var(--u));padding:calc(26*var(--u)) calc(28*var(--u)) calc(40*var(--u)) calc(40*var(--u));background:var(--cr);box-shadow:var(--pap);transition:box-shadow .3s}
+.mk-it:hover{box-shadow:var(--pap),inset 0 0 0 1px rgba(16,37,47,.25)}
+.mk-it h3{font-size:clamp(calc(18*var(--u)),1.35vw,calc(21*var(--u)));font-weight:600;line-height:1.3}
+.mk-tt{text-align:left;font-weight:inherit}
+.mk-tt:hover{color:var(--br)}
+.mk-by{margin-top:calc(6*var(--u));font-size:calc(15*var(--u));color:var(--mut)}
+.mk-dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(12*var(--u)) calc(22*var(--u));margin:calc(16*var(--u)) 0 0}
+.mk-dl dt{font-size:calc(11*var(--u));font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--br)}
+.mk-dl dd{margin:calc(3*var(--u)) 0 0;font-size:calc(14*var(--u));line-height:1.4;overflow-wrap:anywhere}
+.mk-dl dd.na{font-style:italic;color:var(--mut)}
+.mk-dl .dl-lim dd{font-weight:600}
+.mk-side{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:calc(16*var(--u))}
+.mk-badge{display:inline-block;padding:calc(6*var(--u)) calc(12*var(--u));background:var(--an);color:var(--cr);font-size:calc(13*var(--u));font-weight:600;letter-spacing:.06em;white-space:nowrap}
+.mk-badge.urg{background:var(--br)}
+.mk-badge.unk,.mk-badge.clo{background:rgba(16,37,47,.1);color:var(--an)}
+.mk-more{font-size:calc(15*var(--u));font-weight:500;white-space:nowrap}
+.mk-more:hover{color:var(--br)}
+.mk-loadmore{display:block;margin:calc(26*var(--u)) auto 0;padding:calc(14*var(--u)) calc(26*var(--u));border:1.5px solid var(--an);font-weight:500}
+.mk-loadmore:hover{background:var(--an);color:var(--cr)}
+.mk-empty{margin-top:calc(22*var(--u));padding:calc(34*var(--u));background:var(--cr);box-shadow:var(--pap)}
+.mk-empty h3{font-size:calc(22*var(--u));font-weight:600;margin-bottom:calc(8*var(--u))}
+.mk-empty p{color:var(--mut);margin-bottom:calc(16*var(--u))}
+.mk-hint{margin-top:calc(16*var(--u));font-size:calc(14*var(--u));color:var(--mut)}
+.mk-src{margin-top:calc(40*var(--u));border-top:1px solid rgba(16,37,47,.2);padding-top:calc(16*var(--u))}
+.mk-src summary{cursor:pointer;font-size:calc(13*var(--u));font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.mk-src ul{margin-top:calc(14*var(--u))}
+.mk-src li{display:flex;justify-content:space-between;gap:calc(20*var(--u));padding:calc(8*var(--u)) 0;border-bottom:1px solid rgba(16,37,47,.1);font-size:calc(14*var(--u));color:var(--mut)}
+.mk-src li.ok{color:var(--an)}
+.mk-seo{margin-top:calc(26*var(--u));font-size:calc(16*var(--u))}
+.mk-seo a{color:var(--br);font-weight:500}
+/* fiche d'un marche : s'ouvre comme une enveloppe */
+.mk-ov{position:fixed;inset:0;z-index:70;display:flex;justify-content:center;align-items:flex-start;padding:6vh calc(16*var(--u)) 4vh;background:rgba(16,37,47,0);visibility:hidden;transition:background .45s,visibility 0s .7s;perspective:calc(2400*var(--u))}
+.mk-ov.open{background:rgba(16,37,47,.6);visibility:visible;transition:background .45s}
+.mk-pn{position:relative;width:min(calc(920*var(--u)),100%);max-height:90vh;overflow:auto;background:var(--cr);padding:calc(64*var(--u)) clamp(calc(24*var(--u)),4vw,calc(60*var(--u))) calc(50*var(--u));outline:0;
+ transform-origin:50% 0;transform:rotateX(-92deg);opacity:0;transition:transform .7s var(--ease),opacity .3s}
+.mk-ov.open .mk-pn{transform:none;opacity:1}
+.mk-ov::after{content:"";position:absolute;left:50%;top:6vh;width:min(calc(920*var(--u)),calc(100% - calc(32*var(--u))));height:calc(120*var(--u));transform:translateX(-50%) rotateX(0deg);transform-origin:50% 0;background:var(--br);clip-path:polygon(0 0,100% 0,50% 100%);opacity:0;pointer-events:none}
+.mk-ov.open::after{animation:mkflap 1s var(--ease) .15s both}
+@keyframes mkflap{0%{opacity:1;transform:translateX(-50%) rotateX(0deg)}70%{opacity:1}100%{opacity:0;transform:translateX(-50%) rotateX(178deg)}}
+.mk-x{position:absolute;right:calc(16*var(--u));top:calc(16*var(--u));width:calc(46*var(--u));height:calc(46*var(--u));z-index:4}
+.mk-x::before,.mk-x::after{content:"";position:absolute;left:calc(10*var(--u));top:calc(22*var(--u));width:calc(26*var(--u));height:2px;background:var(--an);transform:rotate(45deg)}
+.mk-x::after{transform:rotate(-45deg)}
+#mkD .ey{font-size:calc(12*var(--u));font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--br)}
+#mkD h3{margin:calc(12*var(--u)) 0 calc(4*var(--u));font-size:clamp(calc(26*var(--u)),2.4vw,calc(36*var(--u)));font-weight:300;line-height:1.15;letter-spacing:-.01em}
+#mkD .mk-badge{margin:calc(14*var(--u)) 0 calc(4*var(--u))}
+#mkD .mk-dl{grid-template-columns:repeat(2,minmax(0,1fr));margin:calc(18*var(--u)) 0 calc(26*var(--u))}
+#mkD h4{margin:calc(24*var(--u)) 0 calc(8*var(--u));font-size:calc(14*var(--u));font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+#mkD .t{font-size:calc(16*var(--u));line-height:1.7}
+#mkD ul li{padding:calc(7*var(--u)) 0;border-bottom:1px solid rgba(16,37,47,.12);font-size:calc(15*var(--u))}
+#mkD ul a{color:var(--br)}
+.mk-acts{display:grid;gap:calc(10*var(--u));margin-top:calc(28*var(--u))}
+.mk-btn{display:flex;justify-content:space-between;gap:calc(16*var(--u));padding:calc(15*var(--u)) calc(20*var(--u));border:1.5px solid var(--an);text-decoration:none;font-weight:500;font-size:calc(15*var(--u));text-align:left;width:100%}
+.mk-btn.pr{background:var(--an);color:var(--cr)}
+.mk-btn:hover{background:var(--br);border-color:var(--br);color:var(--cr)}
+.mk-help{margin-top:calc(30*var(--u));padding:calc(26*var(--u));background:var(--an);color:var(--cr)}
+.mk-help p{margin-bottom:calc(14*var(--u));font-size:calc(16*var(--u));line-height:1.6}
+.mk-help .mk-btn{border-color:var(--br);background:var(--br);color:var(--cr)}
+.mk-help .mk-btn:hover{background:var(--cr);border-color:var(--cr);color:var(--an)}
+
+/* ===== pied de page ===== */
+.ft{position:relative;background:var(--an) var(--xl) calc(-24*var(--u)) calc(-24*var(--u))/calc(48*var(--u)) calc(48*var(--u));color:var(--cr);padding:calc(90*var(--u)) 0 calc(70*var(--u))}
+.ft-fold{position:absolute;left:0;top:0;width:calc(var(--fh) * .607);height:var(--fh);--fh:clamp(calc(70*var(--u)),8vw,calc(120*var(--u)));background:var(--cr);clip-path:polygon(0 0,100% 0,0 100%)}
+.ft-in{display:flex;justify-content:space-between;align-items:flex-end;gap:calc(40*var(--u));flex-wrap:wrap}
+.ft-svg{display:block;height:calc(44*var(--u));width:auto}
+.ft-l{display:flex;flex-wrap:wrap;gap:calc(8*var(--u)) calc(30*var(--u))}
+.ft-l a{text-decoration:none;font-size:calc(15*var(--u))}
+.ft-l a:hover{color:var(--br)}
+.ft-l b{color:var(--br);font-weight:800;font-size:calc(12*var(--u));letter-spacing:.08em;margin-right:calc(8*var(--u))}
+
+/* ===== rappel (creneaux) ===== */
+#rp{position:fixed;inset:0;z-index:9999;display:none;align-items:flex-start;justify-content:center;padding:6vh calc(16*var(--u)) calc(16*var(--u));background:rgba(16,37,47,.6);font-family:Outfit,sans-serif;perspective:calc(2000*var(--u))}
+#rp.on{display:flex}
+#rp .b{position:relative;width:100%;max-width:calc(540*var(--u));max-height:88vh;overflow:auto;background:var(--cr);color:var(--an);padding:calc(30*var(--u)) calc(28*var(--u));transform-origin:50% 0;animation:rpin .7s var(--ease) both}
+@keyframes rpin{from{transform:rotateX(-90deg);opacity:0}to{transform:none;opacity:1}}
+#rp h3{margin:0 0 calc(6*var(--u));font-weight:300;font-size:calc(30*var(--u));letter-spacing:-.02em}
+#rp .s{margin:0 0 calc(18*var(--u));color:var(--mut);font-size:calc(15*var(--u))}
+#rp .x{float:right;font-size:calc(30*var(--u));line-height:1;color:var(--an)}
+#rp .l{font-size:calc(11*var(--u));font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--br);margin:calc(18*var(--u)) 0 calc(8*var(--u))}
+#rp .js{display:flex;align-items:center;gap:calc(6*var(--u))}
+#rp .js .fl{flex:none;width:calc(30*var(--u));height:calc(30*var(--u));font-size:calc(20*var(--u))}
+#rp .js .fl:disabled{opacity:.2;cursor:default}
+#rp .jr{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:calc(6*var(--u))}
+#rp .j{border:1px solid rgba(16,37,47,.18);background:rgba(16,37,47,.03);padding:calc(8*var(--u)) 0 calc(7*var(--u));text-align:center}
+#rp .j small{display:block;font-size:calc(11*var(--u));letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+#rp .j b{display:block;font-size:calc(20*var(--u));font-weight:400;line-height:1.3}
+#rp .j:hover,#rp .hs button:hover{border-color:var(--an)}
+#rp .j[aria-pressed=true]{background:var(--an);border-color:var(--an);color:var(--cr)}
+#rp .j[aria-pressed=true] small{color:rgba(240,232,217,.75)}
+#rp .hs{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(6*var(--u))}
+#rp .hs button{border:1px solid rgba(16,37,47,.18);background:rgba(16,37,47,.03);padding:calc(8*var(--u)) 0;font-size:calc(15*var(--u));font-variant-numeric:tabular-nums}
+#rp .hs button[aria-pressed=true]{background:var(--br);border-color:var(--br);color:var(--cr)}
+#rp .p{font-size:calc(13*var(--u));color:var(--mut);margin:calc(10*var(--u)) 0 calc(6*var(--u))}
+#rp input,#rp textarea{width:100%;border:0;border-bottom:1.5px solid rgba(16,37,47,.3);background:rgba(16,37,47,.04);padding:calc(11*var(--u)) calc(12*var(--u));font:300 calc(16*var(--u)) Outfit,sans-serif;margin-bottom:calc(8*var(--u));color:var(--an);border-radius:0;outline:0}
+#rp input:focus,#rp textarea:focus{border-bottom-color:var(--br)}
+#rp textarea{min-height:calc(64*var(--u))}
+#rp .ok{display:flex;gap:calc(8*var(--u));align-items:flex-start;font-size:calc(13*var(--u));color:var(--mut);margin:calc(6*var(--u)) 0 calc(14*var(--u))}
+#rp .ok input{width:auto;margin-top:2px;accent-color:var(--br)}
+#rp .go{width:100%;background:var(--br);color:var(--cr);padding:calc(14*var(--u));font-size:calc(16*var(--u));font-weight:500}
+#rp .go:disabled{opacity:.45;cursor:not-allowed}
+#rp .er{color:var(--br);font-size:calc(14*var(--u));font-weight:500;margin:0 0 calc(10*var(--u))}
+#rp .pg{position:absolute;left:calc(-9999*var(--u))}
+#rp .ao{background:rgba(143,54,40,.1);color:var(--br);padding:calc(8*var(--u)) calc(10*var(--u));font-size:calc(13*var(--u));margin-bottom:calc(6*var(--u))}
+#rp .fin{display:flex;gap:calc(16*var(--u));align-items:center;margin-top:calc(6*var(--u))}
+#rp .fin svg{flex:none}
+#rp .fin p{margin:0 0 calc(10*var(--u));font-size:calc(16*var(--u));line-height:1.5}
+
+/* ===== mobile ===== */
+@media(max-width:900px){
+ :root{--hh:calc(56*var(--u))}
+ .p-open{grid-template-columns:1fr;min-height:0}
+ .p-ph{order:-1;height:56vh;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 22vw))}
+ .p-txt{padding:calc(40*var(--u)) var(--rx) calc(56*var(--u)) var(--lx)}
+ .leaf{grid-template-columns:1fr;perspective:none}
+ .vol{transform:none;opacity:1}
+ .vol+.vol{box-shadow:inset 0 1px 0 rgba(16,37,47,.14)}
+ .gains,.cards,.team-in{grid-template-columns:1fr}
+ .gains{gap:0}
+ .hs-pin{position:static;height:auto;padding-top:calc(70*var(--u))}
+ .hs-head{display:block}.hs-bar{display:none}
+ .hs-track{flex-direction:column;align-items:stretch;padding:calc(28*var(--u)) var(--rx) calc(70*var(--u)) var(--lx);gap:calc(14*var(--u));transform:none!important}
+ .step{width:auto;height:auto}
+ .step-in{transform:none!important;min-height:calc(300*var(--u));padding-bottom:calc(96*var(--u))}
+ .step-no{font-size:calc(84*var(--u))}
+ .kp,.kp0{width:auto;height:auto}
+ .kp-in{transform:none!important;min-height:calc(280*var(--u))}
+ .n50{font-size:calc(130*var(--u))}
+ .chf .hs-head .lbl{margin-bottom:0}
+ .ofl,.tarif,.tf,.exs,.cards.c3,.ct-g,.ctc-2,.mk-sel,.rem{grid-template-columns:1fr}
+ .ofc{transform:none;opacity:1;min-height:calc(300*var(--u))}
+ .rem{min-height:0}
+ .rem .p-ph{order:-1;height:46vh;clip-path:polygon(0 0,100% 0,100% calc(100% - 22vw),0 100%)}
+ .rem-t{padding:calc(44*var(--u)) var(--rx) calc(20*var(--u)) var(--lx)}
+ .pay{grid-template-columns:1fr}
+ .pay-b{transform:none!important;transition:none}
+ .tf li{margin-top:0}
+ .cz{height:auto}
+ .cz-pin{position:relative;height:auto;padding:calc(50*var(--u)) var(--rx) calc(60*var(--u)) var(--lx)}
+ .ce-all,.ce-letter,.ce-pk{transform:none!important;clip-path:none}
+ .ce-pk,.ce-flap{display:none}
+ .mk-q{flex-direction:column;align-items:stretch}
+ .mk-it{grid-template-columns:1fr;padding:calc(24*var(--u)) calc(20*var(--u)) calc(22*var(--u)) calc(30*var(--u))}
+ .mk-side{flex-direction:row;align-items:center}
+ .mk-dl{grid-template-columns:1fr 1fr}
+ .mk-f{clip-path:polygon(0 0,calc(100% - calc(30*var(--u))) 0,100% calc(50*var(--u)),100% 100%,0 100%)}
+}
+
+/* photos vivantes : zoom + travelling (10 s) + profondeur au defilement (--py, -1..1) ; toujours >= 114 % du cadre (marge 7 % par cote), deplacements <= 3 % + 3 % */
+.hero-ph,.p-ph .ph,.band-ph,.cz-ph{scale:1.14;animation:kb1 10s ease-in-out infinite alternate both;animation-play-state:paused;will-change:transform}
+.p-ph .ph{animation-name:kb2}.rem .p-ph .ph{animation-name:kb3}.band-ph{animation-name:kb2;animation-duration:11s}.cz-ph{animation-name:kb3;animation-duration:11s}
+.kb{animation-play-state:running!important}
+.p-ph .ph,.band-ph,.cz-ph{background-image:var(--hd)}
+@media(max-width:900px){.p-ph.mk-ph{order:0;height:calc(200*var(--u));margin-bottom:calc(40*var(--u));clip-path:polygon(0 0,100% 0,100% calc(100% - calc(36*var(--u))),0 100%)}.hero-ph{background-image:url(../img/fond-1.jpg?v=2)}.p-ph .ph,.band-ph,.cz-ph{background-image:var(--im)}}
+.cz{overflow:clip}
+@keyframes kb1{from{scale:1.14;translate:-3% calc(0% + var(--py,0) * 3%)}to{scale:1.22;translate:3% calc(-1.5% + var(--py,0) * 3%)}}
+@keyframes kb2{from{scale:1.22;translate:3% calc(1.5% + var(--py,0) * 3%)}to{scale:1.14;translate:-3% calc(0% + var(--py,0) * 3%)}}
+@keyframes kb3{from{scale:1.14;translate:0 calc(3% + var(--py,0) * 3%)}to{scale:1.2;translate:-2.5% calc(-3% + var(--py,0) * 3%)}}
+@media(prefers-reduced-motion:reduce){
+ .hero-ph,.p-ph .ph,.band-ph,.cz-ph{animation:none!important;translate:none}
+ .rv{opacity:1;transform:none;transition:none}
+ .folds{display:none}
+ .vol,.step-in,.flap,.env-f,.kp-in,.ofc,.pay-b,.ce-letter,.ce-all{transform:none!important}
+ .cz{height:auto}.cz-pin{position:relative;height:auto}.ce-pk{display:none}
+ .ofc{opacity:1!important}
+ .ce-flap,.mk-ov::after{display:none}
+ .mk-pn,#rp .b{transform:none!important;animation:none!important;transition:none!important}
+ .flap,.env-f{display:none}
+ .card .ear{transform:none;transition:none}
+ .sheet-w,.sheet-p{animation:none!important;clip-path:none!important;transform:none!important}.sheet-fl{display:none}.sheet-c,.sheet-x{transition:none!important}
+ .cue svg{animation:none}
+ .hero-tag{opacity:1;transform:none;transition:none}
+}
+.ic svg,.step-ic svg,.ofc-ic svg,.team-l .ic svg,.prose .ic svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+.lg-in path:not([fill="#8F3628"]){fill:currentColor}
+
+/* ===================== ARKO · ajustements de la refonte (fusion des versions 4 a 8) ===================== */
+/* palette : creme #F0E8D9, bleu nuit #10252F, brique #8F3628, et leurs transparences uniquement */
+:root{--mut:rgba(16,37,47,.88)}
+
+/* --- typographie --- */
+body{font-weight:400}
+.sub{font-size:clamp(calc(34*var(--u)),3.9vw,calc(64*var(--u)));font-weight:200;text-transform:none;letter-spacing:-.03em;line-height:1.1}
+.hs-head .sub,.rem-t .sub{font-size:clamp(calc(22*var(--u)),2vw,calc(32*var(--u)));font-weight:500;line-height:1.2;letter-spacing:-.015em}
+.band .sub{font-weight:300}
+.prose .sub{font-size:calc(19*var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.3}
+.why .sub{max-width:16em}
+.q,.mk-h{font-size:clamp(calc(40*var(--u)),4.3vw,calc(74*var(--u)));letter-spacing:-.03em}
+.rem-h{font-size:clamp(calc(38*var(--u)),3.9vw,calc(66*var(--u)));letter-spacing:-.03em}
+.stmt{font-size:clamp(calc(30*var(--u)),3.3vw,calc(54*var(--u)));letter-spacing:-.03em}
+.moto-q p{font-size:clamp(calc(38*var(--u)),4.8vw,calc(80*var(--u)));letter-spacing:-.03em}
+.q,.rem-h,.mk-h{line-height:1.16}
+.stmt,.moto-q p{line-height:1.18}
+.step h4,.ofc h4,.cta h3,.sheet-c h3{line-height:1.14}
+.t1,.lead,.ct-p,.moto-s,.stmt,.q,.rem-h,.mk-h,.cta h3,.step h4,.ofc h4{font-weight:300}
+.card p,.vol-t,.gains li,.team-l p,.td,.mk-by,.mk-dl dd,.prose .t,.prose .l li,.ofc p,.step-pr,.step-fd,.ouv-t,.exm-c,.pay>div>p:last-child,.ctc-l li,.kp-in>p,.ch-l{font-weight:400}
+.cta p,.tf-note{font-weight:300}
+.excl{font-weight:200}
+.mk-dl dd,.tv,.fn,.big2,.ouv-v,.exm-r,.n50,.mk-ct{font-variant-numeric:tabular-nums lining-nums}
+.step-pr{opacity:.88}
+.team-l p{color:rgba(240,232,217,.96)}
+.ouv .eyebrow,.brick .eyebrow{opacity:.95}
+.kp0 .kp-in>p{opacity:1}
+.fn i,.ouv-v i{font-size:max(.34em,calc(14*var(--u)))}
+
+/* --- contrastes : pas de brique sur bleu nuit pour les grands chiffres --- */
+.step:nth-child(even) .step-no,.ofc:nth-child(2) .ofc-no{color:var(--cr);opacity:.92}
+.ft-l b{color:rgba(240,232,217,.7)}
+.mb i{background:var(--cr)}
+.cue{color:var(--cr)}
+
+/* --- intitules de rubrique : « 01 » en grand chiffre fin, mot en brique, filet bleu nuit --- */
+.lbl{font-size:calc(12.5*var(--u))}
+.lbl b{font-size:calc(17*var(--u))}
+.lbl::after{content:"";flex:1;max-width:min(30vw,calc(300*var(--u)));height:1px;align-self:center;background:currentColor;opacity:.3}
+.hs-head .lbl::after{display:none}
+.p-txt>.lbl,.ofw>.lbl,.ct-top>.lbl,.mk>.lbl,.chf .hs-head>.lbl{align-items:baseline;gap:clamp(calc(14*var(--u)),2vw,calc(28*var(--u)));padding-bottom:calc(14*var(--u));border-bottom:1.5px solid var(--an);font-size:calc(17.5*var(--u));letter-spacing:.28em}
+.p-txt>.lbl b,.ofw>.lbl b,.ct-top>.lbl b,.mk>.lbl b,.chf .hs-head>.lbl b{font-size:clamp(calc(88*var(--u)),10vw,calc(170*var(--u)));font-weight:200;line-height:.76;letter-spacing:-.055em;color:var(--an)}
+.p-txt>.lbl::after,.ofw>.lbl::after,.ct-top>.lbl::after,.mk>.lbl::after{display:none}
+.p-txt>.lbl+.q{margin-top:calc(34*var(--u))}
+@media(min-width:1181px){
+}
+
+/* --- en-tete : menu depliant ; les rubriques se deroulent une fois l'accueil quitte, rubrique en cours en brique --- */
+.hd-nav{display:none}
+.hd-lab em{color:var(--br);opacity:1}
+.menu-l a b{color:rgba(240,232,217,.7);transition:color .25s}
+.menu-l a:hover b,.menu-l a:focus-visible b{color:var(--br);opacity:1}
+@media(min-width:1181px){
+ .hd-nav{display:flex;margin-left:auto;margin-right:clamp(calc(16*var(--u)),1.8vw,calc(30*var(--u)));gap:clamp(calc(18*var(--u)),2.2vw,calc(38*var(--u)));opacity:1;pointer-events:none;transition:opacity .6s .3s}
+ body:not(.go) .hd-nav{opacity:0}
+ .hd-nav a{position:relative;display:inline-flex;align-items:baseline;gap:calc(8*var(--u));padding:calc(8*var(--u)) 0;text-decoration:none;color:rgba(240,232,217,.5);font-size:calc(12*var(--u));font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  opacity:0;transform:translateY(calc(-8*var(--u)));transition:opacity .4s var(--out),transform .4s var(--out),color .25s}
+ .hd-nav a b{font-weight:600;font-size:calc(11*var(--u));letter-spacing:.06em;opacity:.7}
+ .hd-nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--br);transform:scaleX(0);transform-origin:0 50%;transition:transform .4s var(--ease)}
+ .hd-nav a:hover,.hd-nav a[aria-current=true]{color:var(--cr)}
+ .hd-nav a:hover::after,.hd-nav a[aria-current=true]::after{transform:none}
+ .hd-nav a[aria-current=true] b{color:var(--br);opacity:1}
+ .hd.on .hd-nav{pointer-events:auto}
+ .hd.on .hd-nav a{opacity:1;transform:none}
+ .hd.on .hd-nav a:nth-child(2){transition-delay:.06s}.hd.on .hd-nav a:nth-child(3){transition-delay:.12s}
+ .hd.on .hd-nav a:nth-child(4){transition-delay:.18s}.hd.on .hd-nav a:nth-child(5){transition-delay:.24s}
+ body.mo .hd-nav a{opacity:0}
+ .mb{margin-left:0}
+ .hd-lab{display:none}
+}
+body.mo .hd-nav{opacity:0}
+/* trait de progression dans l'en-tete */
+.hd-pr{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--cr);transform-origin:0 50%;transform:scaleX(var(--sp,0));opacity:0;transition:opacity .35s;pointer-events:none}
+.hd.on .hd-pr{opacity:.6}
+body.mo .hd-pr{opacity:0}
+
+/* --- accueil --- */
+.hero-veil{background:var(--th,none) 0 0 no-repeat,linear-gradient(180deg,rgba(16,37,47,.5),rgba(16,37,47,.46) 38%,rgba(16,37,47,.66) 64%,rgba(16,37,47,.84))}
+.hero-tag{font-weight:400;text-shadow:0 1px calc(22*var(--u)) rgba(16,37,47,.55)}
+
+/* --- photos : deux tons bleu nuit / creme, reperes de cadrage --- */
+.p-ph .ph,.band-ph,.cz-ph{filter:saturate(.62) contrast(1.04)}
+.band.navy .band-ph{opacity:.3}
+.p-ph .ph{background-color:var(--an);background-blend-mode:luminosity;filter:brightness(1.1) contrast(1.12)}
+.p-ph .ph::after{content:"";position:absolute;inset:0;background:var(--cr);mix-blend-mode:multiply}
+/* effet bleu nuit a 60 % : la photo d'origine revient par-dessus a 40 % */
+.p-ph .ph::before{content:"";position:absolute;inset:0;z-index:1;background:var(--hd) center/cover;background-position:inherit;opacity:.4}
+@media(max-width:900px){.p-ph .ph::before{background-image:var(--im)}}
+.p-ph::before{content:"";position:absolute;inset:calc(20*var(--u));z-index:4;pointer-events:none;
+ background:
+  linear-gradient(var(--cr),var(--cr)) 0 0/calc(26*var(--u)) 1.5px no-repeat,linear-gradient(var(--cr),var(--cr)) 0 0/1.5px calc(26*var(--u)) no-repeat,
+  linear-gradient(var(--cr),var(--cr)) 100% 0/calc(26*var(--u)) 1.5px no-repeat,linear-gradient(var(--cr),var(--cr)) 100% 0/1.5px calc(26*var(--u)) no-repeat,
+  linear-gradient(var(--cr),var(--cr)) 0 100%/calc(26*var(--u)) 1.5px no-repeat,linear-gradient(var(--cr),var(--cr)) 0 100%/1.5px calc(26*var(--u)) no-repeat,
+  linear-gradient(var(--cr),var(--cr)) 100% 100%/calc(26*var(--u)) 1.5px no-repeat,linear-gradient(var(--cr),var(--cr)) 100% 100%/1.5px calc(26*var(--u)) no-repeat}
+
+/* --- presentation : titre sur 3 lignes (ordinateur), un seul paragraphe fin --- */
+@media(min-width:901px){
+ .p-txt{container-type:inline-size}
+ .p-txt .q{font-size:min(8.6cqi,calc(64*var(--u)));max-width:none}
+}
+.p-txt .q mark{white-space:nowrap}
+.t2{margin-top:calc(22*var(--u));font-size:clamp(calc(19*var(--u)),1.45vw,calc(22*var(--u)));line-height:1.55;font-weight:200;color:var(--an);max-width:34em}
+
+/* --- « Le constat / La reponse / Le benefice » : dos brique tant que l'encart n'est pas retourne --- */
+.vol{opacity:1}
+.vol::after{content:"";position:absolute;inset:0;background:var(--br);pointer-events:none;opacity:clamp(0,calc((.42 - var(--p,1)) * 7),1)}
+
+/* --- encarts : biseau en haut a gauche, coin brique glisse dans une encoche (decale de 2 px, avec ombre) --- */
+.card,.pay>div,.tf li,.exm,.mk-it{--cut:calc(39.1*var(--u));clip-path:polygon(calc(var(--cut) * .607) 0,100% 0,100% calc(100% - calc(56*var(--u))),calc(100% + calc(8*var(--u))) calc(100% - calc(56*var(--u))),calc(100% + calc(8*var(--u))) calc(100% + calc(8*var(--u))),calc(100% - calc(38*var(--u))) calc(100% + calc(8*var(--u))),calc(100% - calc(38*var(--u))) 100%,0 100%,0 var(--cut))}
+.pay-a::after,.pay-b::after,.tf li::after,.exm::after,.mk-it::after,.card .ear{right:-2px;bottom:-2px;width:calc(27.9*var(--u));height:calc(46*var(--u));clip-path:none;
+ background:linear-gradient(to bottom right,transparent calc(50% - .6px),var(--br) 50%);
+ filter:drop-shadow(-1.5px -1.5px 2px rgba(16,37,47,.38));z-index:2}
+.card,.tf li,.exm,.mk-it,.ofc:not(:nth-child(2)){transition:box-shadow .35s}
+.card:hover,.tf li:hover,.mk-it:hover{box-shadow:var(--pap),inset 0 0 0 100vmax rgba(16,37,47,.045)}
+.card h4,.ofc h4{transition:transform .35s var(--ease)}
+.card:hover h4{transform:translateX(calc(4*var(--u)))}
+/* 6 encarts « Pourquoi... » et Simplicite / Transparence / Risque : grand chiffre fin en brique */
+.card{display:block;padding:calc(30*var(--u)) calc(30*var(--u)) calc(34*var(--u))}
+.card p{max-width:none}
+.card h4{margin:0 0 calc(12*var(--u));font-size:clamp(calc(23*var(--u)),1.8vw,calc(28*var(--u)));font-weight:600;line-height:1.2}
+
+/* --- argumentaire sous les 6 encarts --- */
+.amb{margin-top:clamp(calc(48*var(--u)),6vw,calc(88*var(--u)));max-width:52em;padding-left:clamp(calc(20*var(--u)),2vw,calc(32*var(--u)));border-left:1.5px solid var(--br)}
+.amb-t{margin:0;font-size:clamp(calc(18*var(--u)),1.35vw,calc(21*var(--u)));line-height:1.65;font-weight:300;color:var(--an)}
+.amb-h{margin:calc(22*var(--u)) 0 0;font-size:clamp(calc(26*var(--u)),2.4vw,calc(38*var(--u)));line-height:1.22;font-weight:600;letter-spacing:-.01em;color:var(--an)}
+.amb-h span{color:var(--br)}
+
+/* --- en chiffres : grand titre, ligne de progression dessous, sources en bas --- */
+.chf .hs-head{flex-wrap:wrap;gap:0}
+.chf .hs-head>.lbl{flex:1 1 100%}
+.chf .hs-head>.hs-bar{flex:1 1 100%;margin-top:calc(22*var(--u))}
+.chf .hs-pin{padding-top:calc(var(--hh) + calc(22*var(--u)))}
+.hs-src{position:absolute;right:7.8vw;bottom:clamp(calc(12*var(--u)),2.4vh,calc(22*var(--u)));margin:0;max-width:calc(100% - calc(40*var(--u)));text-align:right;font-size:calc(13*var(--u));line-height:1.5;font-weight:300;color:var(--mut)}
+@media(max-height:820px) and (min-width:901px){.chf .hs-head>.lbl b{font-size:clamp(calc(80*var(--u)),8vw,calc(120*var(--u)))}}
+@media(min-width:901px){.chf .hs-track{padding-top:calc(18*var(--u));padding-bottom:calc(54*var(--u))}}
+
+/* --- processus et en chiffres : ombres qui suivent le pliage, nulles une fois l'encart a plat --- */
+@media(min-width:901px) and (prefers-reduced-motion:no-preference){
+ .step-in,.kp-in{filter:brightness(calc(1 - var(--f,0) * .22));
+  box-shadow:var(--sh0,var(--pap)),calc(var(--f,0) * calc(8*var(--u))) calc(var(--f,0) * calc(30*var(--u))) calc(var(--f,0) * calc(30*var(--u))) calc(var(--f,0) * calc(-6*var(--u))) rgba(16,37,47,calc(var(--f,0) * .75))}
+ .kp0 .kp-in,.step:nth-child(even) .step-in,.kp:nth-child(odd):not(.kp0) .kp-in{box-shadow:var(--sh0,var(--pap)),calc(var(--f,0) * calc(8*var(--u))) calc(var(--f,0) * calc(30*var(--u))) calc(var(--f,0) * calc(30*var(--u))) calc(var(--f,0) * calc(-6*var(--u))) rgba(16,37,47,calc(var(--f,0) * .75))}
+ .kp0 .kp-in{--sh0:0 0 0 transparent}
+ .step:nth-child(even) .step-in,.kp:nth-child(odd):not(.kp0) .kp-in{--sh0:inset 1px 0 0 rgba(240,232,217,.12)}
+ /* la decoupe des encarts « En chiffres » descend sous le bord bas pour laisser voir l'ombre portee */
+ .kp-in{clip-path:polygon(0 0,calc(100% - calc(52*var(--u))) 0,100% calc(86*var(--u)),100% calc(100% + calc(90*var(--u))),0 calc(100% + calc(90*var(--u))))}
+ /* la face s'assombrit vers le bord qui s'eloigne */
+ .step-in::after,.kp-in::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
+  background:linear-gradient(90deg,rgba(16,37,47,calc(var(--f,0) * .08)),rgba(16,37,47,calc(var(--f,0) * .34)))}
+ /* le creux du pli, contre l'encart precedent */
+ .step-in::before,.kp-in::before{content:"";position:absolute;top:0;bottom:0;left:0;width:calc(56*var(--u));pointer-events:none;z-index:4;
+  background:linear-gradient(90deg,rgba(16,37,47,calc(var(--f,0) * .45)),rgba(16,37,47,0))}
+}
+
+/* --- encarts ouverts : titre prolonge par le trait brique, trois tailles d'ecriture --- */
+.sheet-c .sh-t{display:flex;align-items:baseline;gap:clamp(calc(16*var(--u)),1.6vw,calc(28*var(--u)));margin:0 0 clamp(calc(22*var(--u)),2.4vw,calc(34*var(--u)))}
+.sheet-c .sh-t::after{content:"";flex:1;height:1px;background:var(--br);min-width:calc(40*var(--u))}
+.sheet-c .prose .lead{font-size:clamp(calc(21*var(--u)),1.75vw,calc(26*var(--u)));line-height:1.45;font-weight:300;color:var(--an)}
+.sheet-c .prose p,.sheet-c .prose li,.sheet-c .prose .t,.sheet-c .blk p{font-size:calc(17*var(--u));line-height:1.7}
+.sheet-c .prose .sub,.sheet-c .blk h3{font-size:calc(17*var(--u));line-height:1.35}
+.sheet-c .prose .t.k{font-weight:600;color:var(--an)}
+
+/* --- tablette et telephone --- */
+@media(max-width:900px){
+ .lbl::after{max-width:22vw}
+ .p-txt>.lbl b,.ofw>.lbl b,.ct-top>.lbl b,.mk>.lbl b,.chf .hs-head>.lbl b{font-size:calc(84*var(--u))}
+ .card{padding:calc(28*var(--u)) calc(26*var(--u)) calc(32*var(--u))}
+ .p-ph::before{inset:calc(14*var(--u))}
+ .vol::after{display:none}
+ .hs-src{right:calc(20*var(--u));left:calc(20*var(--u));bottom:calc(10*var(--u));font-size:calc(12*var(--u))}
+ /* film vertical 9:16, tient dans l'ecran sous l'en-tete ; l'enveloppe et son biseau suivent la largeur du film */
+ .env{width:min(100%,calc((100svh - var(--hh) - calc(48*var(--u))) * 9 / 16));margin:0 auto}
+ .vid video{aspect-ratio:9/16}
+}
+@media(max-width:700px){
+ .sheet-w{width:100%}
+ .sheet-c .prose p,.sheet-c .prose li,.sheet-c .prose .t,.sheet-c .blk p,.sheet-c .prose .sub,.sheet-c .blk h3{font-size:calc(16*var(--u))}
+}
+/* --- iPhone : la page passe sous l'heure et la batterie ; l'en-tete descend d'autant --- */
+:root{--sat:env(safe-area-inset-top,0px);--hh:calc(calc(64*var(--u)) + var(--sat))}
+@media(max-width:900px){:root{--hh:calc(calc(56*var(--u)) + var(--sat))}}
+.hd{padding-top:var(--sat)}
+/* fond general bleu nuit (Safari d'iPhone en colore la zone de l'heure) ; le creme et ses croix passent sur le contenu */
+body{background:var(--an)}
+main{background:var(--cr) var(--x) calc(-24*var(--u)) calc(-24*var(--u))/calc(48*var(--u)) calc(48*var(--u))}
+/* l'accueil occupe tout l'ecran, barre d'adresse flottante comprise ; la fleche reste au-dessus de la barre */
+@supports(height:100lvh){
+ .hero{height:100lvh}
+ .cue{bottom:calc(calc(22*var(--u)) + 100lvh - 100svh)}
+ /* ecrans tactiles : 70 px de plus sous la barre d'adresse flottante de Safari, le contenu reste centre dans la partie visible */
+ @media(hover:none) and (pointer:coarse){
+  .hero{height:calc(100lvh + calc(70*var(--u)));padding-bottom:calc(70*var(--u));box-sizing:border-box}
+  .cue{bottom:calc(calc(92*var(--u)) + 100lvh - 100svh)}
+  /* le menu descend aussi sous la barre d'adresse ; les rubriques restent centrees dans la partie visible */
+  .menu{bottom:auto;height:calc(100lvh + calc(70*var(--u)))}
+  .menu-l{padding-bottom:calc(calc(110*var(--u)) + 100lvh - 100svh)}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .vol::after{display:none}
+ .hd-nav a::after,.hd-pr,.card h4,.ofc h4{transition:none}
+}
+/* --- facettes : Safari (iPhone) ignore filter sur les formes SVG ; les nuances sont peintes directement (memes teintes qu'avant) --- */
+.fc{filter:none!important;transition:transform .85s var(--ease),fill .85s var(--ease),stroke .85s var(--ease),opacity .8s cubic-bezier(.55,0,.85,.35)}
+.hero-folds .fc.t2,.p-ph .folds .fc.t2{fill:#E0D7C5;stroke:#E0D7C5}
+.folds.open .fc{fill:#8E887C;stroke:#8E887C}
+.hero-folds.open .fc.k{fill:var(--br);stroke:var(--br)}
+/* menu creme : textes, logo et croix en bleu nuit ; la barre du haut s'efface */
+.menu-l a{color:var(--an)}
+.menu-l a b{color:rgba(16,37,47,.62)}
+.hd-svg path,.mb i{transition:fill .3s,background .3s,transform .45s var(--ease),opacity .3s}
+body.mo .hd,body.mo .hd.on{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.mo .hd-svg path:not([fill="#8F3628"]){fill:var(--an)}
+body.mo .mb i{background:var(--br)}
+/* origami : les ombres du triangle brique s'effacent quand il rejoint le logo */
+/* --- telephone : fond de triangles sous le menu, jusqu'en bas de l'ecran (voir mext dans le script) --- */
+.mext{display:none}
+@media(max-width:900px){
+ .mext{display:block;position:absolute;left:0;right:0;z-index:54;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .1s,visibility 0s .1s}
+ body.mo .mext{opacity:1;visibility:visible;transition:opacity .12s .29s}
+}
+/* --- telephone : grands titres et introductions un cran plus epais, plus lisibles --- */
+@media(max-width:900px){
+ .q,.stmt,.rem-h,.mk-h,.lead,.t1,.ct-top h3,.ctc-t{font-weight:400}
+ .sub{font-weight:300}
+}
+/* --- « Pourquoi nous confier... » et « Une remuneration progressive » sur fond bleu nuit a croisillons clairs, pleine largeur --- */
+.why,.trf{position:relative;isolation:isolate;color:var(--cr)}
+.why{padding-top:clamp(calc(70*var(--u)),8vw,calc(120*var(--u)))}
+.why::before,.trf::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:var(--an) var(--xl) calc(-24*var(--u)) calc(-24*var(--u))/calc(48*var(--u)) calc(48*var(--u));z-index:-1}
+.why>h2,.why>h3,.why>p,.trf>h2,.trf>h3,.trf>p,.why .sub,.trf .sub{color:var(--cr)}
+.why .card,.trf .tf li{color:var(--an)}
+/* --- boutons : coin coupe en haut a gauche, comme les encarts --- */
+.btn,.mk-go{clip-path:polygon(calc(11*var(--u)) 0,100% 0,100% calc(100% - calc(12*var(--u))),calc(100% - calc(8*var(--u))) 100%,0 100%,0 calc(18*var(--u)))}
+/* --- bloc « Notre mission » sur fond bleu nuit : texte creme, phrase finale comprise --- */
+.why .amb-t,.why .amb-h,.why .amb-h span{color:var(--cr)}
+/* --- encarts : apparition douce et progressive (la transition du survol ecrasait le fondu) --- */
+.card.rv,.tf li.rv,.exm.rv{transition:opacity 1.2s var(--out),transform 1.2s var(--out),box-shadow .35s;transition-delay:calc(var(--i,0) * 150ms),calc(var(--i,0) * 150ms),0s}
+.card.rv:not(.in),.tf li.rv:not(.in),.exm.rv:not(.in){transform:translateY(calc(36*var(--u)))}
+@media(max-width:900px){.card.rv,.tf li.rv,.exm.rv{transition-delay:.1s,.1s,0s}}
+@media(prefers-reduced-motion:reduce){.card.rv,.tf li.rv,.exm.rv,.card.rv:not(.in),.tf li.rv:not(.in),.exm.rv:not(.in){opacity:1;transform:none;transition:none}}
+/* Video : gros bouton play en bas a gauche, au-dessus de la barre de lecture ; masque pendant la lecture */
+.vplay{position:absolute;left:clamp(calc(16*var(--u)),4%,calc(48*var(--u)));bottom:clamp(calc(64*var(--u)),11%,calc(96*var(--u)));z-index:1;width:clamp(calc(64*var(--u)),7vw,calc(96*var(--u)));aspect-ratio:1;border:0;border-radius:50%;background:var(--br);color:var(--cr);cursor:pointer;display:grid;place-items:center;box-shadow:0 calc(8*var(--u)) calc(24*var(--u)) rgba(0,0,0,.35);transition:transform .2s,opacity .2s}
+.vplay svg{width:40%;height:40%;margin-left:8%;fill:currentColor}
+.vplay:hover{transform:scale(1.08)}
+.vplay:focus-visible{outline:calc(3*var(--u)) solid var(--cr);outline-offset:calc(3*var(--u))}
+.vid.on .vplay{opacity:0;pointer-events:none}
+/* --- photo de separation avant Contact : meme bandeau que « Marches en cours », biais inverse --- */
+.p-ph.ct-ph{height:clamp(calc(260*var(--u)),46vh,calc(440*var(--u)));margin-bottom:0;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - calc(70*var(--u))))}
+/* photo en couleur (saturation 75 %), sans le virage bleu nuit des autres */
+.ct-ph .ph{background-position:50% 56%;background-blend-mode:normal;filter:saturate(.75)}
+.ct-ph .ph::before,.ct-ph .ph::after{display:none}
+.exw{padding-bottom:clamp(calc(50*var(--u)),6vw,calc(90*var(--u)))!important}
+.ct-top{padding-top:clamp(calc(50*var(--u)),6vw,calc(90*var(--u)))}
+@media(max-width:900px){.p-ph.ct-ph{height:calc(230*var(--u));clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - calc(36*var(--u))))}.ct-ph .ph{background-position:50% 45%}}
+/* --- 3 encarts sous la presentation (conjoncture, secteur public, embauche), puis la reponse d'ARKO en bleu nuit --- */
+.vol-f{display:flex;align-items:center;gap:calc(16*var(--u));margin:0 0 calc(16*var(--u));font-size:calc(15*var(--u));line-height:1.35;font-weight:400;text-wrap:balance}
+.vol-ic{display:block;margin-bottom:calc(22*var(--u))}
+.vol-n{flex:none;font-size:clamp(calc(46*var(--u)),3.5vw,calc(62*var(--u)));font-weight:800;line-height:.95;letter-spacing:.025em;color:var(--br);white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
+.vol-h{margin:0 0 calc(14*var(--u));font-size:clamp(calc(23*var(--u)),1.9vw,calc(30*var(--u)));font-weight:600;line-height:1.2;letter-spacing:-.01em;color:var(--an);text-wrap:balance}
+.rep{display:grid;grid-template-columns:5fr 7fr;gap:clamp(calc(28*var(--u)),4vw,calc(72*var(--u)));align-items:center;padding:clamp(calc(40*var(--u)),4vw,calc(64*var(--u))) calc(34*var(--u));color:var(--cr);background:var(--an) var(--xl) calc(-24*var(--u)) calc(-24*var(--u))/calc(48*var(--u)) calc(48*var(--u))}
+.rep-h{margin:0;font-size:clamp(calc(28*var(--u)),2.7vw,calc(44*var(--u)));font-weight:600;line-height:1.14;letter-spacing:-.015em;text-wrap:balance}
+.rep-t{margin:0;font-size:clamp(calc(17*var(--u)),1.35vw,calc(21*var(--u)));line-height:1.6;font-weight:300}
+.rep-t svg{height:.78em;width:auto;vertical-align:-.04em}
+.vol-src{margin:calc(14*var(--u)) 0 0;font-size:calc(13*var(--u));line-height:1.5;font-weight:300;color:var(--mut)}
+/* constat (1/3) et piste (2/3) : les chiffres du secteur public en grand */
+@media(min-width:901px){.leaf{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}}
+.vol-k{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);gap:calc(24*var(--u)) clamp(calc(28*var(--u)),3vw,calc(56*var(--u)));margin:clamp(calc(28*var(--u)),2.6vw,calc(44*var(--u))) 0}
+.vol-kf{margin:0}
+.vol-kf .vol-n{display:block;font-size:clamp(calc(46*var(--u)),3.7vw,calc(72*var(--u)));margin-bottom:calc(12*var(--u))}
+.vol-n i{font-style:normal;font-size:.4em;font-weight:600;letter-spacing:0;margin-left:.15em}
+.vol-kt{display:block;width:0;min-width:100%;font-size:calc(16*var(--u));line-height:1.4}
+.vol-p{font-weight:600}
+@media(max-width:1180px){.vol-k{grid-template-columns:1fr}}
+/* le blocage : ce qui retient le patron, en un seul paragraphe */
+.bloc{padding:clamp(calc(80*var(--u)),9vw,calc(140*var(--u))) 0}
+.bloc .sub{max-width:19em}
+.bloc-t{max-width:50em;margin:clamp(calc(24*var(--u)),2.4vw,calc(40*var(--u))) 0 0;font-size:clamp(calc(18*var(--u)),1.4vw,calc(22*var(--u)));line-height:1.65}
+.bloc mark{color:var(--cr);background:linear-gradient(transparent 21%,var(--br) 21%,var(--br) 95%,transparent 95%);padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.eq{padding-top:clamp(calc(70*var(--u)),8vw,calc(120*var(--u)))}
+.rep-lg{display:block;height:clamp(calc(26*var(--u)),2.2vw,calc(36*var(--u)));width:auto;margin-bottom:clamp(calc(24*var(--u)),2.4vw,calc(40*var(--u)))}
+@media(max-width:900px){.rep{grid-template-columns:1fr;gap:calc(18*var(--u));padding:calc(40*var(--u)) calc(34*var(--u)) calc(44*var(--u))}}
+@media(max-width:1300px){.vol-f{display:block}.vol-n{display:block;margin-bottom:calc(6*var(--u))}}
+@media(max-width:900px){.vol-f{margin-bottom:calc(24*var(--u));font-size:calc(17*var(--u))}.vol-n{width:max-content;margin-bottom:calc(8*var(--u));font-size:calc(60*var(--u))}}
+@media(max-width:900px){.vol+.vol{box-shadow:var(--pap),inset 0 1px 0 rgba(16,37,47,.14)}}
+/* « Notre mission » : deux lignes equilibrees sur ordinateur */
+@media(min-width:901px){.mission .stmt{max-width:21em;text-wrap:balance}}
+.stmt s,.stmt u{color:inherit;text-decoration:underline;text-decoration-color:var(--br);text-decoration-thickness:.07em;text-underline-offset:.2em;text-decoration-skip-ink:none}
+.mission .stmt{line-height:1.28}
+/* --- fonds : plus de croisillons (photos unies) ; trame au trait tiree des formes du logo, partout derriere le contenu (carreaux --tn et --tc dessines dans v3.js) --- */
+:root{--x:none;--xl:none}
+main,.sheet-p,.fl-f{background:var(--cr) var(--tc,none)}
+.why::before,.trf::before,.ft,.rep,.band.navy{background:var(--an) var(--tn,none)}
+.hero-folds .fc.k{stroke-width:.4}
+.menu .folds{bottom:-1px}
+.folds canvas{display:block;width:100%;height:100%}
+.folds canvas+svg{position:absolute;inset:0;width:100%;height:100%}
+.menu{transition:none}
+.menu-l li{transition-duration:.2s}
+.menu.open .menu-l li{transition-delay:calc(.25s + var(--i) * 25ms)}
+/* place de la barre de defilement gardee : la page ne saute plus de cote quand le defilement est rendu ou bloque */
+html{scrollbar-gutter:stable}
+html:has(body.ld){background:var(--cr)}
+@media(prefers-reduced-motion:reduce){.menu .folds{display:block}}
+/* listes sur la trame : sans filets, ils se confondaient avec elle */
+.gains li,.prose .l li,.ctc-l li{border-bottom:0}
+/* photo couverte avant l'ouverture de son rideau */
+.p-ph:not(.in) .folds{background:var(--cr)}
+.cz::after{background:var(--tn)}
+/* titres de marches sans espaces (noms de fichiers) : ils elargissaient toute la page sur iPhone */
+.mk-list,#mkD{overflow-wrap:anywhere}
+/* en-tete : le nom de la rubrique poussait le bouton du menu hors de l ecran */
+@media(max-width:429px){.hd{gap:calc(14*var(--u))}.hd-lab{padding-left:calc(14*var(--u));letter-spacing:.14em}}
+@media(max-width:374px){.hd-lab{display:none}.p-txt{min-width:0}.p-txt .q{font-size:10.2vw}}
+/* telephone : le logo ARKOO garde la largeur de l'ancien, le nom de la rubrique reste sur une ligne */
+@media(max-width:480px){.hd-svg{height:calc(24*var(--u))}}
+/* petits ordinateurs : le logo plus large laisse moins de place aux rubriques */
+@media(max-width:1260px){.hd-nav{gap:calc(16*var(--u))}}
+</style></head><body class="ld"><header class="hd" id="hd"><a class="hd-logo" href="#top" aria-label="ARKOO, accueil"><svg class="hd-svg" xmlns="http://www.w3.org/2000/svg" viewBox="20 20 843.76 174" aria-hidden="true"><path fill="#F0E8D9" d="M24 190.5L125 24L226 190.5L200.52 190.5L125 66L49.48 190.5Z M179.2 24L275 24A46 46 0 0 1 275 116L258.17 116L303.36 190.5L277.88 190.5L219.48 94.22L275 94.22A24.22 24.22 0 0 0 275 45.78L192.41 45.78Z M357 24L378.78 24L378.78 190.5L357 190.5Z M392 107.25L482.27 24L514.97 24L424.7 107.25L514.97 190.5L482.27 190.5Z"/><path fill="#F0E8D9" d="M687.79 79.50L678.43 64.07A83.25 83.25 0 1 0 678.43 150.43L701.76 111.96L689.02 90.97L659.81 139.13A61.47 61.47 0 1 1 659.81 75.37L675.05 100.50Z"/><path fill="#F0E8D9" d="M685.51 96.75L705.34 64.07A83.25 83.25 0 1 1 705.34 150.43L695.98 135.00L708.71 114.00L723.96 139.13A61.47 61.47 0 1 0 723.96 75.37L698.25 117.75Z"/><path fill="#8F3628" d="M74.96 190.5L125 108L175.04 190.5Z"/></svg></a><span class="hd-lab" id="hlab" aria-hidden="true"></span><nav class="hd-nav" aria-label="Rubriques principales"><a href="#presentation"><b>01</b>Présentation</a><a href="#offre"><b>02</b>Notre offre</a><a href="#contact"><b>03</b>Contact</a><a href="#marches"><b>04</b>Consulter les marchés en cours</a></nav><button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu des rubriques"><i></i><i></i><i></i></button><i class="hd-pr" id="hdPr" aria-hidden="true"></i></header><nav class="menu" id="menu" aria-label="Rubriques" aria-hidden="true"><div class="folds" data-folds="menu"></div><ol class="menu-l"><li style="--i:0"><a href="#presentation"><b>01</b><span>Présentation</span></a></li><li style="--i:1"><a href="#offre"><b>02</b><span>Notre offre</span></a></li><li style="--i:2"><a href="#contact"><b>03</b><span>Contact</span></a></li><li style="--i:3"><a href="#marches"><b>04</b><span>Consulter les marchés en cours</span></a></li></ol></nav><main><section class="hero" id="top"><div class="hero-ph" aria-hidden="true"></div><i class="hero-veil" aria-hidden="true"></i><div class="hero-c"><h1 class="hero-logo"><svg class="hero-svg qarch" role="img" aria-label="ARKOO" xmlns="http://www.w3.org/2000/svg" viewBox="20 20 843.76 174"><style>.qarch{--gc:rgba(240,232,217,.34);--ac:#8F3628}.qg{fill:none;stroke:var(--gc);stroke-width:1.1;stroke-dasharray:1;stroke-dashoffset:1;animation:qdraw var(--d) cubic-bezier(.65,0,.35,1) var(--s) forwards}.qg.f{opacity:.55}.qg.a{stroke:var(--ac);stroke-width:1.4}.qm{fill:none;stroke:#fff;stroke-width:44;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:qdraw var(--d) cubic-bezier(.16,1,.3,1) var(--s) forwards}@keyframes qdraw{to{stroke-dashoffset:0}}.qr{animation:qrise .5s cubic-bezier(.16,1,.3,1) var(--s) both}@keyframes qrise{from{transform:translateY(14px)}to{transform:none}}.qpg{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);opacity:0;animation:qpop .6s cubic-bezier(.34,1.7,.5,1) 2.55s forwards}@keyframes qpop{to{transform:scale(1);opacity:1}}.qfade{animation:qgfade .7s ease 2.9s forwards}@keyframes qgfade{to{opacity:0}}@media (prefers-reduced-motion:reduce){.qg,.qm,.qr,.qpg{animation:none}.qg,.qm{stroke-dashoffset:0}.qpg{transform:none;opacity:1}.qfade{animation:none;opacity:0}}</style><defs><mask id="qA" maskUnits="userSpaceOnUse" x="0" y="0" width="714.5" height="214.5"><path class="qm" pathLength="1" d="M19.81 216.5L139.56 19.09" style="--d:0.6s;--s:1.2s"/><path class="qm" pathLength="1" d="M230.19 216.5L110.44 19.09" style="--d:0.6s;--s:1.26s"/></mask><mask id="qR" maskUnits="userSpaceOnUse" x="0" y="0" width="714.5" height="214.5"><path class="qm" pathLength="1" d="M169.21 33.9L275 33.9A36.1 36.1 0 0 1 275 106.1L240.58 106.1L307.55 216.5" style="--d:0.65s;--s:1.42s"/></mask><mask id="qK1" maskUnits="userSpaceOnUse" x="0" y="0" width="714.5" height="214.5"><path class="qm" pathLength="1" d="M366.9 10L366.9 204.5" style="--d:0.4s;--s:1.62s"/></mask><mask id="qK2" maskUnits="userSpaceOnUse" x="0" y="0" width="714.5" height="214.5"><path class="qm" pathLength="1" d="M382.22 129.25L515.78 10" style="--d:0.45s;--s:1.72s"/><path class="qm" pathLength="1" d="M382.22 85.25L515.78 204.5" style="--d:0.45s;--s:1.76s"/></mask><mask id="qO" maskUnits="userSpaceOnUse" x="500" y="0" width="384" height="214.5"><path class="qm qi" pathLength="1" d="M681.41 90L669.12 69.72A72.36 72.36 0 1 0 669.12 144.78L714.65 69.72A72.36 72.36 0 1 1 714.65 144.78L680.9 89.1" style="--d:1.2s;--s:1.95s"/></mask></defs><g class="qfade"><path class="qg" pathLength="1" d="M-58 24L772.5 24" style="--d:0.9s;--s:0.05s"/><path class="qg" pathLength="1" d="M-58 190.5L772.5 190.5" style="--d:0.9s;--s:0.13s"/><path class="qg f" pathLength="1" d="M-58 107.25L772.5 107.25" style="--d:0.8s;--s:0.42s"/><path class="qg" pathLength="1" d="M24 -10L24 236.5" style="--d:0.7s;--s:0.2s"/><path class="qg" pathLength="1" d="M125 -10L125 236.5" style="--d:0.7s;--s:0.25s"/><path class="qg" pathLength="1" d="M226 -10L226 236.5" style="--d:0.7s;--s:0.30000000000000004s"/><path class="qg" pathLength="1" d="M179.2 -10L179.2 236.5" style="--d:0.7s;--s:0.35000000000000003s"/><path class="qg" pathLength="1" d="M321 -10L321 236.5" style="--d:0.7s;--s:0.4s"/><path class="qg" pathLength="1" d="M357 -10L357 236.5" style="--d:0.7s;--s:0.45s"/><path class="qg" pathLength="1" d="M524 -10L524 236.5" style="--d:0.7s;--s:0.5s"/><path class="qg" pathLength="1" d="M607.25 -10L607.25 236.5" style="--d:0.7s;--s:0.55s"/><path class="qg" pathLength="1" d="M690.5 -10L690.5 236.5" style="--d:0.7s;--s:0.6000000000000001s"/><path class="qg" pathLength="1" d="M9.44 214.5L152.9 -22" style="--d:0.8s;--s:0.75s"/><path class="qg" pathLength="1" d="M240.56 214.5L97.1 -22" style="--d:0.8s;--s:0.8s"/><path class="qg" pathLength="1" d="M151.3 -22L294.76 214.5" style="--d:0.8s;--s:0.85s"/><path class="qg" pathLength="1" d="M536.76 -22L324.8 167.25" style="--d:0.8s;--s:0.9s"/><path class="qg" pathLength="1" d="M324.8 47.25L512.12 214.5" style="--d:0.8s;--s:0.95s"/><path class="qg" pathLength="1" d="M607.25 24A83.25 83.25 0 1 1 607.25 190.5A83.25 83.25 0 1 1 607.25 24" style="--d:0.9s;--s:0.85s"/><path class="qg f" pathLength="1" d="M607.25 45.78A61.47 61.47 0 1 1 607.25 168.72A61.47 61.47 0 1 1 607.25 45.78" style="--d:0.9s;--s:0.95s"/><path class="qg f" pathLength="1" d="M275 24A46 46 0 1 1 275 116A46 46 0 1 1 275 24" style="--d:0.8s;--s:1.0s"/><path class="qg f" pathLength="1" d="M275 45.78A24.22 24.22 0 1 1 275 94.22A24.22 24.22 0 1 1 275 45.78" style="--d:0.8s;--s:1.05s"/><path class="qg a" pathLength="1" d="M598.25 107.25L616.25 107.25" style="--d:0.4s;--s:1.15s"/><path class="qg a" pathLength="1" d="M607.25 98.25L607.25 116.25" style="--d:0.4s;--s:1.15s"/><path class="qg a" pathLength="1" d="M266 70L284 70" style="--d:0.4s;--s:1.15s"/><path class="qg a" pathLength="1" d="M275 61L275 79" style="--d:0.4s;--s:1.15s"/></g><path class="qr" style="--s:1.2s" fill="#F0E8D9" mask="url(#qA)" d="M24 190.5L125 24L226 190.5L200.52 190.5L125 66L49.48 190.5Z"/><path class="qr" style="--s:1.42s" fill="#F0E8D9" mask="url(#qR)" d="M179.2 24L275 24A46 46 0 0 1 275 116L258.17 116L303.36 190.5L277.88 190.5L219.48 94.22L275 94.22A24.22 24.22 0 0 0 275 45.78L192.41 45.78Z"/><path class="qr" style="--s:1.62s" fill="#F0E8D9" mask="url(#qK1)" d="M357 24L378.78 24L378.78 190.5L357 190.5Z"/><path class="qr" style="--s:1.72s" fill="#F0E8D9" mask="url(#qK2)" d="M392 107.25L482.27 24L514.97 24L424.7 107.25L514.97 190.5L482.27 190.5Z"/><g fill="#F0E8D9" mask="url(#qO)"><path d="M687.79 79.50L678.43 64.07A83.25 83.25 0 1 0 678.43 150.43L701.76 111.96L689.02 90.97L659.81 139.13A61.47 61.47 0 1 1 659.81 75.37L675.05 100.50Z"/><path d="M685.51 96.75L705.34 64.07A83.25 83.25 0 1 1 705.34 150.43L695.98 135.00L708.71 114.00L723.96 139.13A61.47 61.47 0 1 0 723.96 75.37L698.25 117.75Z"/></g><path class="qpg" fill="#8F3628" d="M74.96 190.5L125 108L175.04 190.5Z"/></svg></h1><p class="hero-tag">Donner de nouvelles perspectives à votre <b>savoir-faire.</b></p></div><div class="folds hero-folds" data-folds="hero" aria-hidden="true"></div><a class="cue" href="#presentation" aria-label="Découvrir"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></a></section><section class="sec pres" id="presentation" data-lab="<em>01</em>Présentation"><div class="p-open"><div class="p-txt"><p class="lbl"><b>01</b>Présentation</p><h2 class="q rv">Et si vos prochains chantiers se trouvaient dans les <mark>marchés publics&nbsp;?</mark></h2><p class="t1 rv"><svg class="lg-in" xmlns="http://www.w3.org/2000/svg" viewBox="20 20 843.76 174" role="img" aria-label="ARKOO"><path fill="#10252F" d="M24 190.5L125 24L226 190.5L200.52 190.5L125 66L49.48 190.5Z M179.2 24L275 24A46 46 0 0 1 275 116L258.17 116L303.36 190.5L277.88 190.5L219.48 94.22L275 94.22A24.22 24.22 0 0 0 275 45.78L192.41 45.78Z M357 24L378.78 24L378.78 190.5L357 190.5Z M392 107.25L482.27 24L514.97 24L424.7 107.25L514.97 190.5L482.27 190.5Z"/><path fill="#10252F" d="M687.79 79.50L678.43 64.07A83.25 83.25 0 1 0 678.43 150.43L701.76 111.96L689.02 90.97L659.81 139.13A61.47 61.47 0 1 1 659.81 75.37L675.05 100.50Z"/><path fill="#10252F" d="M685.51 96.75L705.34 64.07A83.25 83.25 0 1 1 705.34 150.43L695.98 135.00L708.71 114.00L723.96 139.13A61.47 61.47 0 1 0 723.96 75.37L698.25 117.75Z"/><path fill="#8F3628" d="M74.96 190.5L125 108L175.04 190.5Z"/></svg> accompagne les entreprises du BTP dans la veille et la réponse aux appels d’offres publics.</p><p class="t2 rv">Vous avez les compétences, les équipes et le matériel. Il serait dommage de limiter votre développement faute de temps ou de moyens pour répondre aux appels d’offres. De l’identification des marchés au dépôt du dossier, on s’occupe de tout. Vous vous concentrez sur votre métier et vos chantiers. Nous vous aidons à décrocher les prochains&nbsp;!</p></div><div class="p-ph" aria-hidden="true"><div class="ph" style="--im:url(../img/fond-6.jpg);--hd:url(../img/fond-6-hd.jpg)"></div><div class="folds" data-folds="reveal" data-rows="4"></div></div></div><div class="wrap"><div class="leaf" data-leaf><div class="vol" style="--i:0"><span class="vol-ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 42H44"/><path d="M6 10l12 12 8-7 16 19"/><path class="b" d="M32 34h10V24"/></svg></span><p class="vol-f"><span class="vol-n">14 000</span><span>entreprises de la construction en faillite en un an</span></p><p class="vol-f"><span class="vol-n">20 000</span><span>emplois perdus dans le bâtiment en 2026</span></p><p class="vol-t">Le marché privé se tend, les coûts augmentent, les trésoreries sont directement affectées. Quand on dépend de quelques clients, il suffit qu’un seul reporte son chantier ou paie en retard pour tout fragiliser.</p></div><div class="vol" style="--i:1"><span class="vol-ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 42H44M8 37H40M8 19H40L24 8Z"/><path d="M12 19v18M36 19v18"/><path class="b" d="M20 19v18M28 19v18"/></svg></span><h3 class="vol-h">Le secteur public, lui, a toujours besoin d’entreprises.</h3><p class="vol-t">Écoles, logements, voirie, rénovation : l’État et les collectivités continuent de construire et d’entretenir.</p><div class="vol-k"><p class="vol-kf"><span class="vol-n">233,3<i>Md€</i></span><span class="vol-kt">de marchés publics recensés en France en 2024</span></p><p class="vol-kf"><span class="vol-n">223 383</span><span class="vol-kt">marchés recensés en 2024</span></p><p class="vol-kf"><span class="vol-n">63<i>%</i></span><span class="vol-kt">des marchés du secteur public local remportés, en nombre, par des PME</span></p></div><p class="vol-t vol-p">Et ils paient : en 2025, en 19 jours en moyenne pour les collectivités, 16 pour l’État.</p></div></div><p class="vol-src">Sources : Banque de France, défaillances sur douze mois à fin octobre 2026 ; Fédération française du bâtiment, décembre 2026 ; Observatoire économique de la commande publique, recensement 2024 ; Observatoire des délais de paiement, rapport annuel 2025.</p><div class="bloc"><h3 class="sub rv">Beaucoup d’entreprises aimeraient y aller, mais ne savent pas <mark>par où commencer.</mark></h3><p class="bloc-t rv">Où trouver les bons marchés ? Quelles pièces fournir ? Que mettre dans un mémoire technique ? Et surtout, quand s’en occuper, alors que les chantiers et les devis prennent déjà tout le temps ? Répondre à un appel d’offres peut être complexe et exige du temps et de vraies compétences. Embaucher un profil qualifié représente un coût important, chaque mois, que vous remportiez des marchés ou non.</p></div></div><div class="wrap why"><h3 class="sub rv">Pourquoi nous confier vos réponses aux marchés publics&nbsp;?</h3><ul class="cards"><li class="card rv" style="--i:0"><i class="ear" aria-hidden="true"></i><h4>« Je n’ai pas le temps. »</h4><p>Nous cherchons les marchés, montons le dossier et le déposons. Vous nous parlez de votre entreprise, vous fixez vos prix, vous validez.</p></li><li class="card rv" style="--i:1"><i class="ear" aria-hidden="true"></i><h4>« Je n’y connais rien. »</h4><p>C’est notre métier, pas le vôtre. Nous savons ce que l’acheteur attend, pièce par pièce. Et une fois le marché gagné, nous vous conseillons pour facturer et relancer.</p></li><li class="card rv" style="--i:2"><i class="ear" aria-hidden="true"></i><h4>« Je ne veux pas prendre de risque. »</h4><p>Le risque, c’est d’embaucher : un salaire et des charges tous les mois, sans garantie de résultat ni de qualité. Avec nous, si vous perdez, vous aurez payé 250 € HT de frais d’ouverture, et rien de plus.</p></li></ul></div><div class="band navy mission" data-flap="l"><div class="band-ph" style="--im:url(../img/fond-2.jpg);--hd:url(../img/fond-2-hd.jpg)" aria-hidden="true"></div><i class="flap" aria-hidden="true"><i></i></i><div class="wrap"><p class="eyebrow rv">Notre mission</p><p class="stmt rv">Transformer la <s>complexité</s> des marchés publics en <u>opportunités</u> commerciales concrètes.</p></div></div><div class="wrap eq"><div class="rep"><div><svg class="rep-lg" xmlns="http://www.w3.org/2000/svg" viewBox="20 20 843.76 174" role="img" aria-label="ARKOO"><path fill="#F0E8D9" d="M24 190.5L125 24L226 190.5L200.52 190.5L125 66L49.48 190.5Z M179.2 24L275 24A46 46 0 0 1 275 116L258.17 116L303.36 190.5L277.88 190.5L219.48 94.22L275 94.22A24.22 24.22 0 0 0 275 45.78L192.41 45.78Z M357 24L378.78 24L378.78 190.5L357 190.5Z M392 107.25L482.27 24L514.97 24L424.7 107.25L514.97 190.5L482.27 190.5Z"/><path fill="#F0E8D9" d="M687.79 79.50L678.43 64.07A83.25 83.25 0 1 0 678.43 150.43L701.76 111.96L689.02 90.97L659.81 139.13A61.47 61.47 0 1 1 659.81 75.37L675.05 100.50Z"/><path fill="#F0E8D9" d="M685.51 96.75L705.34 64.07A83.25 83.25 0 1 1 705.34 150.43L695.98 135.00L708.71 114.00L723.96 139.13A61.47 61.47 0 1 0 723.96 75.37L698.25 117.75Z"/><path fill="#8F3628" d="M74.96 190.5L125 108L175.04 190.5Z"/></svg><h3 class="rep-h">Une équipe d’experts à vos côtés, sans embaucher.</h3></div><p class="rep-t">Des architectes de formation et des spécialistes des marchés publics établissent une stratégie avec vous, puis préparent et déposent l’intégralité de votre dossier de réponse.</p></div><div class="amb rv"><p class="amb-t">Notre mission : vous permettre de prendre votre place sur ce marché. Nous ne promettons pas une attribution systématique : nous mettons en œuvre une méthode, une expertise et une exigence de qualité pour vous donner les meilleures conditions de réussite.</p><p class="amb-h">Vous maîtrisez votre métier. Nous maîtrisons la réponse aux appels d’offres. <span>Ensemble, allons chercher de nouveaux marchés.</span></p></div></div><div class="wrap vbox"><p class="eyebrow rv">En vidéo</p><h3 class="sub rv">L’essentiel en 1 minute</h3><div class="env" data-env><div class="vid"><video controls playsinline preload="metadata" poster="../video/poster.jpg?v=7"><source src="../video/arko-presentation-9x16.mp4?v=7" type="video/mp4" media="(max-width: 900px)"><source src="../video/arko-presentation.mp4?v=7" type="video/mp4"></video></div></div></div><div class="band brick team" data-flap="r"><div class="band-ph" style="--im:url(../img/fond-8.jpg);--hd:url(../img/fond-8-hd.jpg)" aria-hidden="true"></div><i class="flap" aria-hidden="true"><i></i></i><div class="wrap team-in"><div><h3 class="sub rv">Notre équipe</h3><p class="lead rv">Une équipe d’experts forte de 10 ans d’expérience, composée principalement d’architectes de formation et de spécialistes des marchés publics.</p></div><ul class="team-l"><li class="rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21.42 10.92a1 1 0 0 0 0-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><h4>Architectes de formation</h4><p>La culture du projet et du chantier, pour parler le même langage que vous.</p></li><li class="rv"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="m15.48 12.89 1.51 8.53a.5.5 0 0 1-.81.47l-3.58-2.69a1 1 0 0 0-1.2 0l-3.59 2.69a.5.5 0 0 1-.81-.47l1.51-8.53"/><path d="M12 4.6 12.82 6.87 15.23 6.95 13.33 8.43 14 10.75 12 9.4 10 10.75 10.67 8.43 8.77 6.95 11.18 6.87Z"/></svg></span><h4>Experts des marchés publics</h4><p>La maîtrise des procédures, des pièces et des attentes des acheteurs publics.</p></li></ul></div></div><div class="hs" id="processus" data-hs><div class="hs-pin"><div class="hs-head"><h3 class="sub">Le processus, étape par étape</h3><div class="hs-bar" aria-hidden="true"><i class="hs-fill"></i><b style="left:0.000%"></b><b style="left:33.333%"></b><b style="left:66.667%"></b><b style="left:100.000%"></b></div></div><div class="hs-track"><article class="step" style="--i:0"><div class="step-in"><span class="step-no">01</span><span class="step-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6.4-6.4"/><circle cx="12" cy="12" r="1"/></svg></span><h4>Veille</h4><p class="step-fd">Identifier les consultations adaptées à votre entreprise.</p><p class="step-pr">Ne passez plus à côté des marchés qui correspondent à votre activité.</p><p class="step-pr">Trouver les bons appels d’offres est la première étape d’une stratégie commerciale efficace.</p><button class="step-more" type="button" data-sheet="s0" aria-label="Veille : le détail"><i></i></button></div></article><article class="step" style="--i:1"><div class="step-in"><span class="step-no">02</span><span class="step-ic"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3L21 21"/><path d="M7.8 10.6l2 2 3.4-3.6"/></svg></span><h4>Analyse</h4><p class="step-fd">Sélectionner les marchés pertinents et maîtriser leurs exigences.</p><p class="step-pr">Un appel d’offres ne se résume jamais à son montant : exigences techniques, contraintes contractuelles, délais et engagements financiers doivent être compris avant de se positionner.</p><button class="step-more" type="button" data-sheet="s1" aria-label="Analyse : le détail"><i></i></button></div></article><article class="step" style="--i:2"><div class="step-in"><span class="step-no">03</span><span class="step-ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><h4>Rédaction</h4><p class="step-fd">Construire une réponse technique, financière et administrative solide.</p><p class="step-pr">Une candidature administrativement complète ne suffit pas : votre proposition doit aussi démontrer votre capacité à réaliser les travaux, avec une offre financière maîtrisée.</p><button class="step-more" type="button" data-sheet="s2" aria-label="Rédaction : le détail"><i></i></button></div></article><article class="step" style="--i:3"><div class="step-in"><span class="step-no">04</span><span class="step-ic"><svg viewBox="0 0 24 24"><path d="M21 3L10 14"/><path d="M21 3l-6.5 18-3.5-7-7-3.5z"/></svg></span><h4>Dépôt</h4><p class="step-fd">Transmettre un dossier complet dans les délais.</p><p class="step-pr">Un dossier de qualité doit s’accompagner d’un dépôt conforme aux modalités imposées par l’acheteur public.</p><button class="step-more" type="button" data-sheet="s3" aria-label="Dépôt : le détail"><i></i></button></div></article></div></div></div></section><section class="sec off" id="offre" data-lab="<em>02</em>Notre offre"><div class="wrap ofw"><p class="lbl"><b>02</b>Notre offre</p><h3 class="sub rv">Ce que contient notre offre</h3><div class="ofl" data-leaf><article class="ofc" style="--i:0"><span class="ofc-no">01</span><span class="ofc-ic ic"><svg viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M5 18a7 7 0 0 1 14 0"/><path d="M10 11.2V6h4v5.2"/><path d="M8 18v-3M16 18v-3"/></svg></span><h4>Offre technique</h4><p>Faites de votre expertise terrain un véritable avantage concurrentiel.</p><button class="step-more" type="button" data-sheet="o0" aria-label="Offre technique : le détail"><i></i></button></article><article class="ofc" style="--i:1"><span class="ofc-no">02</span><span class="ofc-ic ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.2 8.6a4.2 4.2 0 1 0 0 6.8"/><path d="M7.2 11h5.6M7.2 13.2h5.6"/></svg></span><h4>Offre financière</h4><p>Défendre votre compétitivité tout en préservant vos marges.</p><button class="step-more" type="button" data-sheet="o1" aria-label="Offre financière : le détail"><i></i></button></article><article class="ofc" style="--i:2"><span class="ofc-no">03</span><span class="ofc-ic ic"><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 15.5h4"/></svg></span><h4>Volet administratif</h4><p>Chaque document compte. Chaque pièce doit être conforme.</p><button class="step-more" type="button" data-sheet="o2" aria-label="Volet administratif : le détail"><i></i></button></article></div></div><div class="rem"><div class="p-ph l" aria-hidden="true"><div class="ph" style="--im:url(../img/fond-3.jpg);--hd:url(../img/fond-3-hd.jpg)"></div><div class="folds" data-folds="reveal" data-rows="4"></div></div><div class="rem-t"><h3 class="sub rv">Rémunération</h3><h2 class="rem-h rv">Vous ne payez notre commission que si <em>vous remportez le marché.</em></h2><p class="lead rv">Pas de «&nbsp;packs&nbsp;», pas d’abonnement. Une tarification simple et transparente. <svg class="lg-in" xmlns="http://www.w3.org/2000/svg" viewBox="20 20 843.76 174" role="img" aria-label="ARKOO"><path fill="#10252F" d="M24 190.5L125 24L226 190.5L200.52 190.5L125 66L49.48 190.5Z M179.2 24L275 24A46 46 0 0 1 275 116L258.17 116L303.36 190.5L277.88 190.5L219.48 94.22L275 94.22A24.22 24.22 0 0 0 275 45.78L192.41 45.78Z M357 24L378.78 24L378.78 190.5L357 190.5Z M392 107.25L482.27 24L514.97 24L424.7 107.25L514.97 190.5L482.27 190.5Z"/><path fill="#10252F" d="M687.79 79.50L678.43 64.07A83.25 83.25 0 1 0 678.43 150.43L701.76 111.96L689.02 90.97L659.81 139.13A61.47 61.47 0 1 1 659.81 75.37L675.05 100.50Z"/><path fill="#10252F" d="M685.51 96.75L705.34 64.07A83.25 83.25 0 1 1 705.34 150.43L695.98 135.00L708.71 114.00L723.96 139.13A61.47 61.47 0 1 0 723.96 75.37L698.25 117.75Z"/><path fill="#8F3628" d="M74.96 190.5L125 108L175.04 190.5Z"/></svg> est rémunéré principalement au résultat&nbsp;: nous partageons le risque avec vous.</p><div class="pay"><div class="pay-a"><p class="eyebrow">Vous remportez le marché</p><div class="big2"><span class="apd">De</span>5 <i>à</i> 3&nbsp;%</div><p>de commission, dégressive, calculée par tranches sur le montant HT du marché remporté. Les 250 € HT versés à l’ouverture du dossier en sont intégralement déduits.</p></div><div class="pay-b"><p class="eyebrow">Vous ne le remportez pas</p><div class="big2"><span class="apd" aria-hidden="true" style="visibility:hidden">De</span>0&nbsp;€</div><p>de commission. Vous ne payez que les 250 € HT d’ouverture de dossier. Aucune commission supplémentaire.</p></div></div></div></div><div class="wrap trf"><h3 class="sub rv">Une rémunération progressive</h3><p class="lead rv">Votre réussite est aussi la nôtre.</p><div class="tarif"><div class="ouv rv"><p class="eyebrow">Frais d’ouverture de dossier</p><p class="ouv-v">250&nbsp;€<i>HT</i></p><p class="ouv-t">Ces 250&nbsp;€ sont intégralement déduits de la commission finale en cas de marché remporté.</p></div><ol class="tf"><li class="rv" style="--i:0"><p class="tl">Jusqu’à 250&nbsp;000&nbsp;€</p><p class="tv">5&nbsp;%</p><p class="td">sur la première tranche du marché.</p></li><li class="rv" style="--i:1"><p class="tl">Au-delà de 250&nbsp;000&nbsp;€</p><p class="tv">3&nbsp;%</p><p class="td">uniquement sur la part au-delà de 250&nbsp;000&nbsp;€.</p></li></ol></div><p class="tf-note rv">Les commissions sont calculées progressivement, par tranches, sur le montant HT du marché remporté&nbsp;: 5&nbsp;% sur la part jusqu’à 250&nbsp;000&nbsp;€, puis 3&nbsp;% sur la part au-delà de 250&nbsp;000&nbsp;€.</p><p class="tf-note rv"><b>Paiement en 2 fois dès 10&nbsp;000&nbsp;€ HT de commission.</b> 50&nbsp;% à la notification du marché, 50&nbsp;% trois mois après.</p></div><div class="band brick moto" data-flap="l"><div class="band-ph" style="--im:url(../img/fond-10.jpg);--hd:url(../img/fond-10-hd.jpg)" aria-hidden="true"></div><i class="flap" aria-hidden="true"><i></i></i><div class="wrap"><blockquote class="moto-q rv"><p>« Vous remportez. <b>Nous réussissons.</b> »</p></blockquote><p class="moto-s rv">Nous ne vendons pas simplement une prestation, nous proposons un vrai accompagnement. Aucune commission de succès si l’entreprise ne remporte pas le marché. Un salarié se paie que le marché soit gagné ou perdu&nbsp;; notre commission, uniquement s’il est gagné.</p></div></div><div class="wrap exw"><div class="exs"><div class="exm rv" style="--i:0"><p class="eyebrow">Exemple 1</p><p class="exm-t">Marché remporté de <b>100&nbsp;000&nbsp;€ HT</b></p><p class="exm-c">5&nbsp;% × 100&nbsp;000&nbsp;€ = 5&nbsp;000&nbsp;€, moins les 250&nbsp;€ déjà versés</p><p class="exm-r">4&nbsp;750&nbsp;€ HT <span>à régler</span></p></div><div class="exm rv" style="--i:1"><p class="eyebrow">Exemple 2</p><p class="exm-t">Marché remporté de <b>300&nbsp;000&nbsp;€ HT</b></p><p class="exm-c">5&nbsp;% × 250&nbsp;000&nbsp;€ + 3&nbsp;% × 50&nbsp;000&nbsp;€ = 14&nbsp;000&nbsp;€, moins les 250&nbsp;€ déjà versés</p><p class="exm-r">13&nbsp;750&nbsp;€ HT <span>à régler en 2 fois 6&nbsp;875&nbsp;€</span></p></div></div><ul class="cards c3"><li class="card rv" style="--i:0"><i class="ear" aria-hidden="true"></i><h4>Simplicité</h4><p>Un forfait de 250&nbsp;€ HT à l’ouverture, puis un taux connu d’avance. Aucun frais caché&nbsp;: vous savez dès le départ ce que vous paierez et pouvez le prévoir dans votre offre financière.</p></li><li class="card rv" style="--i:1"><i class="ear" aria-hidden="true"></i><h4>Flexibilité</h4><p>Dès 10&nbsp;000&nbsp;€ HT de commission, vous réglez en deux fois&nbsp;: la moitié à la notification du marché, l’autre trois mois après. De quoi préserver votre trésorerie au démarrage du chantier.</p></li><li class="card rv" style="--i:2"><i class="ear" aria-hidden="true"></i><h4>Risque partagé</h4><p>Notre rémunération dépend principalement de votre réussite&nbsp;: nous gagnons quand vous gagnez. Nous ne sélectionnons et n’acceptons que les dossiers pour lesquels nous pensons que nos chances de gagner sont réelles.</p></li></ul><p class="excl rv">Afin de garantir l’indépendance de chaque offre et d’éviter tout échange, même indirect, d’informations entre entreprises concurrentes, <svg class="lg-in" xmlns="http://www.w3.org/2000/svg" viewBox="20 20 843.76 174" role="img" aria-label="ARKOO"><path fill="#10252F" d="M24 190.5L125 24L226 190.5L200.52 190.5L125 66L49.48 190.5Z M179.2 24L275 24A46 46 0 0 1 275 116L258.17 116L303.36 190.5L277.88 190.5L219.48 94.22L275 94.22A24.22 24.22 0 0 0 275 45.78L192.41 45.78Z M357 24L378.78 24L378.78 190.5L357 190.5Z M392 107.25L482.27 24L514.97 24L424.7 107.25L514.97 190.5L482.27 190.5Z"/><path fill="#10252F" d="M687.79 79.50L678.43 64.07A83.25 83.25 0 1 0 678.43 150.43L701.76 111.96L689.02 90.97L659.81 139.13A61.47 61.47 0 1 1 659.81 75.37L675.05 100.50Z"/><path fill="#10252F" d="M685.51 96.75L705.34 64.07A83.25 83.25 0 1 1 705.34 150.43L695.98 135.00L708.71 114.00L723.96 139.13A61.47 61.47 0 1 0 723.96 75.37L698.25 117.75Z"/><path fill="#8F3628" d="M74.96 190.5L125 108L175.04 190.5Z"/></svg> s’engage à n’accompagner qu’une seule entreprise par lot. Nous ne répondons jamais pour deux entreprises sur un même lot. L’exclusivité est acquise au premier client engagé.</p></div></section><section class="sec ct" id="contact" data-lab="<em>03</em>Contact"><div class="p-ph mk-ph ct-ph" aria-hidden="true"><div class="ph" style="--im:url(../img/fond-11.jpg);--hd:url(../img/fond-11.jpg)"></div><div class="folds" data-folds="reveal" data-rows="3"></div></div><div class="wrap ct-top"><p class="lbl"><b>03</b>Contact</p><div class="ct-g"><div><p class="ct-p rv">Nous construisons avec chaque entreprise un partenariat durable, fondé sur la confiance, la transparence et la connaissance de son activité. Au fil des consultations, nous apprenons à connaître vos méthodes, vos capacités, vos points forts et vos objectifs.</p><div class="cta rv"><h3>Parlons de vos ambitions.</h3><p>Que vous souhaitiez répondre à votre premier marché public ou développer une activité existante, nous sommes à vos côtés à chaque étape.</p><a class="btn" href="#contact" data-rappel>Demander à être rappelé<svg class="arw" viewBox="0 0 44 12" aria-hidden="true"><path d="M0 6H42M37 1l5 5-5 5"/></svg></a></div></div><div class="ctc rv"><ul class="ctc-l"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>2 place Charles-de-Gaulle<br>27200 Vernon</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><a href="mailto:contact@arkoo.fr">contact@arkoo.fr</a></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a1.8 1.8 0 0 1-1.9 1.8A16.5 16.5 0 0 1 4.8 5.4 1.8 1.8 0 0 1 6.6 3.5Z"/></svg><a href="tel:+33232000000">02 32 00 00 00</a></li></ul><div class="ctc-map"><iframe title="ARKOO sur la carte" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=2%20place%20Charles-de-Gaulle%2C%2027200%20Vernon&amp;z=15&amp;output=embed"></iframe></div></div></div></div><div class="cz" data-cenv><div class="cz-ph" style="--im:url(../img/fond-7.jpg);--hd:url(../img/fond-7-hd.jpg)" aria-hidden="true"></div><div class="cz-pin"><div class="cenv"><div class="ce-all"><i class="ce-pk ce-pb" aria-hidden="true"><i class="ce-back"></i></i><div class="ce-letter" id="contact-form"><p class="ct-ref" id="ctRef" hidden></p><form class="ctc-f" id="ctcF" novalidate><h3 class="ctc-t">Nous écrire</h3><div class="ctc-2"><label>Nom<input name="nom" autocomplete="name" required></label><label>Entreprise<input name="entreprise" autocomplete="organization"></label></div><div class="ctc-2"><label>E-mail<input name="email" type="email" autocomplete="email" required></label><label>Téléphone<input name="telephone" type="tel" autocomplete="tel"></label></div><label>Message<textarea name="message" rows="5" required></textarea></label><label class="ctc-c"><input type="checkbox" name="consentement" required> J’accepte qu’ARKOO utilise ces informations pour me répondre.</label><input name="site_web" tabindex="-1" autocomplete="off" class="ctc-h" aria-hidden="true"><button class="btn" type="submit">Envoyer le message<svg class="arw" viewBox="0 0 44 12" aria-hidden="true"><path d="M0 6H42M37 1l5 5-5 5"/></svg></button><p class="ctc-m" id="ctcM" role="status"></p></form></div><i class="ce-pk ce-pf" aria-hidden="true"><i class="ce-front"></i></i><i class="ce-pk ce-pfl" aria-hidden="true"><i class="ce-flap"><i></i></i></i></div></div></div></div></section><section class="sec mks" id="marches" data-lab="<em>04</em>Marchés en cours"><div class="p-ph mk-ph" aria-hidden="true"><div class="ph" style="--im:url(../img/fond-5.jpg);--hd:url(../img/fond-5-hd.jpg)"></div><div class="folds" data-folds="reveal" data-rows="3"></div></div><div id="v-marches"><div class="wrap mk"><p class="lbl"><b>04</b>Marchés en cours</p>
+<h2 class="mk-h rv">Consultez les marchés publics <em>en cours</em></h2>
+<p class="lead rv">Accédez en un seul endroit aux marchés publics correspondant à votre activité. Recherchez, filtrez et identifiez les opportunités de travaux partout en France, sans multiplier les plateformes de consultation.</p>
+<form class="mk-f" id="mkF" role="search" aria-label="Rechercher un marché public" novalidate>
+ <div class="mk-q"><div class="fld"><label for="mkQ">Activité ou mots-clés</label><input id="mkQ" type="search" autocomplete="off" placeholder="Ex. maçonnerie, réhabilitation école, couverture…"></div><button class="mk-go" type="submit">Rechercher</button></div>
+ <div class="mk-ch" id="mkCh" role="group" aria-label="Activités"></div>
+ <div class="mk-sel">
+  <div><label for="mkReg">Région</label><select id="mkReg"><option value="">France entière</option></select></div>
+  <div><label for="mkDep">Département</label><select id="mkDep"><option value="">Tous</option></select></div>
+ </div>
+ <button class="mk-rst" type="button" id="mkRst">Réinitialiser les filtres</button>
+</form>
+<div class="mk-bar"><p class="mk-ct" id="mkCt" aria-live="polite">Chargement des marchés…</p><label class="mk-sort" for="mkSort">Trier par <select id="mkSort"><option value="ech">Échéance la plus proche</option><option value="pub">Publication la plus récente</option></select></label></div>
+<p class="mk-meta" id="mkMeta"></p>
+<div id="mkTest"></div>
+<div id="mkRes" aria-live="polite"></div>
+<details class="mk-src" id="mkSrc"><summary>Sources et fiabilité des données</summary><ul id="mkSrcL"></ul><p class="mk-hint">Seuls les marchés publics de travaux (CPV principal de la division 45) sont référencés. Les informations non communiquées par la source sont indiquées comme telles. Aucun montant, date ou donnée n'est complété ou estimé par <svg class="lg-in" xmlns="http://www.w3.org/2000/svg" viewBox="20 20 843.76 174" role="img" aria-label="ARKOO"><path fill="#10252F" d="M24 190.5L125 24L226 190.5L200.52 190.5L125 66L49.48 190.5Z M179.2 24L275 24A46 46 0 0 1 275 116L258.17 116L303.36 190.5L277.88 190.5L219.48 94.22L275 94.22A24.22 24.22 0 0 0 275 45.78L192.41 45.78Z M357 24L378.78 24L378.78 190.5L357 190.5Z M392 107.25L482.27 24L514.97 24L424.7 107.25L514.97 190.5L482.27 190.5Z"/><path fill="#10252F" d="M687.79 79.50L678.43 64.07A83.25 83.25 0 1 0 678.43 150.43L701.76 111.96L689.02 90.97L659.81 139.13A61.47 61.47 0 1 1 659.81 75.37L675.05 100.50Z"/><path fill="#10252F" d="M685.51 96.75L705.34 64.07A83.25 83.25 0 1 1 705.34 150.43L695.98 135.00L708.71 114.00L723.96 139.13A61.47 61.47 0 1 0 723.96 75.37L698.25 117.75Z"/><path fill="#8F3628" d="M74.96 190.5L125 108L175.04 190.5Z"/></svg>. Chaque marché renvoie vers l'avis original.</p></details>
+<p class="mk-seo">Un marché vous intéresse ? <svg class="lg-in" xmlns="http://www.w3.org/2000/svg" viewBox="20 20 843.76 174" role="img" aria-label="ARKOO"><path fill="#10252F" d="M24 190.5L125 24L226 190.5L200.52 190.5L125 66L49.48 190.5Z M179.2 24L275 24A46 46 0 0 1 275 116L258.17 116L303.36 190.5L277.88 190.5L219.48 94.22L275 94.22A24.22 24.22 0 0 0 275 45.78L192.41 45.78Z M357 24L378.78 24L378.78 190.5L357 190.5Z M392 107.25L482.27 24L514.97 24L424.7 107.25L514.97 190.5L482.27 190.5Z"/><path fill="#10252F" d="M687.79 79.50L678.43 64.07A83.25 83.25 0 1 0 678.43 150.43L701.76 111.96L689.02 90.97L659.81 139.13A61.47 61.47 0 1 1 659.81 75.37L675.05 100.50Z"/><path fill="#10252F" d="M685.51 96.75L705.34 64.07A83.25 83.25 0 1 1 705.34 150.43L695.98 135.00L708.71 114.00L723.96 139.13A61.47 61.47 0 1 0 723.96 75.37L698.25 117.75Z"/><path fill="#8F3628" d="M74.96 190.5L125 108L175.04 190.5Z"/></svg> prépare vos réponses aux appels d'offres, de la veille au dépôt : <a href="#offre">découvrir notre offre</a> · <a href="#contact">nous contacter</a>.</p>
+</div>
+<div class="mk-ov" id="mkOv" aria-hidden="true"><div class="mk-pn" role="dialog" aria-modal="true" aria-labelledby="mkDt" id="mkPn" tabindex="-1"><button class="mk-x" type="button" id="mkX" aria-label="Fermer la fiche"></button><div id="mkD"></div></div></div></div></section></main><footer class="ft"><i class="ft-fold" aria-hidden="true"></i><div class="wrap ft-in"><a class="ft-logo" href="#top" aria-label="ARKOO, accueil"><svg class="ft-svg" xmlns="http://www.w3.org/2000/svg" viewBox="20 20 843.76 174" aria-hidden="true"><path fill="#F0E8D9" d="M24 190.5L125 24L226 190.5L200.52 190.5L125 66L49.48 190.5Z M179.2 24L275 24A46 46 0 0 1 275 116L258.17 116L303.36 190.5L277.88 190.5L219.48 94.22L275 94.22A24.22 24.22 0 0 0 275 45.78L192.41 45.78Z M357 24L378.78 24L378.78 190.5L357 190.5Z M392 107.25L482.27 24L514.97 24L424.7 107.25L514.97 190.5L482.27 190.5Z"/><path fill="#F0E8D9" d="M687.79 79.50L678.43 64.07A83.25 83.25 0 1 0 678.43 150.43L701.76 111.96L689.02 90.97L659.81 139.13A61.47 61.47 0 1 1 659.81 75.37L675.05 100.50Z"/><path fill="#F0E8D9" d="M685.51 96.75L705.34 64.07A83.25 83.25 0 1 1 705.34 150.43L695.98 135.00L708.71 114.00L723.96 139.13A61.47 61.47 0 1 0 723.96 75.37L698.25 117.75Z"/><path fill="#8F3628" d="M74.96 190.5L125 108L175.04 190.5Z"/></svg></a><ol class="ft-l"><li><a href="#presentation"><b>01</b>Présentation</a></li><li><a href="#offre"><b>02</b>Notre offre</a></li><li><a href="#contact"><b>03</b>Contact</a></li><li><a href="#marches"><b>04</b>Consulter les marchés en cours</a></li></ol></div></footer><div class="sheet" id="sheet" aria-hidden="true"><div class="sheet-bg" data-close></div><div class="sheet-w"><div class="sheet-p" role="dialog" aria-modal="true" aria-labelledby="sheetT"><button class="sheet-x" type="button" data-close aria-label="Fermer"><i></i><i></i></button><div class="sheet-c" id="sheetC"></div></div><i class="sheet-fl" aria-hidden="true"><i class="fl-f"></i><i class="fl-b"></i></i></div></div><template id="steps"><div data-k="s0"><h3 class="sh-t" id="sheetT">Veille</h3><div class="prose"><p class="t">Nous assurons une veille ciblée pour identifier les consultations qui correspondent à vos domaines d’intervention : gros œuvre, maçonnerie, couverture, étanchéité, plomberie, électricité, menuiserie, peinture, VRD, terrassement, rénovation ou travaux tous corps d’état.</p><h3 class="sub">Une recherche selon vos critères</h3><ul class="l"><li>Votre secteur géographique et votre zone de déplacement.</li><li>Vos spécialités et vos domaines de compétences.</li><li>Vos capacités humaines, techniques et matérielles.</li><li>Le montant estimatif des opérations.</li><li>Les délais d’exécution et les contraintes du chantier.</li><li>Les exigences et qualifications éventuellement demandées.</li></ul><p class="t k">Nous retenons les consultations réellement cohérentes avec votre entreprise, plutôt que de multiplier les opportunités sans pertinence : les bons marchés, au bon moment, avec un potentiel commercial intéressant.</p><p class="t">Une veille efficace vous permet d’anticiper votre activité, de diversifier votre clientèle et de ne plus dépendre uniquement de votre réseau commercial habituel.</p></div></div><div data-k="s1"><h3 class="sh-t" id="sheetT">Analyse</h3><div class="prose"><h3 class="sub">Une analyse approfondie du dossier de consultation (DCE)</h3><ul class="l"><li>Le règlement de consultation (RC).</li><li>Le cahier des clauses administratives particulières (CCAP).</li><li>Le cahier des clauses techniques particulières (CCTP).</li><li>Les plans, pièces graphiques et documents annexes.</li><li>Les bordereaux de prix et détails quantitatifs estimatifs.</li><li>Les critères de jugement et leur pondération.</li></ul><p class="t">Nous identifions les points de vigilance, les difficultés d’exécution possibles, les exigences particulières et les conditions de rentabilité. Nous étudions les critères de notation pour comprendre précisément ce que l’acheteur public attend de votre candidature et de votre offre.</p><p class="t k">Notre rôle est aussi de savoir vous déconseiller un marché qui ne correspond pas à vos capacités ou à vos intérêts. La décision de répondre est prise avec vous, sur une analyse objective, pour concentrer vos efforts sur les consultations aux meilleures perspectives de réussite.</p></div></div><div data-k="s2"><h3 class="sh-t" id="sheetT">Rédaction</h3><div class="prose"><p class="t">Nous coordonnons les différentes composantes de votre réponse pour garantir une présentation professionnelle, structurée et conforme aux exigences de la consultation. Trois dimensions complémentaires :</p><div class="blks"><div class="blk"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4Z"/><path d="m13 7 4 4"/></svg></span><h3>Le volet technique</h3><div><p>Valoriser votre expérience, votre organisation, vos méthodes de travail et les moyens mobilisés pour réaliser le chantier.</p></div></div><div class="blk"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 6.5A6.5 6.5 0 1 0 17 17.5"/><path d="M4 10.5h9M4 13.5h9"/></svg></span><h3>Le volet financier</h3><div><p>Construire une proposition de prix cohérente, compétitive et économiquement viable, sur la base de vos éléments et de votre validation.</p></div></div><div class="blk"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><h3>Le volet administratif</h3><div><p>Réunir, contrôler et organiser les documents nécessaires à une candidature complète et recevable.</p></div></div></div><p class="t k">Chaque pièce répond précisément aux attentes de l’acheteur et renforce la crédibilité de votre entreprise. Nous ne produisons pas de dossiers standardisés : nous construisons des réponses adaptées à chaque marché et à chaque entreprise.</p></div></div><div data-k="s3"><h3 class="sh-t" id="sheetT">Dépôt</h3><div class="prose"><p class="t">Nous prenons en charge le dépôt sur les plateformes de dématérialisation : préparation des fichiers, vérification des pièces, organisation des documents et transmission de la réponse. Nous veillons notamment à :</p><ul class="l"><li>Respecter les modalités de dépôt du règlement de consultation.</li><li>Joindre l’ensemble des documents exigés.</li><li>Respecter les formats et contraintes techniques.</li><li>Transmettre avant la date et l’heure limites.</li><li>Récupérer et conserver l’accusé de réception.</li></ul><p class="t">Nous anticipons les échéances pour limiter les risques liés aux difficultés techniques et aux dépôts de dernière minute. Après transmission, nous assurons le suivi du dossier et vous accompagnons pour les demandes de précisions ou de pièces complémentaires.</p><p class="t k">Un excellent dossier qui n’arrive pas dans les délais ne vaut aucune candidature : nous accordons au dépôt la même exigence qu’à la préparation de votre réponse.</p></div></div><div data-k="o0"><h3 class="sh-t" id="sheetT">Offre technique</h3><div class="prose"><p class="lead">Dans un marché public de travaux, le prix ne fait pas tout : l’acheteur apprécie aussi la capacité de chaque entreprise à organiser et réaliser les prestations. C’est le rôle de l’offre technique.</p><p class="t">Nous élaborons votre mémoire technique en valorisant les compétences réelles de votre entreprise, son expérience et les moyens qu’elle mobilisera pour mener à bien le chantier.</p><div class="blks"><div class="blk"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>La compréhension du projet</h3><div><p>Nous démontrons que les caractéristiques du chantier, les contraintes du site, les objectifs de l’acheteur et les particularités des travaux sont parfaitement identifiés.</p></div></div><div class="blk"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg></span><h3>La méthodologie d’exécution</h3><div><p>Phases d’intervention, méthodes de réalisation, organisation du chantier, approvisionnements, coordination des travaux et procédures de contrôle.</p></div></div><div class="blk"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2"/><path d="M15.5 4.9a3.2 3.2 0 0 1 0 6.2M17.5 14.9c1.9.6 3.1 2.3 3.5 5.1"/></svg></span><h3>Les moyens humains</h3><div><p>Équipes mobilisées, qualifications, expériences, responsabilités et organisation : la preuve que votre entreprise a les compétences pour exécuter le marché.</p></div></div><div class="blk"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 16V7h11v9M13 10h4l4 4v2h-8"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><h3>Les moyens matériels</h3><div><p>Votre parc matériel, vos équipements, vos véhicules, vos outils spécifiques et les ressources techniques mobilisables.</p></div></div><div class="blk"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h3>Les délais et les contraintes</h3><div><p>Organisation de l’intervention, respect du calendrier contractuel, anticipation des difficultés, limitation des perturbations.</p></div></div><div class="blk"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg></span><h3>Qualité, sécurité, environnement</h3><div><p>Contrôle qualité, engagements en matière de sécurité, gestion des déchets, limitation des nuisances et mesures environnementales adaptées au chantier.</p></div></div></div><h3 class="sub">Pourquoi un mémoire technique de qualité est-il indispensable ?</h3><p class="t">Il est central lorsqu’il fait partie des critères de jugement. Un document générique, imprécis ou repris d’une ancienne consultation ne démontre pas votre valeur ajoutée. Un mémoire personnalisé et cohérent avec le CCTP permet à l’acheteur de comprendre votre organisation et de se projeter dans le chantier. Nous ne cherchons pas le document le plus volumineux, mais celui qui répond le mieux à ses attentes.</p><p class="t k">Votre entreprise sait réaliser les travaux. Notre métier consiste à le démontrer, avec méthode et conviction.</p></div></div><div data-k="o1"><h3 class="sh-t" id="sheetT">Offre financière</h3><div class="prose"><p class="lead">L’offre financière est déterminante : elle doit répondre précisément aux attentes de l’acheteur tout en restant économiquement viable pour votre entreprise.</p><p class="t">Un prix trop élevé peut vous faire perdre un marché. Un prix trop bas fragilise votre rentabilité et les conditions d’exécution du chantier. Nous préparons, contrôlons et structurons vos documents financiers, en étroite collaboration avec vous.</p><div class="blks"><div class="blk"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9.5h16M10 9.5V20"/></svg></span><h3>Le bordereau des prix unitaires (BPU)</h3><div><p>Prix unitaires renseignés pour chaque prestation, en cohérence avec les pièces du marché et les informations de votre entreprise.</p></div></div><div class="blk"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 7h8M8 11.5h2M12 11.5h2M8 15.5h2M12 15.5h2M16 11.5v4"/></svg></span><h3>Le détail quantitatif estimatif (DQE)</h3><div><p>Chiffrage des quantités et des prestations, pour une proposition structurée, lisible et conforme aux attentes de l’acheteur.</p></div></div><div class="blk"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9Z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15Z"/></svg></span><h3>La décomposition du prix global et forfaitaire (DPGF)</h3><div><p>Lorsque le marché le prévoit, structuration et présentation des postes de dépenses qui composent votre offre globale.</p></div></div><div class="blk"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg></span><h3>Le contrôle de cohérence financière</h3><div><p>Vérification des calculs, des unités, des quantités et des incohérences entre documents, et concordance entre les prix et les prestations attendues.</p></div></div></div><h3 class="sub">Une décision financière qui reste entre vos mains</h3><p class="t">Vous conservez la maîtrise de votre politique tarifaire et validez les prix définitifs avant le dépôt. Nous ne cherchons pas le prix le plus bas, mais une offre compétitive, cohérente avec vos capacités de production et respectueuse de vos objectifs de rentabilité.</p><p class="t k">Remporter un marché est une réussite. Le réaliser dans de bonnes conditions économiques en est une autre, tout aussi importante.</p></div></div><div data-k="o2"><h3 class="sh-t" id="sheetT">Volet administratif</h3><div class="prose"><p class="lead">La candidature administrative est le socle de votre réponse. Un document manquant, une attestation expirée, une information incohérente ou une pièce non conforme au règlement de consultation peut fragiliser votre candidature, voire entraîner son rejet.</p><p class="t">Nous préparons, vérifions et organisons l’ensemble des documents administratifs nécessaires à votre réponse.</p><h3 class="sub">Les formulaires de candidature</h3><ul class="l"><li><b>DC1</b> lettre de candidature et désignation du mandataire, le cas échéant.</li><li><b>DC2</b> déclaration du candidat individuel ou du membre du groupement.</li><li><b>DC4</b> déclaration de sous-traitance, lorsque nécessaire.</li></ul><h3 class="sub">Les justificatifs et attestations</h3><ul class="l"><li>Attestations fiscales et sociales.</li><li>Assurance responsabilité civile professionnelle et décennale, selon les activités concernées.</li><li>Extrait d’immatriculation et informations relatives à l’entreprise.</li><li>Justificatifs de qualifications professionnelles.</li><li>Attestations et documents spécifiques demandés par l’acheteur.</li></ul><h3 class="sub">Les références professionnelles</h3><ul class="l"><li>Présentation des réalisations antérieures.</li><li>Références de chantiers similaires.</li><li>Attestations de bonne exécution, lorsque disponibles.</li><li>Certifications et qualifications pertinentes.</li></ul><h3 class="sub">Un contrôle pièce par pièce</h3><p class="t">Nous vérifions la cohérence des informations, la validité des documents, leur conformité aux exigences de la consultation et leur intégration au dossier final, et nous valorisons vos références pour démontrer votre expérience sur des opérations comparables.</p><p class="t k">Notre objectif : une candidature sérieuse, complète, lisible et rassurante pour l’acheteur public. Votre entreprise doit être jugée sur ses compétences et la qualité de son offre, pas pénalisée par un dossier administratif mal préparé.</p></div></div></template><div id="rp" role="dialog" aria-modal="true" aria-labelledby="rpT"><div class="b">
+  <button class="x" type="button" aria-label="Fermer" data-rp-x>×</button>
+  <h3 id="rpT">Être rappelé</h3>
+  <p class="s" id="rpS">Choisissez un créneau : nous vous appelons pour un échange de <span id="rpD">20</span> minutes, sans engagement.</p>
+  <div id="rpC"></div>
+</div></div><script>(function(){
+var D=document,B=D.body,root=D.documentElement,K=.607,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function clamp(v){return v<0?0:v>1?1:v}
+function mob(){return innerWidth<=900}
+
+/* --- trame : formes du logo (A, R, K, O, et l'infini I, rare) rangees dans une grille de pas G. Le tirage est fixe (graine), donc toujours le meme dessin --- */
+function pave(nc,nr,g,fix,tour){
+ var occ={},out=[],m=[['I',4,2,.25],['A',3,2,3],['O',2,2,3],['R',2,2,3],['K',2,2,3],['o',1,1,1],['q',1,1,4],['d',1,1,3],['e',1,1,2],['',1,1,2],['',2,1,1],['',1,2,1]];
+ function rnd(){g=(g*16807)%2147483647;return g/2147483647}
+ function libre(x,y,w,h){for(var i=x;i<x+w;i++)for(var j=y;j<y+h;j++)if(!tour&&(i>=nc||j>=nr)||occ[i%nc+'_'+j%nr])return false;return true}
+ function pose(x,y,w,h,t){for(var i=x;i<x+w;i++)for(var j=y;j<y+h;j++)occ[i%nc+'_'+j%nr]=t||'.';out.push({x:x,y:y,w:w,h:h,t:t,q:Math.floor(rnd()*4)})}
+ if(fix)pose(fix[0],fix[1],3,2,'A');
+ for(var y=0;y<nr;y++)for(var x=0;x<nc;x++){if(occ[x+'_'+y])continue;
+  var c=m.filter(function(a){return libre(x,y,a[1],a[2])&&(!a[0]||a[0]!==occ[(x-1)+'_'+y]&&a[0]!==occ[x+'_'+(y-1)])}),n=0,k;c.forEach(function(a){n+=a[3]});
+  for(k=rnd()*n,n=0;n<c.length-1&&(k-=c[n][3])>0;n++);pose(x,y,c[n][1],c[n][2],c[n][0])}
+ return out}
+/* une case : l = traits, f = formes teintees [trace, force]. Cotes du logo : pente .607, anneau du O .738, boucle du R .526, jambage .131 */
+function motif(b,G,ox,oy){
+ var x=b.x*G+ox,y=b.y*G+oy,w=b.w*G,h=b.h*G,X=x+w,Y=y+h,l='M'+X+' '+y+'V'+Y+'H'+x,f=[],c=x+w/2,m=y+h/2,R=h/2;
+ function rond(r){return 'M'+(c-r)+' '+m+'a'+r+' '+r+' 0 1 0 '+2*r+' 0a'+r+' '+r+' 0 1 0 '+-2*r+' 0z'}
+ if(b.t==='O'||b.t==='o'){var o=rond(R)+rond(R*.738);l+=o;f.push([o,1])}
+ if(b.t==='A'){var p=.607*h,e=.1525*h,a=e/.607,T='M'+(c-p+2*e)+' '+Y+'L'+c+' '+(y+2*a)+'L'+(c+p-2*e)+' '+Y; /* sans base : la ligne de la grille la trace deja */
+  l+='M'+(c-p)+' '+Y+'L'+c+' '+y+'L'+(c+p)+' '+Y+'M'+(c-p+e)+' '+Y+'L'+c+' '+(y+a)+'L'+(c+p-e)+' '+Y+T;
+  f.push(['M'+(c-p)+' '+Y+'L'+c+' '+y+'V'+(y+a)+'L'+(c-p+e)+' '+Y+'z',2],['M'+(c+p)+' '+Y+'L'+c+' '+y+'V'+(y+a)+'L'+(c+p-e)+' '+Y+'z',0]);if(!b.k)f.push([T,1])}
+ if(b.t==='R'){var s=R*.526,u=X-R;l+='M'+u+' '+y+'A'+R+' '+R+' 0 0 1 '+u+' '+Y+'M'+x+' '+(m-s)+'H'+u+'A'+s+' '+s+' 0 0 1 '+u+' '+(m+s)+'H'+x+'M'+u+' '+y+'V'+Y;f.push(['M'+u+' '+y+'A'+R+' '+R+' 0 0 1 '+u+' '+Y+'V'+(m+s)+'A'+s+' '+s+' 0 0 0 '+u+' '+(m-s)+'z',1])}
+ if(b.t==='K'){var v=x+h*.131,d=R*1.084,z=h*.2;l+='M'+v+' '+y+'V'+Y+'M'+(v+d)+' '+y+'L'+v+' '+m+'L'+(v+d)+' '+Y+'M'+(v+z+d)+' '+y+'L'+(v+z)+' '+m+'L'+(v+z+d)+' '+Y;f.push(['M'+x+' '+y+'H'+v+'V'+Y+'H'+x+'z',2],['M'+v+' '+m+'L'+(v+d)+' '+y+'H'+v+'z',0])}
+ /* infini : contour du logo, ramene a 4 x 2 cases ; le brin qui monte passe dessus, l'autre s'interrompt */
+ if(b.t==='I'){var P=function(px,py){return (c+px*w/4.0332)+' '+(m+py*R)},C=function(r,s,px,py){return 'A'+r*w/4.0332+' '+r*R+' 0 1 '+s+' '+P(px,py)},
+  i='M'+P(-.0492,-.3333)+'L'+P(-.1616,-.5187)+C(1,0,-.1616,.5187)+'L'+P(.3853,-.3829)+C(.738,1,.3853,.3829)+'L'+P(.2021,.0811)+'L'+P(.0492,.3333)+'L'+P(.1616,.5187)+C(1,0,.1616,-.5187)+'L'+P(-.3853,.3829)+C(.738,1,-.3853,-.3829)+'L'+P(-.2021,-.0811)+'z';l+=i;f.push([i,1])}
+ if(b.t==='d'){l+='M'+x+' '+Y+'L'+X+' '+y;f.push(['M'+x+' '+Y+'L'+X+' '+y+'V'+Y+'z',1])}
+ if(b.t==='e'){l+='M'+x+' '+y+'L'+X+' '+Y;f.push(['M'+x+' '+y+'L'+X+' '+Y+'H'+x+'z',0])}
+ if(b.t==='q'){var q=[['M'+X+' '+y+'A'+w+' '+w+' 0 0 1 '+x+' '+Y,x,y],['M'+X+' '+Y+'A'+w+' '+w+' 0 0 1 '+x+' '+y,X,y],['M'+x+' '+Y+'A'+w+' '+w+' 0 0 1 '+X+' '+y,X,Y],['M'+x+' '+y+'A'+w+' '+w+' 0 0 1 '+X+' '+Y,x,Y]][b.q];l+=q[0];f.push([q[0]+'L'+q[1]+' '+q[2]+'z',1])}
+ return{x:x,y:y,w:w,h:h,l:l,f:f}}
+function court(t){return t.replace(/-?\d+\.\d+/g,function(v){return +(+v).toFixed(2)})}
+/* fond du site : un carreau raccordable (toute forme qui touche le bord est reprise en face, sinon son trait est coupe en deux), au trait, cale partout derriere le contenu (--tn sur bleu nuit, --tc sur creme) */
+function trames(){
+ var G=mob()?30:Math.round(48*Math.max(1,Math.min(innerWidth/1920,innerHeight/900))),nc=mob()?18:32,nr=mob()?26:20,w=nc*G,h=nr*G,t='';
+ pave(nc,nr,1234,null,true).forEach(function(b){[0,-w].forEach(function(x){[0,-h].forEach(function(y){
+  if(x&&b.x+b.w<nc||y&&b.y+b.h<nr)return;t+=motif(b,G,x,y).l})})});
+ [['--tn','#F0E8D9',.2],['--tc','#10252F',.15]].forEach(function(c){
+  root.style.setProperty(c[0],'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'"><path fill="none" stroke="'+c[1]+'" stroke-opacity="'+c[2]+'" stroke-width=".2" d="'+court(t)+'"/></svg>')+'")')})}
+/* accueil creme : chaque case s'ouvre selon son propre dessin. niveau(c,b,p,v) trace le contour de la forme a la taille v (1 = bord de la lettre) ;
+   BANDE = [bord interieur, bord exterieur, taille qui couvre toute la case] : le vide gagne des deux cotes, la lettre reste seule, puis s'affine */
+var BANDE={I:[.738,1,1.44],O:[.738,1,1.42],o:[.738,1,1.42],A:[.749,1,2.3],R:[.526,1,1.42],K:[.669,.869,1.56],q:[.72,1,1.42],d:[.72,1,2.1],e:[.72,1,2.1],'':[1,1,2.1]};
+/* infini : deux cercles de rayon v relies par leurs tangentes ; sous .869 (l'axe du trait), deux gouttes separees ; au-dessus, un seul contour et les deux coupures du brin du dessous */
+function infini(c,k,m,rx,ry,v){
+ var d=1.0166,C=.8549,S=.5188,n=Math.acos(Math.min(C,d/v)),a=v/C-d,b=Math.min(v,1)-.869,e=b+Math.max(0,.215-b)*clamp((1.44-v)/.44);
+ c.save();c.translate(k,m);c.scale(rx,ry);
+ c.moveTo(-d+v*Math.cos(n),-v*Math.sin(n));c.arc(-d,0,v,-n,n,true);
+ if(a<=0){c.lineTo(a,0);c.closePath();c.moveTo(-a,0)}else if(v*C<d)c.lineTo(0,a*C/S);
+ c.arc(d,0,v,Math.PI-n,Math.PI+n,true);if(a>0&&v*C<d)c.lineTo(0,-a*C/S);c.closePath();
+ if(b>.0005)[1,-1].forEach(function(s){[[-b,b],[-e,b],[-e,-b],[-b,-b]].forEach(function(q,i){c[i?'lineTo':'moveTo'](s*(q[0]+q[1])/2/C,s*(q[0]-q[1])/2/S)});c.closePath()});
+ c.restore()}
+function niveau(c,b,p,v){
+ var x=p.x,y=p.y,w=p.w,h=p.h,X=x+w,Y=y+h,m=y+h/2,k=x+w/2,R=h/2,t=b.t,q;
+ if(t==='O'||t==='o'){c.moveTo(k+v*R,m);c.arc(k,m,v*R,0,7)}
+ else if(t==='I')infini(c,k,m,w/4.0332,R,v)
+ else if(t==='A'){c.moveTo(k-.607*h*v,Y+2);c.lineTo(k-.607*h*v,Y);c.lineTo(k,Y-h*v);c.lineTo(k+.607*h*v,Y);c.lineTo(k+.607*h*v,Y+2);c.closePath()}
+ else if(t==='R'){c.moveTo(x-1,m-v*R);c.lineTo(X-R,m-v*R);c.arc(X-R,m,v*R,-Math.PI/2,Math.PI/2);c.lineTo(x-1,m+v*R);c.closePath()}
+ else if(t==='K'){q=X-v*w;c.moveTo(q,m);c.lineTo(q+w*3,m-w*3/1.084);c.lineTo(q+w*3,m+w*3/1.084);c.closePath()}
+ else if(t==='q'){q=[[x,y],[X,y],[X,Y],[x,Y]][b.q];c.moveTo(q[0]+v*w,q[1]);c.arc(q[0],q[1],v*w,0,7)}
+ else{q=t==='e'?[x,1]:[X,-1];c.moveTo(q[0]-q[1]*2,Y+2);c.lineTo(q[0]+q[1]*v*w,Y+2);c.lineTo(q[0]+q[1]*v*w,Y);c.lineTo(q[0],Y-v*h);c.lineTo(q[0]-q[1]*2,Y-v*h);c.closePath()}}
+function doux(v){v=clamp(v);return v*v*(3-2*v)}
+/* pas de la trame teintee : le A y a la taille du A du logo de l'accueil (memes motifs sur l'accueil et le menu) */
+function pasLogo(){var q=D.querySelector('.hero .qpg'),h=q?q.getBoundingClientRect().height:0;return (h||(mob()?27:59))/.995}
+var TEINTE=[.01,.018,.027];
+/* voile creme en trame teintee. u de chaque case : 0 = couverte, 1 = ouverte ; joue(cible, duree d'une case, etalement) reprend toujours la ou on en est */
+function voile(el,cases,o){
+ var w=el.clientWidth,h=el.clientHeight,z=Math.min(devicePixelRatio||1,2),cv=D.createElement('canvas'),src=D.createElement('canvas'),c=cv.getContext('2d'),s=src.getContext('2d'),
+  ox=o[0]*w,oy=o[1]*h,maxd=Math.hypot(Math.max(ox,w-ox),Math.max(oy,h-oy)),tour=0;
+ cv.width=src.width=Math.round(w*z);cv.height=src.height=Math.round(h*z);cv.className='fsv';
+ s.scale(z,z);s.fillStyle='#F0E8D9';s.fillRect(0,0,w+1,h+1);s.fillStyle=s.strokeStyle='#10252F';s.lineWidth=.2;
+ cases=cases.filter(function(a){var p=a.p;if(p.x>=w||p.y>=h||p.x+p.w<=0||p.y+p.h<=0)return false;
+  p.f.forEach(function(f){s.globalAlpha=TEINTE[f[1]];s.fill(new Path2D(f[0]),'evenodd')});s.globalAlpha=.15;s.stroke(new Path2D(p.l));
+  a.X=Math.round(p.x*z);a.Y=Math.round(p.y*z);a.W=Math.round((p.x+p.w)*z)-a.X;a.H=Math.round((p.y+p.h)*z)-a.Y; /* au pixel pres : aucun filet entre deux cases */
+  a.d=Math.hypot(p.x+p.w/2-ox,p.y+p.h/2-oy)/maxd;a.u=1;return true});
+ /* la lettre qui reste est peinte d'un seul trace (contour exterieur moins contour interieur) avec le motif pour encre : ni image recopiee, ni gomme */
+ var encre=c.createPattern(src,'no-repeat');encre.setTransform(new DOMMatrix([1/z,0,0,1/z,0,0]));
+ function bande(a,lo,hi,al){c.globalAlpha=al;c.beginPath();niveau(c,a.b,a.p,hi);if(lo>0)niveau(c,a.b,a.p,lo);c.fill('evenodd')}
+ function dessine(a){
+  var u=a.u,g=BANDE[a.b.t],m=(g[0]+g[1])/2,e,lo,hi,f,al;c.setTransform(1,0,0,1,0,0);c.clearRect(a.X,a.Y,a.W,a.H);if(u>=1)return;
+  if(u<=0){c.globalAlpha=1;c.drawImage(src,a.X,a.Y,a.W,a.H,a.X,a.Y,a.W,a.H);return}
+  e=doux(u/.75);lo=g[0]*e;hi=g[2]-(g[2]-g[1])*e;e=doux((u-.6)/.4);lo+=(m-lo)*e;hi+=(m-hi)*e;f=.03*Math.min(1,u*5)*(1-e);al=1-doux((u-.2)/.8);
+  c.save();c.beginPath();c.rect(a.X,a.Y,a.W,a.H);c.clip();c.setTransform(z,0,0,z,0,0);c.fillStyle=encre;
+  if(f>.002){bande(a,lo-f,hi+f,al/2);al=al/2/(1-al/2)} /* bord adouci */
+  bande(a,lo,hi,al);c.restore()}
+ el.innerHTML='';el.appendChild(cv);
+ return{w:w,h:h,pose:function(u){cases.forEach(function(a){a.u=u;dessine(a)})},
+  joue:function(cible,T,etal,fin){var t=0,av=performance.now(),n=++tour;cases.forEach(function(a){a.v=a.u});
+   (function pas(){if(n!==tour)return;var mt=performance.now(),reste=false;t+=Math.min(mt-av,50);av=mt; /* une image en retard ne fait pas sauter l'animation */
+    cases.forEach(function(a){var k=clamp((t-a.d*etal)/T),u=a.v+(cible-a.v)*k;if(k<1)reste=true;if(u!==a.u){a.u=u;dessine(a)}});
+    if(reste)requestAnimationFrame(pas);else if(fin)fin()})()}}}
+function casesAccueil(w,h,al){
+ var G=al.h/.995,ax=al.x-1.5*G,ay=al.y-2*G,ca=Math.ceil(ax/G),ra=Math.ceil(ay/G),ox=ax-ca*G,oy=ay-ra*G;
+ return pave(Math.ceil((w-ox)/G)+1,Math.ceil((h-oy)/G)+1,2026,[ca,ra]).map(function(b,i){b.k=!i;return{b:b,p:motif(b,G,ox,oy)}})}
+/* photo d'accueil : les lignes du voile restent, au meme endroit, une fois le voile parti (--th) */
+function tramePhoto(){
+ var e=D.querySelector('.hero-veil'),q=D.querySelector('.hero .qpg');if(!e||!q)return;
+ var r=e.getBoundingClientRect(),b=q.getBoundingClientRect(),w=Math.ceil(r.width),h=Math.ceil(r.height);if(!b.height)return;
+ e.style.setProperty('--th','url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'"><path fill="none" stroke="#F0E8D9" stroke-width=".3" stroke-opacity="'+(mob()?.15:.3)+'" d="'+court(casesAccueil(w,h,{x:b.left+b.width/2-r.left,y:b.bottom-r.top,h:b.height}).map(function(a){return a.p.l}).join(''))+'"/></svg>')+'")')}
+/* rideau des photos : meme voile et memes durees que l'accueil, ouvert depuis le coin bas gauche */
+function rideau(el){var G=pasLogo(),v=voile(el,pave(Math.ceil(el.clientWidth/G),Math.ceil(el.clientHeight/G),2026).map(function(b){return{b:b,p:motif(b,G,0,0)}}),[0,1]);
+ v.pose(0);
+ /* apres un saut par le menu, la photo se prepare encore : le rideau attend 6 images regulieres (600 ms au plus) */
+ var n=0,av=0,t0=performance.now();requestAnimationFrame(function pret(t){n=av&&t-av<40?n+1:0;av=t;if(n<6&&t-t0<600)requestAnimationFrame(pret);
+  else v.joue(1,810,630,function(){el.classList.add('gone');el.innerHTML=''})})}
+/* accueil : la trame est calee pour que son A tombe sur le A du logo ; seul triangle brique = le pignon */
+function trameAccueil(el,al,o){
+ var w=el.clientWidth,h=el.clientHeight;if(!w||!h)return function(){};
+ if(!al)al={x:w/2,y:h/2,h:mob()?27:59};
+ var v=voile(el,casesAccueil(w,h,al),o),sv=D.createElement('div');
+ v.pose(0);
+ sv.innerHTML='<svg class="fsv" viewBox="0 0 '+w+' '+h+'"><polygon class="fc k" points="'+[al.x,al.y-al.h,al.x+al.h*.607,al.y,al.x-al.h*.607,al.y].map(function(v){return v.toFixed(2)}).join(' ')+'"/></svg>';el.appendChild(sv.firstChild);
+ return function(fin){v.joue(1,810,630,fin)}}
+
+/* --- accueil : le triangle brique du logo, puis la feuille se deplie --- */
+var hf=D.querySelector('[data-folds="hero"]');
+function intro(){
+ if(reduce||!hf){if(hf)hf.classList.add('gone');B.classList.add('go','pg','lt');B.classList.remove('ld');return}
+ /* le pignon est un triangle du motif, cale sur sa place dans le logo ; le pliage part de lui */
+ var pg=D.querySelector('.hero .qpg'),hr=hf.getBoundingClientRect(),o=[.5,.5],al=null;
+ if(pg){var b=pg.getBoundingClientRect();al={x:b.left+b.width/2-hr.left,y:b.bottom-hr.top,h:b.height};o=[al.x/hr.width,(al.y-b.height/2)/hr.height]}
+ var ouvre=trameAccueil(hf,al,o);
+ requestAnimationFrame(function(){requestAnimationFrame(function(){
+  if(/freeze/.test(location.search))return;
+  setTimeout(function(){hf.classList.add('open');ouvre(function(){ /* tout ce qui touche a la page attend la fin du voile */
+   B.classList.add('pg','lt');B.classList.remove('ld');
+   setTimeout(function(){hf.classList.add('gone');hf.innerHTML='';(window.requestIdleCallback||setTimeout)(mVoile)},120)})},500);
+  setTimeout(function(){B.classList.add('go')},710)})})}
+(D.fonts&&D.fonts.ready?D.fonts.ready:Promise.resolve()).then(function(){intro();trames();tramePhoto()});
+var trw=root.clientWidth;addEventListener('resize',function(){if(root.clientWidth!==trw){trw=root.clientWidth;trames();tramePhoto()}});
+setTimeout(function(){if(B.classList.contains('ld')&&!hf.classList.contains('open'))intro()},2500);
+setTimeout(function(){B.classList.add('pg','lt');B.classList.remove('ld')},6000);
+
+/* --- menu qui se deplie depuis le coin superieur droit --- */
+var mb=D.getElementById('mb'),menu=D.getElementById('menu'),mf=menu.querySelector('[data-folds="menu"]');
+/* telephone : Safari ne peint pas le menu sous la barre d'adresse du bas ; la meme trame posee dans la page, alignee sur celle du menu, prend le relais */
+var mx=null,mv=null,MC=18,MR=26;
+function mCases(){return pave(MC,MR,1222,null,true).map(function(b){return{b:b}})}
+function mVoile(){ /* le carreau du menu, repete depuis son coin haut gauche */
+ var w=mf.clientWidth,h=mf.clientHeight;if(mv&&mv.w===w&&mv.h===h)return;
+ var G=pasLogo(),l=[],x,y;for(y=-MR*G;y<h;y+=MR*G)for(x=-MC*G;x<w;x+=MC*G)mCases().forEach(function(a){a.p=motif(a.b,G,x,y);l.push(a)});
+ mv=voile(mf,l,[1,0])}
+function mext(){
+ if(!mob())return;
+ if(!mx){mx=D.createElement('i');mx.className='mext';mx.setAttribute('aria-hidden','true');B.appendChild(mx)}
+ var G=pasLogo(),w=(MC*G).toFixed(2),h=(MR*G).toFixed(2),t='',l='';
+ mCases().forEach(function(a){[0,-MC*G].forEach(function(x){[0,-MR*G].forEach(function(y){if(x&&a.b.x+a.b.w<MC||y&&a.b.y+a.b.h<MR)return;var p=motif(a.b,G,x,y);l+=p.l;
+  p.f.forEach(function(f){t+='<path fill-rule="evenodd" fill-opacity="'+TEINTE[f[1]]+'" d="'+court(f[0])+'"/>'})})})});
+ mx.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'"><rect width="100%" height="100%" fill="#F0E8D9"/><g fill="#10252F">'+t+'</g><path fill="none" stroke="#10252F" stroke-opacity=".15" stroke-width=".2" d="'+court(l)+'"/></svg>')+'")';
+ mx.style.backgroundSize=w+'px '+h+'px';
+ mx.style.top=(scrollY+menu.getBoundingClientRect().top).toFixed(1)+'px';mx.style.height=Math.round(innerHeight*1.5+200)+'px'}
+/* menu ouvert : la page ne defile plus derriere (sinon la trame du bas bouge) */
+D.addEventListener('touchmove',function(e){if(B.classList.contains('mo'))e.preventDefault()},{passive:false});
+var tc=D.querySelector('meta[name="theme-color"]');
+function setMenu(o){
+ if(tc)tc.content=o?'#F0E8D9':'#10252F';
+ if(o){menu.style.visibility='';mVoile();mv.joue(0,reduce?1:215,reduce?0:110);mext();if(mx)mx.offsetWidth;menu.classList.add('open');B.classList.add('mo')}
+ else{if(mv){menu.style.visibility='visible';mv.joue(1,reduce?1:200,reduce?0:90,function(){menu.style.visibility=''})} /* visible jusqu'a la vraie fin */menu.classList.remove('open');B.classList.remove('mo');setTimeout(function(){if(mx&&!B.classList.contains('mo'))mx.style.height='0'},400)}
+ mb.setAttribute('aria-expanded',o);menu.setAttribute('aria-hidden',!o)}
+mb.addEventListener('click',function(){setMenu(mb.getAttribute('aria-expanded')!=='true')});
+function go(id,delay){var t=id&&id.length>1&&D.querySelector(id);if(!t)return false;if(id==='#contact')openEnv();setTimeout(function(){scrollTo({top:t.getBoundingClientRect().top+scrollY-(id==='#top'?0:0),behavior:reduce?'auto':'smooth'})},delay||0);return true}
+menu.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();setMenu(false);go(a.getAttribute('href'),380)});
+D.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||a.closest('#menu')||a.hasAttribute('data-rappel')||a.classList.contains('hd-logo'))return;if(go(a.getAttribute('href'))){e.preventDefault();if(a.getAttribute('href')!=='#top')history.replaceState(null,'',a.getAttribute('href'))}});
+addEventListener('hashchange',function(){if(location.hash==='#contact'){openEnv();go('#contact')}});
+addEventListener('keydown',function(e){if(e.key==='Escape'){if(menu.classList.contains('open'))setMenu(false);closeSheet()}});
+D.querySelector('.hd-logo').addEventListener('click',function(e){e.preventDefault();setMenu(false);scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+
+/* --- apparitions --- */
+var io=new IntersectionObserver(function(en){en.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.classList.add('in');io.unobserve(t);
+ if(t.classList.contains('p-ph')){var pf=t.querySelector('[data-folds]');if(pf&&!reduce)rideau(pf)}})},{rootMargin:'0px 0px -12% 0px'});
+[].forEach.call(D.querySelectorAll('.rv,.card,.p-ph,.pay'),function(e){if(reduce)e.classList.add('in');else io.observe(e)});
+/* la photo de Presentation garde la pente du logo */
+function slope(){[].forEach.call(D.querySelectorAll('.p-ph'),function(p){if(!mob())p.style.setProperty('--sl',Math.min(p.offsetHeight*K*.45,p.offsetWidth*.5).toFixed(0)+'px')})}
+/* compteurs des chiffres : quand le pli arrive vers le centre */
+function fmt(v,d){return v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function count(el){if(el._done)return;el._done=1;var to=+el.dataset.count,d=+el.dataset.dec||0;if(reduce){el.textContent=fmt(to,d);return}var t0=performance.now(),T=1400;
+ (function f(t){var k=Math.min(1,(t-t0)/T),e=1-Math.pow(1-k,3);el.textContent=fmt(to*e,d);if(k<1)requestAnimationFrame(f)})(t0)}
+if(!reduce){var kbs=[].slice.call(D.querySelectorAll('.hero-ph,.p-ph .ph,.band-ph,.cz-ph')),kt=false;
+function par(){kt=false;var vh=innerHeight;kbs.forEach(function(el){if(!el.classList.contains('kb'))return;var r=el.parentElement.getBoundingClientRect(),p=((r.top+r.height/2)-vh/2)/(vh/2+r.height/2);el.style.setProperty('--py',Math.max(-1,Math.min(1,-p)).toFixed(3))})}
+addEventListener('scroll',function(){if(!kt){kt=true;requestAnimationFrame(par)}},{passive:true});
+var kio=new IntersectionObserver(function(en){en.forEach(function(e){e.target.classList.toggle('kb',e.isIntersecting)});par()});[].forEach.call(D.querySelectorAll('.hero-ph,.p-ph .ph,.band-ph,.cz-ph'),function(el){kio.observe(el)})}
+var cio=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){count(e.target);cio.unobserve(e.target)}})},{rootMargin:'0px -12% -10% 0px'});
+[].forEach.call(D.querySelectorAll('[data-count]'),function(e){cio.observe(e)});
+
+/* --- scroll : en-tete, depliant, rabats, enveloppe, defilement horizontal --- */
+var hd=D.getElementById('hd'),lab=D.getElementById('hlab'),hero=D.querySelector('.hero'),secs=[].slice.call(D.querySelectorAll('[data-lab]'));
+var leaves=[].slice.call(D.querySelectorAll('[data-leaf]'));
+var cz=D.querySelector('[data-cenv]'),cenv=cz&&cz.querySelector('.cenv');
+function openEnv(){if(cenv&&!cenv.classList.contains('done')){cenv.classList.add('done','fo');cenv.style.setProperty('--fp',1);cenv.style.setProperty('--lp',1);cenv.style.setProperty('--dp',1)}}
+window.arkoToForm=function(){openEnv();lh();history.replaceState(null,'','#contact');setTimeout(function(){var t=cz.getBoundingClientRect().top+scrollY;scrollTo({top:t,behavior:reduce?'auto':'smooth'});setTimeout(function(){var f=cenv.querySelector('input,textarea,select');if(f)f.focus({preventScroll:true})},900)},60)};
+function lh(){if(cenv)cenv.style.setProperty('--lh',cenv.querySelector('.ce-letter').offsetHeight+'px')}
+if(cenv)cenv.addEventListener('focusin',openEnv);
+var flaps=[].slice.call(D.querySelectorAll('[data-flap]')),env=D.querySelector('[data-env]'),envf=env&&env.querySelector('.env-f');
+var HSS=[].map.call(D.querySelectorAll('[data-hs]'),function(hs){var tr=hs.querySelector('.hs-track');return{hs:hs,tr:tr,it:[].slice.call(tr.children),mk:[].slice.call(hs.querySelectorAll('.hs-bar b')),W:0}});
+function sizeHs(){HSS.forEach(function(o){if(mob()){o.hs.style.height='';o.W=0;o.tr.style.transform='';return}
+ o.W=Math.max(0,o.tr.scrollWidth-innerWidth);o.hs.style.height=(innerHeight+o.W)+'px'})}
+var tick=false;
+function upd(){tick=false;var vh=innerHeight,vw=innerWidth;
+ hd.classList.toggle('on',scrollY>hero.offsetHeight-80);
+ var cur='';secs.forEach(function(s){if(s.getBoundingClientRect().top<vh*.4)cur=s.dataset.lab});if(lab._c!==cur){lab._c=cur;lab.innerHTML=cur;lab.classList.toggle('has',!!cur)}
+ if(!mob()&&!reduce)leaves.forEach(function(lf){var g=clamp((vh*.95-lf.getBoundingClientRect().top)/(vh*.55));[].forEach.call(lf.children,function(v,i){v.style.setProperty('--p',clamp((g-i*.22)/.56).toFixed(3))})});
+ if(cenv&&!cenv.classList.contains('done')){var zr=cz.getBoundingClientRect(),q=(mob()||reduce)?1:clamp(-zr.top/Math.max(1,cz.offsetHeight-vh));cenv.style.setProperty('--fp',clamp((q-.08)/.3).toFixed(3));cenv.style.setProperty('--lp',clamp((q-.36)/.4).toFixed(3));cenv.style.setProperty('--dp',clamp((q-.76)/.2).toFixed(3));cenv.classList.toggle('fo',q>.25);if(q>=.97)openEnv()}
+ flaps.forEach(function(b){var f=b.querySelector('.flap'),p=reduce?1:clamp((vh*.92-b.getBoundingClientRect().top)/(vh*.5));f.style.setProperty('--p',p.toFixed(3));f.classList.toggle('bk',p<.5)});
+ if(envf&&!env.classList.contains('done')){var p=reduce?1:clamp((vh*.8-env.getBoundingClientRect().top)/(vh*.45));envf.style.setProperty('--p',p.toFixed(3));envf.classList.toggle('bk',p>.5);envf.style.opacity=p>.85?((1-p)/.15).toFixed(3):1;if(p>=1)env.classList.add('done')}
+ HSS.forEach(function(o){if(!(o.W>0))return;var r=o.hs.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;var hp=clamp(-r.top/o.W),n=o.mk.length-1;o.tr.style.transform='translate3d('+(-hp*o.W).toFixed(1)+'px,0,0)';o.hs.style.setProperty('--hp',hp.toFixed(4));
+  o.mk.forEach(function(m,k){m.classList.toggle('on',hp>=k/n-.02)});
+  o.it.forEach(function(s){var x=s.getBoundingClientRect().left;s.style.setProperty('--f',reduce?0:(clamp((x-vw*.5)/(vw*.5))*(s.className.indexOf('kp')<0?1:1-clamp((hp-.55)/.4))).toFixed(3))})})} /* En chiffres : tout est deplie avant la fin du defilement */
+function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
+addEventListener('scroll',req,{passive:true});
+function all(){slope();sizeHs();lh();upd()}
+addEventListener('resize',function(){clearTimeout(all._t);all._t=setTimeout(all,120)});
+all();addEventListener('load',all);
+
+/* --- feuillet de detail d'une etape --- */
+var sheet=D.getElementById('sheet'),sc=D.getElementById('sheetC'),tpl=D.getElementById('steps'),last=null,sw=sheet.querySelector('.sheet-w');
+function axis(){sw.style.setProperty('--ax',-sw.offsetWidth);sw.style.setProperty('--ay',sw.offsetHeight)}axis();addEventListener('resize',axis);
+D.addEventListener('click',function(e){var b=e.target.closest('[data-sheet]');if(b){last=b;var n=tpl.content.querySelector('[data-k="'+b.dataset.sheet+'"]');sc.innerHTML='';sc.appendChild(n.cloneNode(true));sheet.querySelector('.sheet-p').scrollTop=0;axis();sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');B.style.overflow='hidden';setTimeout(function(){sheet.querySelector('.sheet-x').focus()},300);return}
+ if(e.target.closest('[data-close]'))closeSheet()});
+function closeSheet(){if(!sheet.classList.contains('open'))return;sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');B.style.overflow='';if(last)last.focus()}
+})();
+/* aide aux captures de la maquette : ?y=<px> fait defiler apres l'ouverture */
+(function(){var m=location.search.match(/[?&]y=(\d+)/);if(m)setTimeout(function(){document.body.classList.remove('ld');scrollTo(0,+m[1])},+(location.search.match(/[?&]t=(\d+)/)||[0,1800])[1])})();
+/* v4 : la rubrique en cours est soulignee dans l'en-tete */
+(function(){var D=document,links=[].slice.call(D.querySelectorAll('.hd-nav a')),secs=links.map(function(a){return D.querySelector(a.getAttribute('href'))});
+function cur(){var vh=innerHeight,c=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<vh*.4)c=i});links.forEach(function(a,i){if(i===c)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+addEventListener('scroll',cur,{passive:true});addEventListener('resize',cur);cur()})();
+/* v5 : progression de lecture */
+(function(){var D=document,hd=D.getElementById('hd'),t=false;
+function upd(){t=false;var max=D.documentElement.scrollHeight-innerHeight;hd.style.setProperty('--sp',max>0?Math.min(1,Math.max(0,scrollY/max)).toFixed(4):0)}
+addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()})();
+/* telephone : film vertical 9:16 et son apercu (Safari ignore parfois le choix de source par taille d'ecran) */
+(function(){var v=document.querySelector('.vid video');if(!v||!matchMedia('(max-width: 900px)').matches)return;v.poster='../video/poster-9x16.jpg?v=7';var s=v.querySelector('source[media]');if(s&&v.currentSrc.indexOf('9x16')<0)v.src=s.getAttribute('src')})();
+/* Chiffres creuses dans le papier, colores au fond du creux. Lumiere en haut a gauche. Valeurs mesurees sur une image de debossage, en proportion de la taille du chiffre.
+   Canvas a la resolution de l'ecran (les filtres SVG sont flous et decales sur Safari) ; le vrai texte reste dans la page. */
+(function(){
+var SEL='.step-no,.fn,.n50,.ofc-no,.tv,.ouv-v,.big2,.vol-n',DX=.6,DY=.8,PAD=12;
+function rgb(c){return c.match(/[\d.]+/g).slice(0,3).map(Number)}
+function clair(c){return c[0]*.3+c[1]*.59+c[2]*.11>140}
+/* position reelle de chaque caractere (chiffres tabulaires), mesuree hors des transformations 3D */
+function cells(s,t){var p=document.createElement('span'),q=document.createRange(),o=[],j,b;p.style.cssText='position:absolute;left:0;top:0;visibility:hidden;white-space:pre';
+  ['fontFamily','fontSize','fontWeight','letterSpacing','wordSpacing','fontVariantNumeric'].forEach(function(k){p.style[k]=s[k]});
+  p.textContent=t;document.body.appendChild(p);var x0=p.getBoundingClientRect().left;
+  for(j=0;j<t.length;j++){q.setStart(p.firstChild,j);q.setEnd(p.firstChild,j+1);b=q.getBoundingClientRect();o.push([b.left-x0,b.width])}
+  document.body.removeChild(p);return o}
+function setup(el){
+  if(getComputedStyle(el).position==='static')el.style.position='relative';
+  [].slice.call(el.childNodes).forEach(function(n){if(n.nodeType===3&&n.data.trim()){var t=document.createElement('deb-t');el.insertBefore(t,n);t.appendChild(n)}});
+  var c=document.createElement('canvas');c.setAttribute('aria-hidden','true');c.style.cssText='position:absolute;left:-'+PAD+'px;top:-'+PAD+'px;pointer-events:none;max-width:none';
+  var units=[].filter.call(el.children,function(u){return !/[a-zà]/i.test(u.textContent)});
+  if(!units.length)return;
+  function origine(u){var q=document.createElement('span'),x=0,y=0,n=q;q.style.cssText='display:inline-block;width:0;height:0;margin:0;padding:0';
+    u.insertBefore(q,u.firstChild);while(n&&n!==el){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}u.removeChild(q);return [x,y]}
+  function draw(leger){
+    if(!el.offsetWidth)return;
+    var k=leger?1.5:Math.min(3,Math.max(2,window.devicePixelRatio||1)),W=el.offsetWidth+2*PAD,H=el.offsetHeight+2*PAD,w=Math.round(W*k),h=Math.round(H*k),fs=parseFloat(getComputedStyle(el).fontSize)*k;
+    c.width=w;c.height=h;c.style.width=W+'px';c.style.height=H+'px';
+    var g=c.getContext('2d',{willReadFrequently:true});g.scale(k,k);g.textBaseline='alphabetic';
+    units.forEach(function(u){var s=getComputedStyle(u),ls=parseFloat(s.letterSpacing)||0,t=u.textContent,o=origine(u),q=cells(s,t),j;
+      g.font=s.fontWeight+' '+s.fontSize+' '+s.fontFamily;g.fillStyle=s.color;
+      for(j=0;j<t.length;j++)g.fillText(t[j],PAD+o[0]+q[j][0]+(q[j][1]-ls-g.measureText(t[j]).width)/2,PAD+o[1])});
+    var im=g.getImageData(0,0,w,h),d=im.data,A=new Float32Array(w*h),i,x,y,ink=rgb(getComputedStyle(units[0]).color),lt=clair(ink);
+    for(i=0;i<A.length;i++)A[i]=d[4*i+3]/255;
+    function at(x,y){if(x<0||y<0||x>=w-1||y>=h-1)return 0;var X=x|0,Y=y|0,p=x-X,q=y-Y,i=Y*w+X;return (A[i]*(1-p)+A[i+1]*p)*(1-q)+(A[i+w]*(1-p)+A[i+w+1]*p)*q}
+    /* petites tailles : la paroi garde au moins l'epaisseur d'un point d'ecran */
+    var t1=Math.max(2.1,fs*.0116),t2=Math.max(.8,fs*.0035),t3=lt?Math.max(.7,fs*.0025):Math.max(1.25,fs*.0048);
+    function marche(x,y,sg,t,inv){var s=0,W=0,j,e,st=Math.max(.75,t/3);for(j=st*.5;j<t*4;j+=st){e=Math.exp(-j/t);W+=e;s+=e*(inv?1-at(x+sg*j*DX,y+sg*j*DY):at(x+sg*j*DX,y+sg*j*DY))}return s/W}
+    var P=Math.ceil(t1*4),SH=lt?[8,19,24]:[16,37,47],HI=[255,250,240];
+    /* seuls les blocs proches d'un bord sont calcules : le reste est uni, deja dessine */
+    var bw=Math.ceil(w/P),bh=Math.ceil(h/P),M=new Uint8Array(bw*bh),Z=new Uint8Array(bw*bh),X,Y;
+    for(y=0;y<h;y++)for(x=0;x<w;x++){i=(y/P|0)*bw+(x/P|0);a=A[y*w+x];M[i]|=(a>0?1:0)|(a<1?2:0)}
+    for(y=0;y<bh;y++)for(x=0;x<bw;x++){a=0;for(Y=Math.max(0,y-1);Y<=Math.min(bh-1,y+1);Y++)for(X=Math.max(0,x-1);X<=Math.min(bw-1,x+1);X++)a|=M[Y*bw+X];Z[y*bw+x]=a===3}
+    for(y=1;y<h-1;y++)for(x=1;x<w-1;x++){if(!Z[(y/P|0)*bw+(x/P|0)]){x+=P-1-x%P;continue}i=y*w+x;var a=A[i],R=0,G=0,B=0,al=0;
+      if(a<1){ /* papier autour : bord arrondi dans l'ombre, tranche opposee eclairee */
+        var o=.36*marche(x,y,1,t2),l=marche(x,y,-1,t3)*(lt?.66:1);
+        if(l>o){R=HI[0];G=HI[1];B=HI[2];al=Math.min(1,l*2)}else if(o>.004){R=SH[0];G=SH[1];B=SH[2];al=o}
+        if(al<.004)al=0}
+      if(a>0){var s=(lt?.72:.74)*marche(x,y,-1,t1,true),r=ink[0]*(1-s)+SH[0]*s,v=ink[1]*(1-s)+SH[1]*s,b=ink[2]*(1-s)+SH[2]*s,m=a+al*(1-a);
+        R=(r*a+R*al*(1-a))/m;G=(v*a+G*al*(1-a))/m;B=(b*a+B*al*(1-a))/m;al=m}
+      d[4*i]=R;d[4*i+1]=G;d[4*i+2]=B;d[4*i+3]=al*255}
+    g.putImageData(im,0,0);}
+  /* compteur qui defile : dessin leger, puis pleine finesse a l'arret */
+  var fin,mo=new MutationObserver(function(){draw(true);mo.takeRecords();clearTimeout(fin);fin=setTimeout(function(){draw();mo.takeRecords()},120)});
+  el.appendChild(c);draw();
+  units.forEach(function(u){u.style.webkitTextFillColor='transparent';mo.observe(u,{childList:true,characterData:true,subtree:true})});
+  if(window.ResizeObserver)new ResizeObserver(function(){draw();mo.takeRecords()}).observe(el)}
+(document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){[].forEach.call(document.querySelectorAll(SEL),function(el){try{setup(el)}catch(e){console.error('creux',e)}})});
+})();
+/* Video : gros bouton play ; disparait pendant la lecture, revient a la pause ou a la fin */
+(function(){var v=document.querySelector('.vid video');if(!v)return;var box=v.parentNode,b=document.createElement('button');
+b.type='button';b.className='vplay';b.setAttribute('aria-label','Lire la vidéo');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg>';
+v.controls=false; /* barre de lecture cachee tant que la video n'est pas lancee, et de nouveau a la fin */
+b.onclick=function(){v.play()};box.appendChild(b);
+v.addEventListener('play',function(){v.controls=true;box.classList.add('on')});
+v.addEventListener('pause',function(){box.classList.remove('on')});
+v.addEventListener('ended',function(){v.controls=false;box.classList.remove('on')})})();
+</script><script>(function(){
+var GEO={"Auvergne-Rhône-Alpes":{"01":"Ain","03":"Allier","07":"Ardèche","15":"Cantal","26":"Drôme","38":"Isère","42":"Loire","43":"Haute-Loire","63":"Puy-de-Dôme","69":"Rhône","73":"Savoie","74":"Haute-Savoie"},"Bourgogne-Franche-Comté":{"21":"Côte-d'Or","25":"Doubs","39":"Jura","58":"Nièvre","70":"Haute-Saône","71":"Saône-et-Loire","89":"Yonne","90":"Territoire de Belfort"},"Bretagne":{"22":"Côtes-d'Armor","29":"Finistère","35":"Ille-et-Vilaine","56":"Morbihan"},"Centre-Val de Loire":{"18":"Cher","28":"Eure-et-Loir","36":"Indre","37":"Indre-et-Loire","41":"Loir-et-Cher","45":"Loiret"},"Corse":{"2A":"Corse-du-Sud","2B":"Haute-Corse"},"Grand Est":{"08":"Ardennes","10":"Aube","51":"Marne","52":"Haute-Marne","54":"Meurthe-et-Moselle","55":"Meuse","57":"Moselle","67":"Bas-Rhin","68":"Haut-Rhin","88":"Vosges"},"Hauts-de-France":{"02":"Aisne","59":"Nord","60":"Oise","62":"Pas-de-Calais","80":"Somme"},"Île-de-France":{"75":"Paris","77":"Seine-et-Marne","78":"Yvelines","91":"Essonne","92":"Hauts-de-Seine","93":"Seine-Saint-Denis","94":"Val-de-Marne","95":"Val-d'Oise"},"Normandie":{"14":"Calvados","27":"Eure","50":"Manche","61":"Orne","76":"Seine-Maritime"},"Nouvelle-Aquitaine":{"16":"Charente","17":"Charente-Maritime","19":"Corrèze","23":"Creuse","24":"Dordogne","33":"Gironde","40":"Landes","47":"Lot-et-Garonne","64":"Pyrénées-Atlantiques","79":"Deux-Sèvres","86":"Vienne","87":"Haute-Vienne"},"Occitanie":{"09":"Ariège","11":"Aude","12":"Aveyron","30":"Gard","31":"Haute-Garonne","32":"Gers","34":"Hérault","46":"Lot","48":"Lozère","65":"Hautes-Pyrénées","66":"Pyrénées-Orientales","81":"Tarn","82":"Tarn-et-Garonne"},"Pays de la Loire":{"44":"Loire-Atlantique","49":"Maine-et-Loire","53":"Mayenne","72":"Sarthe","85":"Vendée"},"Provence-Alpes-Côte d'Azur":{"04":"Alpes-de-Haute-Provence","05":"Hautes-Alpes","06":"Alpes-Maritimes","13":"Bouches-du-Rhône","83":"Var","84":"Vaucluse"},"Outre-mer":{"971":"Guadeloupe","972":"Martinique","973":"Guyane","974":"La Réunion","976":"Mayotte"}},DATA_URL='../marches.json',PAGE=20;
+var v=document.getElementById('v-marches');if(!v)return;
+function $(s){return v.querySelector(s)}
+var ACT=[['Maçonnerie','maconner'],['Gros œuvre','gros oeuvre|gros-oeuvre|beton arme'],['Démolition','demoli|deconstruct'],['Terrassement','terrassement|excavation|deblai|remblai'],['Voirie et réseaux divers','voirie|vrd |reseaux divers|chaussee|trottoir'],['Charpente','charpent'],['Couverture','couverture|toiture|zinguerie|tuile|ardoise'],['Étanchéité','etancheit'],['Menuiserie','menuiser|huisserie|fenetre|ouvrants'],['Plomberie','plomber|sanitaire'],['Chauffage','chauffage|chaufferie|chaudiere'],['Ventilation','ventilation|vmc |desenfumage'],['Climatisation','climatisation|climatiseur|refroidissement'],['Électricité','electric|courant fort|courant faible'],['Isolation','isolation|isolant'],['Plâtrerie','platre|platrerie|cloison|faux plafond'],['Peinture','peinture|ravalement'],['Revêtements de sols et murs','revetement|carrelage|faience|parquet|sol souple'],['Rénovation','renovation|rehabilitation|restructuration|requalification'],['Construction neuve','construction|neuf |neuve|edification'],['Aménagement intérieur','amenagement interieur|amenagement des locaux|agencement'],['Tous corps d’état','tous corps|tce |corps d etat']];
+var CPVF={'450':'Travaux de construction','451':'Préparation de chantier','452':'Construction et génie civil','453':'Équipement du bâtiment','454':'Parachèvement de bâtiment'};
+var S={q:'',acts:{},reg:'',dep:'',sort:'ech',shown:PAGE},DB=null,LOADING=false,LASTFOCUS=null;
+function norm(s){return (s==null?'':String(s)).toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ')+' '}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function parseDL(s){if(!s)return null;var m=/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(s);if(!m)return null;var hasT=m[4]!=null;return{d:new Date(+m[1],+m[2]-1,+m[3],hasT?+m[4]:23,hasT?+m[5]:59),t:hasT&&!(m[4]==='00'&&m[5]==='00')}}
+function fmtD(s){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?m[3]+'/'+m[2]+'/'+m[1]:null}
+function fmtDL(it){var p=it._dl;if(!p)return null;var s=fmtD(it.date_limite);return p.t?s+' à '+String(p.d.getHours()).padStart(2,'0')+'h'+String(p.d.getMinutes()).padStart(2,'0'):s}
+function fmtEur(n){return n==null?null:n.toLocaleString('fr-FR')+' €'}
+function fmtStamp(s){if(!s)return null;var d=new Date(s);if(isNaN(d))return null;return d.toLocaleDateString('fr-FR')+' à '+String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0')}
+function status(it,now){if(!it._dl)return'inconnu';return it._dl.d>=now?'ouvert':'clos'}
+function daysLeft(it,now){return Math.ceil((it._dl.d-now)/864e5)}
+var TYPES={travaux:'Travaux',services:'Services',fournitures:'Fournitures'};
+function prep(items){items=items.filter(function(it){return it.type_marche==='travaux'&&/^45\d{6}$/.test(it.cpv||'')&&it.cpv.slice(0,3)!=='455'});items.forEach(function(it){it._dl=parseDL(it.date_limite);it._act=norm([it.titre,(it.descripteurs||[]).join(' '),(it.lots||[]).map(function(l){return l.intitule}).join(' ')].join(' '));it._hay=norm([it.titre,it.acheteur,it.ref,it.cpv,it.lieu,(it.descripteurs||[]).join(' '),it.description,(it.lots||[]).map(function(l){return l.intitule}).join(' '),(it.regions||[]).join(' ')].join(' '))});return items}
+function matches(it,now,o){
+ if(status(it,now)==='clos')return false;
+ if(S.q){var toks=norm(S.q).trim().split(/ +/);for(var i=0;i<toks.length;i++)if(toks[i]&&it._hay.indexOf(toks[i])<0)return false}
+ var ak=Object.keys(S.acts).filter(function(k){return S.acts[k]});
+ if(ak.length&&!ak.some(function(k){return new RegExp(ACT[k][1]).test(it._act)}))return false;
+ if(S.dep){if(!(it.departements||[]).length){o.noloc++;return false}if(it.departements.indexOf(S.dep)<0)return false}
+ else if(S.reg){if(!(it.regions||[]).length){o.noloc++;return false}if(it.regions.indexOf(S.reg)<0)return false}
+ return true}
+function sorted(list){var k=S.sort;return list.slice().sort(function(a,b){if(k==='pub')return(b.date_publication||'').localeCompare(a.date_publication||'');var A=a._dl?a._dl.d.getTime():9e15,B=b._dl?b._dl.d.getTime():9e15;return A-B})}
+function dd(label,val,na,cls){var ok=val!=null&&val!=='';return'<div'+(cls?' class="'+cls+'"':'')+'><dt>'+esc(label)+'</dt><dd'+(ok?'':' class="na"')+'>'+(ok?esc(val):esc(na||'Non communiqué'))+'</dd></div>'}
+function cpvTxt(it){return it.cpv?it.cpv+' · '+(CPVF[it.cpv.slice(0,3)]||''):null}
+function badge(it,now){var s=status(it,now);if(s==='inconnu')return'<span class="mk-badge unk">Date limite non communiquée</span>';if(s==='clos')return'<span class="mk-badge clo">Clôturé</span>';var n=daysLeft(it,now);return'<span class="mk-badge'+(n<=7?' urg':'')+'">'+(n<=0?'Dernier jour':n===1?'Demain':'J-'+n)+'</span>'}
+function card(it,now){
+ var nat=(it.descripteurs||[]).slice(0,3).join(' · ')||null;
+ return'<li class="mk-it"><div><h3><button type="button" class="mk-tt" data-id="'+esc(it.id)+'">'+esc(it.titre)+'</button></h3><p class="mk-by">'+(it.acheteur?esc(it.acheteur):'<span style="font-style:italic">Acheteur non communiqué</span>')+'</p><dl class="mk-dl">'+
+  dd('Localisation',it.lieu)+dd('Nature des travaux',nat)+dd('Code CPV',cpvTxt(it))+dd('Publication',fmtD(it.date_publication))+dd('Date limite',fmtDL(it),'Non communiquée','dl-lim')+dd('Montant estimé',fmtEur(it.montant))+dd('Source',it.source)+dd('Référence',it.ref)+'</dl></div>'+
+  '<div class="mk-side">'+badge(it,now)+'<button type="button" class="mk-more" data-id="'+esc(it.id)+'">Voir le détail <span aria-hidden="true">→</span></button></div></li>'}
+function sources(){var ul=$('#mkSrcL'),src=(DB&&DB.meta&&DB.meta.sources)||[{id:'boamp',name:'BOAMP',status:'non_connecte'},{id:'ted',name:'TED (portail européen)',status:'non_connecte'},{id:'place',name:'PLACE',status:'non_connecte'},{id:'aws',name:'AWS-Achat',status:'non_connecte'},{id:'ms',name:'Marchés sécurisés',status:'non_connecte'},{id:'emp',name:'e-marchespublics',status:'non_connecte'}];
+ ul.innerHTML=src.map(function(s){var ok=s.status==='actif';var t=ok?('Actif · '+(s.count||0)+' avis'+(s.last_success?' · maj '+fmtStamp(s.last_success):'')):s.status==='erreur'?'Erreur de collecte':'Non intégrée';return'<li class="'+(ok?'ok':'')+'"><span>'+esc(s.name)+'</span><span>'+esc(t)+'</span></li>'}).join('')}
+function empty(h,p,btn){return'<div class="mk-empty"><h3>'+h+'</h3><p>'+p+'</p>'+(btn||'')+'</div>'}
+function render(){
+ var res=$('#mkRes'),ct=$('#mkCt'),meta=$('#mkMeta');
+ if(LOADING){ct.textContent='Chargement des marchés…';res.innerHTML='';return}
+ if(DB===false){ct.textContent='Marchés indisponibles';meta.textContent='';res.innerHTML=empty('Impossible de charger les marchés','Les données n’ont pas pu être récupérées. Vérifiez votre connexion puis réessayez.','<button type="button" class="mk-loadmore" id="mkRetry" style="margin:0">Réessayer</button>');return}
+ var m=DB.meta||{},items=DB.items;
+ $('#mkTest').innerHTML=m.test?'<p class="mk-test">Jeu de données de test : ces annonces ne sont pas réelles.</p>':'';
+ meta.textContent=m.generated_at?('Dernière actualisation : '+fmtStamp(m.generated_at)+' · Source : BOAMP (données ouvertes DILA)'):'';
+ if(!items.length){ct.innerHTML='Aucun marché de travaux chargé';res.innerHTML=empty('Aucun marché de travaux chargé pour le moment','Cette page affiche uniquement des marchés publics de travaux dont la nature et le CPV principal sont confirmés. Aucune annonce n’est affichée tant que ces données réelles ne sont pas chargées.');sources();return}
+ var now=new Date(),o={noloc:0},list=sorted(items.filter(function(it){return matches(it,now,o)})),n=list.length;
+ ct.innerHTML='<b>'+n.toLocaleString('fr-FR')+'</b> marché'+(n>1?'s':'')+' en cours';
+ if(!n){res.innerHTML=empty('Aucun marché ne correspond à votre recherche','Élargissez la zone, retirez un filtre ou essayez d’autres mots-clés.','<button type="button" class="mk-loadmore" id="mkRst2" style="margin:0">Réinitialiser les filtres</button>')}
+ else{var html='<ul class="mk-list">'+list.slice(0,S.shown).map(function(it){return card(it,now)}).join('')+'</ul>';if(n>S.shown)html+='<button type="button" class="mk-loadmore" id="mkMore">Afficher '+Math.min(PAGE,n-S.shown)+' marchés de plus ('+(n-S.shown)+' restants)</button>';res.innerHTML=html}
+ var hints=[];if(o.noloc)hints.push(o.noloc+' sans localisation communiquée');
+ if(hints.length)res.insertAdjacentHTML('beforeend','<p class="mk-hint">Non affichés car l’information filtrée n’est pas communiquée : '+hints.join(', ')+'.</p>');
+ sources()}
+function load(){if(DB||LOADING)return;LOADING=true;render();
+ fetch(DATA_URL,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){if(!j||!Array.isArray(j.items))throw new Error('format');DB={meta:j.meta||{},items:prep(j.items)};LOADING=false;render()}).catch(function(){DB=false;LOADING=false;render()})}
+/* filtres */
+function fillGeo(){var r=$('#mkReg'),d=$('#mkDep');Object.keys(GEO).forEach(function(k){r.insertAdjacentHTML('beforeend','<option value="'+esc(k)+'">'+esc(k)+'</option>')});fillDeps()}
+function fillDeps(){var d=$('#mkDep'),cur=S.dep;d.innerHTML='<option value="">Tous</option>';var regs=S.reg?[S.reg]:Object.keys(GEO);regs.forEach(function(r){var o='';Object.keys(GEO[r]).sort().forEach(function(c){o+='<option value="'+c+'">'+c+' · '+esc(GEO[r][c])+'</option>'});if(S.reg)d.insertAdjacentHTML('beforeend',o);else d.insertAdjacentHTML('beforeend','<optgroup label="'+esc(r)+'">'+o+'</optgroup>')});d.value=cur&&d.querySelector('option[value="'+cur+'"]')?cur:'';S.dep=d.value}
+function fillChips(){$('#mkCh').innerHTML=ACT.map(function(a,i){return'<button type="button" data-a="'+i+'" aria-pressed="false">'+esc(a[0])+'</button>'}).join('')}
+function sync(){S.shown=PAGE;render()}
+function reset(){S={q:'',acts:{},reg:'',dep:'',sort:S.sort,shown:PAGE};$('#mkQ').value='';$('#mkReg').value='';fillDeps();[].forEach.call(v.querySelectorAll('#mkCh button'),function(b){b.setAttribute('aria-pressed','false')});render()}
+/* fiche */
+function fiche(id){var it=DB&&DB.items.filter(function(x){return x.id===id})[0];if(!it)return;var now=new Date(),s=status(it,now);
+ var lots=(it.lots||[]).length?'<ul>'+it.lots.map(function(l){return'<li>'+(l.num?'Lot '+esc(l.num)+' · ':'')+esc(l.intitule||'Intitulé non communiqué')+(l.montant!=null?' · '+fmtEur(l.montant):'')+'</li>'}).join('')+'</ul>':'<p class="t" style="font-style:italic">Lots non communiqués par la source. Consultez l’avis original.</p>';
+ var docs=(it.documents||[]).length?'<ul>'+it.documents.map(function(d){return'<li><a href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">'+esc(d.label||'Document')+' ↗</a></li>'}).join('')+'</ul>':'<p class="t" style="font-style:italic">Aucun document directement référencé. Le dossier de consultation se télécharge depuis l’avis ou le profil acheteur.</p>';
+ var nat=(it.descripteurs||[]).join(' · ')||null;
+ var h='<p class="ey">Marché public · '+esc(it.source||'')+'</p><h3 id="mkDt">'+esc(it.titre)+'</h3><p class="mk-by">'+(it.acheteur?esc(it.acheteur):'Acheteur non communiqué')+'</p>'+badge(it,now)+
+ '<dl class="mk-dl">'+dd('Référence',it.ref)+dd('Localisation',it.lieu)+dd('Nature des travaux',nat)+dd('Code CPV principal',cpvTxt(it))+dd('Date de publication',fmtD(it.date_publication))+dd('Date limite de remise des offres',fmtDL(it),'Non communiquée','dl-lim')+dd('Montant estimé',fmtEur(it.montant))+dd('Dernière actualisation',fmtStamp(it.maj))+'</dl>'+
+ (it.description?'<h4>Description</h4><p class="t">'+esc(it.description)+(it.description.length>=699?'… <i>(extrait : voir l’avis original)</i>':'')+'</p>':'')+'<h4>Lots</h4>'+lots+'<h4>Modalités de candidature et documents</h4>'+(it.modalites?'<p class="t">'+esc(it.modalites)+(it.modalites.length>=699?'…':'')+'</p>':'<p class="t" style="margin-bottom:10px">Les modalités de candidature figurent dans l’avis original.</p>')+docs;
+ var a='<div class="mk-acts">';
+ if(it.url_profil)a+='<a class="mk-btn pr" href="'+esc(it.url_profil)+'" target="_blank" rel="noopener noreferrer"><span>Accéder à la consultation sur le profil acheteur</span><span aria-hidden="true">↗</span></a>';
+ if(it.url_avis)a+='<a class="mk-btn'+(it.url_profil?'':' pr')+'" href="'+esc(it.url_avis)+'" target="_blank" rel="noopener noreferrer"><span>Consulter l’avis original sur '+esc(it.source||'la source')+'</span><span aria-hidden="true">↗</span></a>';
+ if(!it.url_profil&&!it.url_avis)a+='<p class="t" style="font-style:italic">Lien vers la source non communiqué.</p>';
+ a+='</div>';
+ var help='<div class="mk-help"><p>Nous préparons votre réponse, de l’analyse du dossier au dépôt. Sans engagement : un rappel de 20 minutes pour évaluer ce marché avec vous.</p><button type="button" class="mk-btn" data-help="'+esc(it.id)+'"><span>Besoin d’aide pour répondre à ce marché ?</span><span aria-hidden="true">→</span></button></div>';
+ $('#mkD').innerHTML=h+a+help+(s==='clos'?'':'');
+ var ov=$('#mkOv');LASTFOCUS=document.activeElement;ov.classList.add('open');ov.setAttribute('aria-hidden','false');setTimeout(function(){$('#mkPn').scrollTop=0;$('#mkX').focus()},30)}
+function closeFiche(){var ov=$('#mkOv');if(!ov.classList.contains('open'))return;ov.classList.remove('open');ov.setAttribute('aria-hidden','true');if(LASTFOCUS&&LASTFOCUS.focus)try{LASTFOCUS.focus()}catch(e){}}
+function help(id){var it=DB.items.filter(function(x){return x.id===id})[0];if(!it)return;window.__arkoAo=it.id;window.__arkoAoTitre=it.titre;var el=document.getElementById('ctRef');if(el){el.hidden=false;el.innerHTML='Demande liée au marché <b>'+esc(it.ref||it.id)+'</b> · '+esc(it.titre)+(it.acheteur?' ('+esc(it.acheteur)+')':'')}closeFiche();if(window.arkoToForm)window.arkoToForm();else location.hash='#contact'}
+/* événements */
+$('#mkF').addEventListener('submit',function(e){e.preventDefault();S.q=$('#mkQ').value;sync()});
+$('#mkQ').addEventListener('input',function(){S.q=this.value;sync()});
+$('#mkCh').addEventListener('click',function(e){var b=e.target.closest('button[data-a]');if(!b)return;var i=b.getAttribute('data-a');S.acts[i]=!S.acts[i];b.setAttribute('aria-pressed',!!S.acts[i]);sync()});
+$('#mkReg').addEventListener('change',function(){S.reg=this.value;S.dep='';fillDeps();sync()});
+$('#mkDep').addEventListener('change',function(){S.dep=this.value;if(S.dep&&!S.reg){for(var r in GEO)if(GEO[r][S.dep]){S.reg=r;$('#mkReg').value=r;fillDeps();$('#mkDep').value=S.dep;break}}sync()});
+$('#mkSort').addEventListener('change',function(){S.sort=this.value;sync()});$('#mkRst').addEventListener('click',reset);
+v.addEventListener('click',function(e){var t=e.target;
+ if(t.closest('#mkRst2'))return reset();if(t.closest('#mkRetry')){DB=null;return load()}
+ if(t.closest('#mkMore')){S.shown+=PAGE;return render()}
+ var m=t.closest('.mk-more,.mk-tt');if(m)return fiche(m.getAttribute('data-id'));
+ var h=t.closest('[data-help]');if(h)return help(h.getAttribute('data-help'));
+ if(t.id==='mkOv'||t.closest('#mkX'))closeFiche()});
+addEventListener('keydown',function(e){if(e.key==='Escape')closeFiche()});
+function route(){var on=location.hash==='#marches';if(on){document.title='Marchés publics en cours · ARKOO';load()}else if(document.title.indexOf('Marchés publics en cours')===0){document.title=window.__T||'ARKOO'}if(!on)closeFiche()}
+fillGeo();fillChips();sources();load();
+})();
+</script><script>
+(function(){
+  var API='https://arko-prospection.vercel.app/api/public',M=document.getElementById('rp'),C=document.getElementById('rpC'),T=document.getElementById('rpT'),S=document.getElementById('rpS'),
+      ao=null,jours={},ks=[],jour=null,h=null,page=0,saisie={};
+  function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function tz(d,o){o.timeZone='Europe/Paris';return new Date(d).toLocaleString('fr-FR',o)}
+  function hh(d){return tz(d,{hour:'2-digit',minute:'2-digit'})}
+  // Week-ends et jours fériés de métropole ; Pâques par la formule de Gauss, valable jusqu'en 2099
+  function chome(c){var p=tz(c,{year:'numeric',month:'2-digit',day:'2-digit'}).split('/'),a=+p[2],j=Date.UTC(a,p[1]-1,+p[0]),w=new Date(j).getUTCDay(),
+    d=(19*(a%19)+24)%30,x=(2*(a%4)+4*(a%7)+6*d+5)%7,n=(j-Date.UTC(a,2,22+d+x-(x===6&&d>27?7:0)))/864e5;
+    return w===0||w===6||n===1||n===39||n===50||/^(01\/01|01\/05|08\/05|14\/07|15\/08|01\/11|11\/11|25\/12)$/.test(p[0]+'/'+p[1])}
+  function ouvrir(id){ao=id||null;jour=null;h=null;page=0;saisie={};T.textContent='Être rappelé';S.hidden=false;M.classList.add('on');document.body.style.overflow='hidden';
+    C.innerHTML='<p class="s">Chargement des disponibilités…</p>';
+    fetch(API+'/creneaux').then(function(r){return r.json()}).then(function(d){document.getElementById('rpD').textContent=d.duree;jours={};
+      d.creneaux.forEach(function(c){if(chome(c))return;var k=tz(c,{year:'numeric',month:'2-digit',day:'2-digit'});(jours[k]=jours[k]||[]).push(c)});ks=Object.keys(jours);rendre()})
+    .catch(function(){C.innerHTML='<p class="er">Les disponibilités sont momentanément indisponibles. Écrivez-nous : nous vous rappellerons rapidement.</p>'})}
+  function fermer(){M.classList.remove('on');document.body.style.overflow=''}
+  function sauver(){var f=document.getElementById('rpF');if(f)Array.prototype.forEach.call(f.elements,function(x){if(x.name)saisie[x.name]=x.type==='checkbox'?x.checked:x.value})}
+  function restaurer(){var f=document.getElementById('rpF');if(f)Array.prototype.forEach.call(f.elements,function(x){if(x.name in saisie){if(x.type==='checkbox')x.checked=saisie[x.name];else x.value=saisie[x.name]}})}
+  function rendre(){if(!ks.length){C.innerHTML='<p class="er">Aucun créneau disponible pour le moment.</p>';return}
+    if(!jour)jour=ks[0];var vis=ks.slice(page*5,page*5+5),t='';
+    if(ao&&window.__arkoAoTitre)t+='<div class="ao">Demande liée au marché : '+e(window.__arkoAoTitre)+'</div>';
+    t+='<div class="l">Jour</div><div class="js"><button type="button" class="fl" data-p="-1" aria-label="Jours précédents"'+(page?'':' disabled')+'>‹</button><div class="jr">'
+     +vis.map(function(k){var c=jours[k][0];return '<button type="button" class="j" data-j="'+k+'" aria-pressed="'+(k===jour)+'"><small>'+e(tz(c,{weekday:'short'}).replace('.',''))+'</small><b>'+e(tz(c,{day:'numeric'}))+'</b><small>'+e(tz(c,{month:'short'}).replace('.',''))+'</small></button>'}).join('')
+     +'</div><button type="button" class="fl" data-p="1" aria-label="Jours suivants"'+((page+1)*5<ks.length?'':' disabled')+'>›</button></div>';
+    var matin=jours[jour].filter(function(c){return +hh(c).slice(0,2)<12}),am=jours[jour].filter(function(c){return +hh(c).slice(0,2)>=12});
+    t+='<div class="l">Heure</div>';
+    [['Matin',matin],['Après-midi',am]].forEach(function(g){if(g[1].length)t+='<div class="p">'+g[0]+'</div><div class="hs">'+g[1].map(function(c){return '<button type="button" data-h="'+c+'" aria-pressed="'+(c===h)+'">'+e(hh(c))+'</button>'}).join('')+'</div>'});
+    t+='<form id="rpF" style="margin-top:18px"><input name="nom" placeholder="Nom et prénom" required autocomplete="name"><input name="telephone" placeholder="Téléphone" required autocomplete="tel" inputmode="tel">'
+     +'<input name="email" type="email" placeholder="Email (facultatif)" autocomplete="email"><input name="entreprise" placeholder="Entreprise (facultatif)" autocomplete="organization">'
+     +'<textarea name="message" placeholder="Votre besoin en quelques mots (facultatif)"></textarea><input class="pg" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">'
+     +'<label class="ok"><input type="checkbox" name="consentement" required> J’accepte qu’ARKOO utilise ces informations pour me rappeler. Elles ne sont utilisées pour rien d’autre.</label>'
+     +'<p class="er" id="rpE" hidden></p><button class="go" type="submit"'+(h?'':' disabled')+'>'+(h?'Confirmer le '+e(tz(h,{weekday:'long',day:'numeric',month:'long'}))+' à '+e(hh(h)):'Choisissez une heure')+'</button></form>';
+    sauver();C.innerHTML=t;restaurer()}
+  C.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;
+    if(b.dataset.p){page+= +b.dataset.p;rendre()}else if(b.dataset.j){jour=b.dataset.j;h=null;rendre()}else if(b.dataset.h){h=b.dataset.h;rendre()}});
+  C.addEventListener('submit',function(ev){ev.preventDefault();var f=ev.target,d={creneau:h,ao_id:ao,consentement:f.consentement.checked},er=document.getElementById('rpE'),go=f.querySelector('.go');
+    ['nom','telephone','email','entreprise','message','site_web'].forEach(function(k){d[k]=f[k].value});go.disabled=true;er.hidden=true;
+    fetch(API+'/rappel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+    .then(function(r){if(!r.ok)throw new Error(r.j.detail||'Erreur');saisie={};T.textContent='C’est noté';S.hidden=true;
+      C.innerHTML='<div class="fin"><svg aria-hidden="true" width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="#8F3628" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="26" r="23"/><path d="M15 27l7.5 7.5L37 19"/></svg><div><p>Nous vous appellerons le <b>'+e(tz(r.j.creneau,{weekday:'long',day:'numeric',month:'long'}))+' à '+e(hh(r.j.creneau))+'</b>.</p><p class="s" style="margin:0">À très vite,<br>L’équipe ARKOO</p></div></div>'})
+    .catch(function(x){er.textContent=x.message;er.hidden=false;go.disabled=false;if(/réservé/.test(x.message))ouvrir(ao)})});
+  M.addEventListener('click',function(ev){if(ev.target===M||ev.target.hasAttribute('data-rp-x'))fermer()});
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&M.classList.contains('on'))fermer()});
+  document.addEventListener('click',function(ev){var a=ev.target.closest('a[data-rappel]');if(a){ev.preventDefault();ouvrir(window.__arkoAo)}});
+  window.arkoRappel=ouvrir;
+})();
+</script><script>(function(){var f=document.getElementById("ctcF"),m=document.getElementById("ctcM");if(!f)return;f.addEventListener("submit",function(ev){ev.preventDefault();m.className="ctc-m";var d={};Array.prototype.forEach.call(f.elements,function(x){if(x.name)d[x.name]=x.type==="checkbox"?x.checked:x.value.trim()});if(!d.nom||!d.email||!d.message){m.className="ctc-m er";m.textContent="Merci d’indiquer votre nom, votre e-mail et votre message.";return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){m.className="ctc-m er";m.textContent="Adresse e-mail invalide.";return}if(!d.consentement){m.className="ctc-m er";m.textContent="Merci de cocher la case d’accord.";return}var b=f.querySelector("button");b.disabled=true;m.textContent="Envoi…";fetch("https://formsubmit.co/ajax/contact@arkoo.fr",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({Nom:d.nom,Entreprise:d.entreprise,email:d.email,"Téléphone":d.telephone,Message:d.message,Consentement:"Oui",_subject:"Message du site arkoo.fr : "+d.nom,_template:"table",_honey:d.site_web})}).then(function(r){return r.json()}).then(function(j){if(String(j.success)!=="true")throw 0;f.reset();m.className="ctc-m ok";m.textContent="Merci, votre message a bien été envoyé. Nous vous répondons rapidement."}).catch(function(){m.className="ctc-m er";m.textContent="L’envoi a échoué. Écrivez-nous à contact@arkoo.fr."}).then(function(){b.disabled=false})})})();</script></body></html>
