@@ -3,12 +3,13 @@ URL = "https://arko-prospection.vercel.app/api/marches/nouveaux"
 tok = os.environ["ARKONNECT_TOKEN"]
 old_f, new_f = sys.argv[1], sys.argv[2]
 try:
-    old = {m["id"] for m in json.load(open(old_f))["items"]}
+    # le numero de procedure evite de notifier deux fois un marche vu sur TED puis au BOAMP
+    old = {v for m in json.load(open(old_f))["items"] for v in (m["id"], m.get("procedure")) if v}
 except Exception as e:
     sys.exit("ancien marches.json illisible, envoi annule: %s" % type(e).__name__)
 today = datetime.date.today().isoformat()
 sel = [m for m in json.load(open(new_f))["items"]
-       if m["id"] not in old
+       if m["id"] not in old and m.get("procedure") not in old
        and set(m.get("regions") or []) & {"Normandie", "Île-de-France"}
        and m.get("date_limite") and m["date_limite"][:10] >= today]
 def post(ms):

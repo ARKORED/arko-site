@@ -7,6 +7,8 @@ Source : jeu de données « BOAMP » (Licence Ouverte / Open Licence Etalab), ex
 API Opendatasoft par la DILA.
   https://www.data.gouv.fr/datasets/api-boamp
   https://boamp-datadila.opendatasoft.com/explore/dataset/boamp/api/
+Complément : TED, le journal officiel européen (API publique, sans compte, réutilisation autorisée avec mention
+de la source). Un avis déjà présent au BOAMP n'est jamais repris de TED : même numéro de procédure européen.
 
 Principes :
   - aucune donnée inventée : un champ absent reste null et la page affiche « Non communiqué » ;
@@ -75,12 +77,12 @@ def clean(s):
 # minutes (erreur 500/502/503). On patiente jusqu'à ~16 min au total avant d'abandonner.
 RETRY_DELAYS = [5, 15, 30, 60, 120, 180, 240, 300]
 
-def http_json(url, timeout=60, delays=None):
+def http_json(url, timeout=60, delays=None, corps=None):
     delays = RETRY_DELAYS if delays is None else delays
     last = None
     for i in range(len(delays) + 1):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+            req = urllib.request.Request(url, corps, {"User-Agent": UA, "Accept": "application/json", "Content-Type": "application/json"})
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
@@ -256,11 +258,12 @@ def _d(v):
 def extract_eforms(don):
     """Champs lisibles dans un avis eForms. Liste blanche de chemins : rien n'est déduit.
     Toute structure inattendue donne des champs vides, jamais une erreur."""
-    out = {"description": None, "profil": None, "montant": None, "lots": [], "docs": [], "modalites": None, "cpv": None, "cn": None}
+    out = {"description": None, "profil": None, "montant": None, "lots": [], "docs": [], "modalites": None, "cpv": None, "cn": None, "procedure": None}
     try:
         r = eforms_root(don)
         if not r:
             return out
+        out["procedure"] = _txt(r.get("cbc:ContractFolderID"))
         pp = _d(r.get("cac:ProcurementProject"))
         cp = _txt(_d(pp.get("cac:MainCommodityClassification")).get("cbc:ItemClassificationCode"))
         if cp and re.fullmatch(r"\d{8}", cp):
@@ -304,7 +307,7 @@ def extract_eforms(don):
         out["lots"] = out["lots"][:60]
         out["docs"] = out["docs"][:10]
     except Exception:
-        return {"description": None, "profil": None, "montant": None, "lots": [], "docs": [], "modalites": None, "cpv": None, "cn": None}
+        return {"description": None, "profil": None, "montant": None, "lots": [], "docs": [], "modalites": None, "cpv": None, "cn": None, "procedure": None}
     return out
 
 
@@ -494,6 +497,7 @@ def normalize(rec, m, fetched_at):
         "url_avis": clean(g("url")),
         "cpv": ef["cpv"] or legacy_cpv(don),
         "_cn": ef["cn"],
+        "procedure": ef["procedure"],
         "url_profil": profil,
         "maj": fetched_at,
         "vu": fetched_at,
@@ -509,6 +513,125 @@ def is_open(it, ref=None):
         return None  # inconnu : ne jamais afficher comme « ouvert »
     d = dt.datetime.strptime(dl[:16] if "T" in dl else dl[:10] + "T23:59", "%Y-%m-%dT%H:%M").replace(tzinfo=dt.timezone.utc)
     return d >= ref
+
+# ------------------------------------------------------------------ TED (journal officiel européen)
+TED_API = os.environ.get("ARKO_TED_API", "https://api.ted.europa.eu/v3/notices/search")
+TED_CHAMPS = ["publication-number", "publication-date", "title-proc", "description-proc", "buyer-name", "procedure-identifier",
+              "contract-nature-main-proc", "main-classification-proc", "classification-cpv", "estimated-value-proc", "estimated-value-cur-proc",
+              "deadline-receipt-tender-date-lot", "deadline-receipt-tender-time-lot", "deadline-receipt-request-date-lot", "deadline-receipt-request-time-lot",
+              "place-of-performance-subdiv-proc", "place-of-performance-subdiv-lot", "place-of-performance-post-code-proc", "place-of-performance-post-code-lot",
+              "document-url-lot", "internal-identifier-proc", "identifier-lot", "title-lot", "estimated-value-lot", "estimated-value-cur-lot"]
+# Codes européens NUTS 3 -> département
+NUTS3 = dict(x.split(":") for x in (
+    "FR101:75 FR102:77 FR103:78 FR104:91 FR105:92 FR106:93 FR107:94 FR108:95 FRB01:18 FRB02:28 FRB03:36 FRB04:37 FRB05:41 FRB06:45 "
+    "FRC11:21 FRC12:58 FRC13:71 FRC14:89 FRC21:25 FRC22:39 FRC23:70 FRC24:90 FRD11:14 FRD12:50 FRD13:61 FRD21:27 FRD22:76 "
+    "FRE11:59 FRE12:62 FRE21:02 FRE22:60 FRE23:80 FRF11:67 FRF12:68 FRF21:08 FRF22:10 FRF23:51 FRF24:52 FRF31:54 FRF32:55 FRF33:57 FRF34:88 "
+    "FRG01:44 FRG02:49 FRG03:53 FRG04:72 FRG05:85 FRH01:22 FRH02:29 FRH03:35 FRH04:56 FRI11:24 FRI12:33 FRI13:40 FRI14:47 FRI15:64 "
+    "FRI21:19 FRI22:23 FRI23:87 FRI31:16 FRI32:17 FRI33:79 FRI34:86 FRJ11:11 FRJ12:30 FRJ13:34 FRJ14:48 FRJ15:66 FRJ21:09 FRJ22:12 "
+    "FRJ23:31 FRJ24:32 FRJ25:46 FRJ26:65 FRJ27:81 FRJ28:82 FRK11:03 FRK12:15 FRK13:43 FRK14:63 FRK21:01 FRK22:07 FRK23:26 FRK24:38 "
+    "FRK25:42 FRK26:69 FRK27:73 FRK28:74 FRL01:04 FRL02:05 FRL03:06 FRL04:13 FRL05:83 FRL06:84 FRM01:2A FRM02:2B "
+    "FRY10:971 FRY20:972 FRY30:973 FRY40:974 FRY50:976").split())
+# TED n'a pas de mots-clés : on nomme les métiers d'après les codes CPV de l'avis, avec le vocabulaire du BOAMP.
+CPV_METIERS = {"45111": "Démolition", "45112": "Terrassement", "45210": "Bâtiment", "45211": "Bâtiment", "45212": "Bâtiment", "45213": "Bâtiment",
+               "45214": "Bâtiment", "45215": "Bâtiment", "45216": "Bâtiment", "45221": "Génie civil", "45223": "Génie civil", "45231": "Canalisations", "45232": "Réseaux divers",
+               "45233": "Voirie", "45236": "Equipement sportif", "45240": "Génie civil", "45261": "Couverture", "45262": "Gros oeuvre", "45310": "Electricité",
+               "45311": "Electricité", "45312": "Alarme", "45313": "Ascenseur", "45315": "Electricité", "45316": "Eclairage public", "45317": "Electricité",
+               "45320": "Isolation", "45321": "Isolation", "45330": "Plomberie (travaux)", "45331": "Chauffage (travaux)", "45332": "Plomberie (travaux)",
+               "45340": "Clôture", "45342": "Clôture", "45343": "Sécurité incendie", "45410": "Plâtrerie", "45420": "Menuiserie", "45421": "Menuiserie",
+               "45430": "Revêtements de sols", "45431": "Carrelage", "45432": "Revêtements de sols", "45440": "Peinture (travaux)", "45442": "Peinture (travaux)",
+               "45443": "Ravalement"}
+
+def fetch_ted(jours):
+    """Avis de travaux en France publiés sur TED depuis `jours` jours, du plus récent au plus ancien."""
+    out, page = [], 1
+    q = ("place-of-performance-country-proc=FRA AND classification-cpv=45* AND contract-nature=works AND form-type=competition "
+         "AND publication-date>=today(-%d) SORT BY publication-date DESC" % jours)
+    while True:
+        js = http_json(TED_API, delays=[5, 30, 60], corps=json.dumps({"query": q, "fields": TED_CHAMPS, "limit": 250, "page": page}).encode())
+        lot = js.get("notices") or []
+        out.extend(lot)
+        if not lot or len(out) >= js.get("totalNoticeCount", 0):
+            return out
+        page += 1
+
+def normalize_ted(n, fetched_at):
+    def fr(v):  # texte {langue: valeur ou liste} : le français d'abord
+        if isinstance(v, dict):
+            v = v.get("fra") or next(iter(v.values()), None)
+        return _txt(v[0] if isinstance(v, list) and v else v)
+    num, proc, titre = n.get("publication-number"), n.get("procedure-identifier"), fr(n.get("title-proc"))
+    if not num or not proc or not titre:
+        return None
+    limites = []
+    for t in ("tender", "request"):  # remise des offres, ou des candidatures en procédure restreinte
+        jours, heures = (_as_list(n.get("deadline-receipt-%s-%s-lot" % (t, x))) for x in ("date", "time"))
+        for i, j in enumerate(jours):
+            limites.append(to_date(j[:10] + "T" + heures[i]) if len(heures) == len(jours) else j[:10])
+    depts = split_depts([NUTS3.get(c) for c in _as_list(n.get("place-of-performance-subdiv-proc")) + _as_list(n.get("place-of-performance-subdiv-lot"))])
+    if not depts:
+        cps = [str(c) for c in _as_list(n.get("place-of-performance-post-code-proc")) + _as_list(n.get("place-of-performance-post-code-lot"))]
+        depts = split_depts([c[:3] if c.startswith("97") else c[:2] for c in cps if re.fullmatch(r"\d{5}", c)])
+    cpv = _as_list(n.get("main-classification-proc"))
+    val = to_number(n.get("estimated-value-proc")) if n.get("estimated-value-cur-proc") == "EUR" else None
+    desc = fr(n.get("description-proc"))
+    urls = [_txt(u) for u in _as_list(n.get("document-url-lot"))]
+    urls = list(dict.fromkeys(u for u in urls if u and re.match(r"https?://", u)))
+    nums, titres, vals = _as_list(n.get("identifier-lot")), n.get("title-lot") or {}, _as_list(n.get("estimated-value-lot"))
+    titres = _as_list(titres.get("fra") or next(iter(titres.values()), None))
+    # listes parallèles : un intitulé ou un montant n'est repris que si chaque lot a le sien
+    titres = titres if len(titres) == len(nums) else [None] * len(nums)
+    vals = vals if len(vals) == len(nums) and set(_as_list(n.get("estimated-value-cur-lot"))) == {"EUR"} else [None] * len(nums)
+    lots = [{"num": x.split("-")[-1].lstrip("0") or "0", "intitule": _txt(t), "montant": round(to_number(v)) if to_number(v) else None}
+            for x, t, v in zip(nums, titres, vals)]
+    return {
+        "id": "ted:" + proc,  # numéro de procédure : reste le même quand l'avis est rectifié
+        "ref": fr(n.get("internal-identifier-proc")) or num,
+        "titre": titre,
+        "acheteur": fr(n.get("buyer-name")),
+        "departements": depts,
+        "regions": sorted({DEPT_REGION[d] for d in depts}),
+        "lieu": ", ".join("%s (%s)" % (DEPT_NAME[d], d) for d in depts) or None,
+        "nature": "Avis de marché",
+        "type_marche": "travaux" if n.get("contract-nature-main-proc") == "works" else None,
+        "descripteurs": list(dict.fromkeys(CPV_METIERS[c[:5]] for c in cpv + _as_list(n.get("classification-cpv")) if c[:5] in CPV_METIERS))[:12],
+        "description": desc[:700] if desc else None,
+        "date_publication": n["publication-date"][:10],
+        "date_limite": min(limites, default=None),
+        "montant": round(val) if val else None,
+        "lots": lots[:60],
+        "documents": [{"label": "Dossier de consultation (DCE)", "url": u} for u in urls[:10]],
+        "modalites": None,
+        "source": "TED",
+        "url_avis": "https://ted.europa.eu/fr/notice/-/detail/" + num,
+        "cpv": cpv[0] if cpv else None,
+        "procedure": proc,
+        "url_profil": None,
+        "maj": fetched_at,
+        "vu": fetched_at,
+    }
+
+def ajouter_ted(items, notices, fetched_at, t0, connues=()):
+    """Ajoute à items les avis TED encore ouverts, retenus par les mêmes règles et absents du BOAMP. Rend leur nombre."""
+    vues = {i["procedure"] for i in items.values() if i.get("procedure")} | set(connues)
+    # avis nationaux du BOAMP : sans numéro de procédure, on compare acheteur + objet, ou objet + date limite
+    cle = lambda i: "%s|%s" % (norm_key(i["titre"])[:60], (i.get("date_limite") or "")[:10])
+    objets = {f(i) for i in items.values() for f in (dedupe_key, cle)}
+    total = 0
+    for n in notices:  # du plus récent au plus ancien : le dernier rectificatif l'emporte
+        try:
+            it = normalize_ted(n, fetched_at)
+        except Exception as e:
+            print("  avis TED ignoré (format inattendu) : %s" % e)
+            continue
+        if not it or it["procedure"] in vues:
+            continue
+        vues.add(it["procedure"])
+        if not is_open(it, t0) or not classify(it)[0] or objets & {dedupe_key(it), cle(it)}:
+            continue
+        objets |= {dedupe_key(it), cle(it)}
+        items[it["id"]] = it
+        total += 1
+    return total
 
 # ------------------------------------------------------------------ collecte
 def fetch_window(m, d0, d1, log):
@@ -637,6 +760,7 @@ def cmd_collect(a):
             it.pop("_cn", None)
             items[it["id"]] = it
         # dédoublonnage (rectificatifs, republications)
+        procedures = {i["procedure"] for i in items.values() if i["procedure"]}
         seen_key = {}
         for it in sorted(items.values(), key=lambda x: x["date_publication"], reverse=True):
             k = dedupe_key(it)
@@ -656,11 +780,24 @@ def cmd_collect(a):
         print("Le fichier précédent est conservé (non écrasé).", file=sys.stderr)
         return 1
 
+    # TED : une panne ici ne bloque jamais le BOAMP ; les avis TED déjà connus sont alors conservés
+    ted = {"id": "ted", "name": "TED (portail européen)", "status": "actif", "last_success": None, "count": 0, "error": None}
+    bilan["conserves"] = len(items)
+    try:
+        ted["count"] = ajouter_ted(items, fetch_ted(a.days), fetched_at, t0, procedures)
+        ted["last_success"] = fetched_at
+    except Exception as e:
+        ted["status"], ted["error"] = "erreur", str(e)[:400]
+        log.append("TED indisponible aujourd'hui")
+        print("::warning::TED indisponible :", str(e)[:200], file=sys.stderr)
+
     # fusion avec l'existant : on garde les anciens marchés récemment vus, on marque les clos
     merged = dict(items)
     for it in old.get("items", []):
         if it["id"] in merged or old.get("meta", {}).get("schema") != SCHEMA or not it.get("cpv"):
             continue
+        if it["id"].startswith("ted:") and it["procedure"] in procedures:
+            continue  # paru entre-temps au BOAMP
         op = is_open(it, t0)
         vu = it.get("vu") or it.get("maj")
         stale = vu and (t0 - dt.datetime.strptime(vu, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)).days > 7
@@ -672,12 +809,11 @@ def cmd_collect(a):
         op = is_open(it, t0)
         it["statut"] = "ouvert" if op else ("clos" if op is False else "inconnu")
     final = sorted(merged.values(), key=lambda x: (x["date_limite"] or "9999"), reverse=False)
-    bilan["conserves"] = len(items)
     doc = {"meta": {"schema": SCHEMA, "generated_at": fetched_at, "test": False, "notes": log,
                     "filtre": {"regles": RULES_VERSION, "familles_cpv": CPV_FAMILIES, "recus": bilan["recus"], "conserves": bilan["conserves"], "rejets": bilan["rejets"], "doublons": bilan.get("doublons", 0)},
-                    "sources": [src] + [
+                    "sources": [src, ted] + [
                         {"id": s, "name": n, "status": "non_connecte", "last_success": None, "count": 0, "error": None}
-                        for s, n in (("ted", "TED (portail européen)"), ("place", "PLACE"), ("aws", "AWS-Achat"),
+                        for s, n in (("place", "PLACE"), ("aws", "AWS-Achat"),
                                      ("marches-securises", "Marchés sécurisés"), ("e-marchespublics", "e-marchespublics"))]},
            "items": final}
     tmp = a.out + ".tmp"
@@ -735,8 +871,11 @@ def cmd_selftest(a):
             self.wfile.write(json.dumps({"total_count": len(data), "results": data}).encode())
     srv = socketserver.TCPServer(("127.0.0.1", 0), H)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    global BASE
+    global BASE, TED_API
     BASE = "http://127.0.0.1:%d" % srv.server_address[1]
+    TED_API = "http://127.0.0.1:1"  # TED en panne : la collecte du BOAMP doit réussir quand même
+    global http_json
+    vrai, http_json = http_json, lambda *x, **k: vrai(*x, **dict(k, delays=[]))
     out = "selftest_marches.json"
     a.out, a.days = out, 7
     if os.path.exists(out): os.remove(out)
@@ -748,6 +887,23 @@ def cmd_selftest(a):
     ok = ok and it["montant"] == 120000 and it["url_profil"] == "https://profil.example/c/1" and it["regions"] == ["Normandie"] and len(it["lots"]) == 2
     nolim = next(i for i in d["items"] if i["id"] == "boamp:26-00004")
     ok = ok and nolim["date_limite"] is None and nolim["statut"] == "inconnu"
+    ok = ok and [x["status"] for x in d["meta"]["sources"] if x["id"] == "ted"] == ["erreur"]
+    http_json = vrai
+    lim = (today + dt.timedelta(days=20)).isoformat() + "+01:00"
+    avis = lambda i, **k: dict({"publication-number": "%d-2026" % i, "publication-date": today.isoformat() + "+01:00", "procedure-identifier": "p%d" % i,
+        "title-proc": {"fra": "Travaux de voirie %d" % i}, "buyer-name": {"fra": ["Ville %d" % i]}, "contract-nature-main-proc": "works",
+        "main-classification-proc": ["45233140"], "deadline-receipt-tender-date-lot": [lim, lim], "deadline-receipt-tender-time-lot": ["14:00:00+01:00", "12:00:00+01:00"],
+        "place-of-performance-subdiv-proc": ["FRD22"], "identifier-lot": ["LOT-0001", "LOT-0002"], "title-lot": {"fra": ["Voirie", "Réseaux"]},
+        "estimated-value-lot": ["1000"], "estimated-value-cur-lot": ["EUR"]}, **k)
+    base = {"boamp:x": {"titre": "Travaux de voirie 5", "acheteur": "Autre nom", "date_limite": lim[:10], "procedure": "p2"}}
+    nb = ajouter_ted(base, [avis(1), avis(9, **{"procedure-identifier": "p1"}),                       # rectificatif plus ancien : ignoré
+                            avis(2),                                                                 # déjà au BOAMP (procédure)
+                            avis(3, **{"contract-nature-main-proc": "services"}),                    # pas des travaux
+                            avis(4, **{"deadline-receipt-tender-date-lot": ["2020-01-01"], "deadline-receipt-tender-time-lot": []}),  # clos
+                            avis(5)], iso(now_utc()), now_utc())                                     # déjà au BOAMP (objet + date)
+    t = base.get("ted:p1") or {}
+    ok = ok and nb == 1 and t.get("departements") == ["76"] and (t.get("date_limite") or "")[:10] == lim[:10] and t.get("descripteurs") == ["Voirie"] and t.get("url_avis", "").endswith("/1-2026") \
+        and t.get("lots") == [{"num": "1", "intitule": "Voirie", "montant": None}, {"num": "2", "intitule": "Réseaux", "montant": None}]
     print("SELFTEST", "OK" if ok else "ÉCHEC", ids)
     for f in (out, "selftest_marches_rejets.json"):
         if os.path.exists(f): os.remove(f)
