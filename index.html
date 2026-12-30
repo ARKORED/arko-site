@@ -1336,7 +1336,7 @@ function render(){
  if(hints.length)res.insertAdjacentHTML('beforeend','<p class="mk-hint">Non affichés car l’information filtrée n’est pas communiquée : '+hints.join(', ')+'.</p>');
  sources()}
 function load(){if(DB||LOADING)return;LOADING=true;render();
- fetch(DATA_URL,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){if(!j||!Array.isArray(j.items))throw new Error('format');DB={meta:j.meta||{},items:prep(j.items)};LOADING=false;render()}).catch(function(){DB=false;LOADING=false;render()})}
+ fetch(DATA_URL,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){if(!j||!Array.isArray(j.items))throw new Error('format');DB={meta:j.meta||{},items:prep(j.items)};LOADING=false;render();var q=new URLSearchParams(location.search).get('marche');/* lien direct depuis un e-mail */if(q)fiche(q)}).catch(function(){DB=false;LOADING=false;render()})}
 /* filtres */
 function fillGeo(){var r=$('#mkReg'),d=$('#mkDep');Object.keys(GEO).forEach(function(k){r.insertAdjacentHTML('beforeend','<option value="'+esc(k)+'">'+esc(k)+'</option>')});fillDeps()}
 function fillDeps(){var d=$('#mkDep'),cur=S.dep;d.innerHTML='<option value="">Tous</option>';var regs=S.reg?[S.reg]:Object.keys(GEO);regs.forEach(function(r){var o='';Object.keys(GEO[r]).sort().forEach(function(c){o+='<option value="'+c+'">'+c+' · '+esc(GEO[r][c])+'</option>'});if(S.reg)d.insertAdjacentHTML('beforeend',o);else d.insertAdjacentHTML('beforeend','<optgroup label="'+esc(r)+'">'+o+'</optgroup>')});d.value=cur&&d.querySelector('option[value="'+cur+'"]')?cur:'';S.dep=d.value}
