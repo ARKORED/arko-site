@@ -1290,6 +1290,8 @@ var ACT=[['Maçonnerie','maconner'],['Gros œuvre','gros oeuvre|gros-oeuvre|beto
 var CPVF={'450':'Travaux de construction','451':'Préparation de chantier','452':'Construction et génie civil','453':'Équipement du bâtiment','454':'Parachèvement de bâtiment'};
 var S={q:'',acts:{},reg:'',dep:'',sort:'pub',shown:PAGE},DB=null,LOADING=false,LASTFOCUS=null;
 function norm(s){return (s==null?'':String(s)).toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ')+' '}
+/* certains avis arrivent avec « &#039; » au lieu de l’apostrophe */
+function dec(s){return typeof s==='string'?s.replace(/&(?:#(\d+)|(amp|quot|apos|lt|gt|nbsp));/g,function(m,n,e){return n?String.fromCodePoint(Math.min(n,1114111)):{amp:'&',quot:'"',apos:"'",lt:'<',gt:'>',nbsp:' '}[e]}):s}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function parseDL(s){if(!s)return null;var m=/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(s);if(!m)return null;var hasT=m[4]!=null;return{d:new Date(+m[1],+m[2]-1,+m[3],hasT?+m[4]:23,hasT?+m[5]:59),t:hasT&&!(m[4]==='00'&&m[5]==='00')}}
 function fmtD(s){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?m[3]+'/'+m[2]+'/'+m[1]:null}
@@ -1299,7 +1301,7 @@ function fmtStamp(s){if(!s)return null;var d=new Date(s);if(isNaN(d))return null
 function status(it,now){if(!it._dl)return'inconnu';return it._dl.d>=now?'ouvert':'clos'}
 function daysLeft(it,now){return Math.ceil((it._dl.d-now)/864e5)}
 var TYPES={travaux:'Travaux',services:'Services',fournitures:'Fournitures'};
-function prep(items){items=items.filter(function(it){return it.type_marche==='travaux'&&/^45\d{6}$/.test(it.cpv||'')&&it.cpv.slice(0,3)!=='455'});items.forEach(function(it){it._dl=parseDL(it.date_limite);it._act=norm([it.titre,(it.descripteurs||[]).join(' '),(it.lots||[]).map(function(l){return l.intitule}).join(' ')].join(' '));it._hay=norm([it.titre,it.acheteur,it.ref,it.cpv,it.lieu,(it.descripteurs||[]).join(' '),it.description,(it.lots||[]).map(function(l){return l.intitule}).join(' '),(it.regions||[]).join(' ')].join(' '))});return items}
+function prep(items){items=items.filter(function(it){return it.type_marche==='travaux'&&/^45\d{6}$/.test(it.cpv||'')&&it.cpv.slice(0,3)!=='455'});items.forEach(function(it){['titre','acheteur','description','modalites'].forEach(function(k){it[k]=dec(it[k])});(it.lots||[]).forEach(function(l){l.intitule=dec(l.intitule)});it._dl=parseDL(it.date_limite);it._act=norm([it.titre,(it.descripteurs||[]).join(' '),(it.lots||[]).map(function(l){return l.intitule}).join(' ')].join(' '));it._hay=norm([it.titre,it.acheteur,it.ref,it.cpv,it.lieu,(it.descripteurs||[]).join(' '),it.description,(it.lots||[]).map(function(l){return l.intitule}).join(' '),(it.regions||[]).join(' ')].join(' '))});return items}
 function matches(it,now,o){
  if(status(it,now)==='clos')return false;
  if(S.q){var toks=norm(S.q).trim().split(/ +/);for(var i=0;i<toks.length;i++)if(toks[i]&&it._hay.indexOf(toks[i])<0)return false}
